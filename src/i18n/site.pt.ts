@@ -157,5 +157,23 @@ const { text } = await bee.describe({
     back: 'usar outro e-mail',
     mockNote: 'Fase 1: nenhum e-mail é enviado de fato. O envio real entra com o Worker e o Resend.',
   },
+  chat: {
+    classic: 'Usar o chat clássico',
+    title: 'Explorar qualquer coisa',
+    placeholder: 'Descreva o produto, o review ou a dúvida…',
+    model: 'MiMo 7B',
+    attach: 'Anexar arquivo',
+    mic: 'Ditar',
+    send: 'Enviar',
+    chips: [
+      'Descrever um produto',
+      'Gerar título e meta description',
+      'Responder um review',
+      'Surpreenda-me',
+    ],
+    foot: 'Procurando outros modelos?',
+    footLink: 'Acesse o chat clássico',
+    demo: 'Interface pronta. O gateway com o MiMo entra na próxima fase.',
+  },
   footerNote: 'Beeletronic API · LLM para catálogo de moda e calçado.',
 }

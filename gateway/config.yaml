@@ -1,0 +1,41 @@
+# LiteLLM proxy — três rotas com fallback em cascata.
+#
+# bee-free        -> MiMo-7B local (Ollama, CPU)
+# bee-free-cloud  -> MiMo em provedor hospedado
+# bee-pro         -> modelo maior hospedado
+#
+# ATENÇÃO: "mimo:7b" não é uma tag oficial do registry público do Ollama.
+# Suba o GGUF que você escolher e ajuste o nome abaixo para o que o
+# `ollama list` mostrar. Sem isso a rota bee-free falha e cai no fallback.
+
+model_list:
+  - model_name: bee-free
+    litellm_params:
+      model: ollama_chat/mimo:7b
+      api_base: http://ollama:11434
+      rpm: 60
+      timeout: 120
+
+  - model_name: bee-free-cloud
+    litellm_params:
+      model: os.environ/CLOUD_MODEL
+      api_key: os.environ/CLOUD_API_KEY
+      rpm: 120
+
+  - model_name: bee-pro
+    litellm_params:
+      model: os.environ/PRO_MODEL
+      api_key: os.environ/CLOUD_API_KEY
+      rpm: 300
+
+router_settings:
+  fallbacks:
+    - bee-free: ["bee-free-cloud"]
+    - bee-free-cloud: ["bee-pro"]
+  num_retries: 2
+  retry_after: 2
+  allowed_fails: 1
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

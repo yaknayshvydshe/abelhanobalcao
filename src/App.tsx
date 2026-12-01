@@ -1,8 +1,6 @@
 import { Nav } from '@/components/Nav'
-import { Strip } from '@/components/Strip'
-import { Hero } from '@/components/Hero'
-import { CaseStudy } from '@/components/CaseStudy'
 import { Footer } from '@/components/Footer'
+import { ChatHome } from '@/pages/ChatHome'
 import { ApiPage } from '@/pages/ApiPage'
 import { PricingPage } from '@/pages/PricingPage'
 import { DocsPage } from '@/pages/DocsPage'
@@ -29,18 +27,8 @@ export default function App({ page }: { page: PageKey }) {
       </a>
 
       <Nav current={page} />
-      {page === 'home' && <Strip />}
 
-      <main id="conteudo">
-        {page === 'home' ? (
-          <>
-            <Hero />
-            <CaseStudy />
-          </>
-        ) : (
-          Page && <Page />
-        )}
-      </main>
+      <main id="conteudo">{page === 'home' ? <ChatHome /> : Page && <Page />}</main>
 
       <Footer />
     </>

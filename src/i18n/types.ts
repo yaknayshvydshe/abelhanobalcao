@@ -1,4 +1,4 @@
-export type Locale = 'pt' | 'en'
+﻿export type Locale = 'pt' | 'en'
 
 export type SiteCopy = {
   readonly nav: {
@@ -96,6 +96,19 @@ export type SiteCopy = {
     readonly sentBody: string
     readonly back: string
     readonly mockNote: string
+  }
+  readonly chat: {
+    readonly classic: string
+    readonly title: string
+    readonly placeholder: string
+    readonly model: string
+    readonly attach: string
+    readonly mic: string
+    readonly send: string
+    readonly chips: readonly string[]
+    readonly foot: string
+    readonly footLink: string
+    readonly demo: string
   }
   readonly footerNote: string
 }

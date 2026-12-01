@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import {
   BufferGeometry,
   Clock,
@@ -38,7 +38,7 @@ function buildHexes(): Float32BufferAttribute {
   return new Float32BufferAttribute(points, 3)
 }
 
-export function Honeycomb() {
+export function Honeycomb({ className = 'hero__honeycomb' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -141,5 +141,5 @@ export function Honeycomb() {
     }
   }, [])
 
-  return <canvas className="hero__honeycomb" ref={canvasRef} aria-hidden="true" />
+  return <canvas className={className} ref={canvasRef} aria-hidden="true" />
 }
