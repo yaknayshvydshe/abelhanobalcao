@@ -41,12 +41,13 @@
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-      MIMO_MODEL: ${MIMO_MODEL:-mimo:7b}
+      MIMO_MODEL: ${MIMO_MODEL:-hf.co/jedisct1/MiMo-7B-RL-GGUF:Q4_K_M}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
         until ollama list > /dev/null 2>&1; do sleep 2; done
         ollama pull "$$MIMO_MODEL"
+        ollama cp "$$MIMO_MODEL" mimo:7b || true
 
   postgres:
     image: postgres:16-alpine

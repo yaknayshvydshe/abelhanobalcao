@@ -19,12 +19,14 @@ model_list:
   - model_name: bee-free-cloud
     litellm_params:
       model: os.environ/CLOUD_MODEL
+      api_base: os.environ/CLOUD_API_BASE
       api_key: os.environ/CLOUD_API_KEY
       rpm: 120
 
   - model_name: bee-pro
     litellm_params:
       model: os.environ/PRO_MODEL
+      api_base: os.environ/CLOUD_API_BASE
       api_key: os.environ/CLOUD_API_KEY
       rpm: 300
 
