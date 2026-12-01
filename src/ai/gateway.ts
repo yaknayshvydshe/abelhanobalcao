@@ -36,6 +36,7 @@ export async function chat(
   plan: PlanId,
   messages: readonly ChatMessage[],
   signal?: AbortSignal,
+  opts?: { maxTokens?: number; temperature?: number },
 ): Promise<ChatResult> {
   const started = Date.now()
 
@@ -49,8 +50,8 @@ export async function chat(
       body: JSON.stringify({
         model: route[plan],
         messages,
-        max_tokens: 400,
-        temperature: 0.4,
+        max_tokens: opts?.maxTokens ?? 400,
+        temperature: opts?.temperature ?? 0.4,
       }),
       signal,
     })

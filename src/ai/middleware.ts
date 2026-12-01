@@ -66,14 +66,19 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
           'Voce e um agente de descoberta local. Responda SOMENTE JSON valido, sem markdown, no formato {"groups":[{"category":"Supermercados","items":[{"name":"Carrefour","distance":"1,2 km","tag":"mercado"}]}]}. Traga 3 categorias com 3 itens cada, variando conforme a pergunta.',
       },
       { role: 'user', content: q },
-    ])
+    ], undefined, { maxTokens: 900, temperature: 0 })
 
     if (!result.ok) {
       return reply.code(result.status).send({ error: result.code })
     }
 
+    const raw = result.text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '')
+    const start = raw.indexOf('{')
+    const end = raw.lastIndexOf('}')
+    const slice = start >= 0 && end > start ? raw.slice(start, end + 1) : ''
+
     try {
-      const parsed = JSON.parse(result.text) as { groups?: unknown }
+      const parsed = JSON.parse(slice) as { groups?: unknown }
       return reply.send({ query: q, model: result.model, groups: Array.isArray(parsed.groups) ? parsed.groups : [] })
     } catch {
       return reply.code(502).send({ error: 'invalid_model_output' })
