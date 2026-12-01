@@ -1,0 +1,21 @@
+﻿# Abelha Shopping - Beeletronic
+
+> Agência de sites, reparo de eletrônicos e soluções em software.
+
+## Páginas
+
+- [Português](https://beeletronic.vercel.app/pt/): versão principal, em pt-BR.
+- [English](https://beeletronic.vercel.app/en/): English version.
+
+## Trabalho
+
+- New Tenis Store: marketplace com checkout transparente, API em Cloudflare Workers, D1, Mercado Pago e Melhor Envio.
+- Mecânica Alvorada: site de serviços automotivos.
+- Through the Years: galeria pessoal com 1.176 mídias.
+- Vermelho Celestial: catálogo editorial em HTML e CSS puro (arquivado, domínio fora do ar).
+
+## Contato
+
+- E-mail: abelhashopping@gmail.com
+- GitHub: https://github.com/yaknayshvydshe
+- Instagram: https://instagram.com/abelharestaura

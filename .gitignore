@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vercel
+preflight.yml
+
+# artefatos locais
+preflight-report.json
+preflight-err.txt
+.agents/
+_og/
+_check/
+tsconfig.tsbuildinfo
+skills-lock.json
