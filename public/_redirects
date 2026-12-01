@@ -1,3 +1,5 @@
-/pt/* /pt/index.html 200
-/en/* /en/index.html 200
+﻿/pt/* /pt/index.html 200
+/es/* /es/index.html 200
+/en/* /es/ 301
+/en /es/ 301
 / /pt/ 302

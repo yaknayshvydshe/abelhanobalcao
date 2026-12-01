@@ -7,6 +7,7 @@
       PORT: 8791
       LITELLM_URL: http://litellm:4000
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
       LOG_LEVEL: info
       MODEL_LABEL: ${MODEL_LABEL:-Qwen3 4B local}
     depends_on:
@@ -21,6 +22,7 @@
       - ./gateway/config.yaml:/app/config.yaml:ro
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
       DATABASE_URL: ${DATABASE_URL}
       CLOUD_MODEL: ${CLOUD_MODEL}
       PRO_MODEL: ${PRO_MODEL}

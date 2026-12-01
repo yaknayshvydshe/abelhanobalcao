@@ -15,7 +15,7 @@ export const pt: Dict = {
   },
   lang: {
     pt: 'Português (Brasil)',
-    en: 'English (United States)',
+    es: 'Español',
   },
   hero: {
     title: 'A melhor forma de prever o futuro é ',

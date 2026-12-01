@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite'
+﻿import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 
@@ -48,7 +48,7 @@ export default defineConfig({
       input: {
         root: here('./index.html'),
         pt: here('./pt/index.html'),
-        en: here('./en/index.html'),
+        es: here('./es/index.html'),
       },
       output: {
         manualChunks: { three: ['three'] },

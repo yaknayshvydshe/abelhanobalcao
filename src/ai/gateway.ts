@@ -1,7 +1,7 @@
 ﻿import { createHash } from 'node:crypto'
 import type { PlanId } from '../config/pricing'
 
-const GATEWAY_URL = process.env.LITELLM_URL ?? 'http://litellm:4000'
+const GATEWAY_URL = process.env.LITELLM_URL ?? 'http://localhost:4000'
 const MASTER_KEY = process.env.LITELLM_MASTER_KEY ?? ''
 
 /** Rota do gateway por plano. O fallback entre elas fica no config.yaml do LiteLLM. */
@@ -44,7 +44,7 @@ export async function chat(
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${process.env.LITELLM_KEY ?? virtualKey(storeId)}`,
+        authorization: `Bearer ${process.env.LITELLM_KEY ?? process.env.LITELLM_MASTER_KEY ?? virtualKey(storeId)}`,
       },
       body: JSON.stringify({
         model: route[plan],

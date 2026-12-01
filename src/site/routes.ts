@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n/types'
+﻿import type { Locale } from '@/i18n/types'
 
 export type PageKey = 'home' | 'api' | 'precos' | 'docs' | 'app' | 'entrar'
 
@@ -29,10 +29,10 @@ export const pageMeta: Record<PageKey, Record<Locale, { title: string; descripti
       description:
         'Agência de sites, reparo de eletrônicos e soluções em software. Beeletronic API: LLM para catálogo de moda e calçado.',
     },
-    en: {
+    es: {
       title: 'Abelha Shopping - Beeletronic',
       description:
-        'Website agency, electronics repair and software solutions. Beeletronic API: an LLM for fashion and footwear catalogues.',
+        'Agencia de sitios web, reparación de electrónica y soluciones de software. Beeletronic API: LLM para catálogo de moda y calzado.',
     },
   },
   api: {
@@ -41,10 +41,10 @@ export const pageMeta: Record<PageKey, Record<Locale, { title: string; descripti
       description:
         'Três endpoints para descrever produto, gerar SEO e responder review. A IA nunca gera preço.',
     },
-    en: {
-      title: 'Beeletronic API — LLM for catalogue copy',
+    es: {
+      title: 'Beeletronic API — LLM para catálogo',
       description:
-        'Three endpoints to describe a product, generate SEO and answer reviews. The model never generates a price.',
+        'Tres endpoints para describir un producto, generar SEO y responder reseñas. El modelo nunca genera un precio.',
     },
   },
   precos: {
@@ -52,9 +52,9 @@ export const pageMeta: Record<PageKey, Record<Locale, { title: string; descripti
       title: 'Preços — Beeletronic API',
       description: 'Quatro planos, R$ 9,90 no primeiro mês do Starter. Cota por requisição e por token.',
     },
-    en: {
-      title: 'Pricing — Beeletronic API',
-      description: 'Four plans, R$ 9.90 in the first Starter month. Quota by request and by token.',
+    es: {
+      title: 'Precios — Beeletronic API',
+      description: 'Cuatro planes, R$ 9,90 el primer mes del Starter. Cuota por petición y por token.',
     },
   },
   docs: {
@@ -62,17 +62,17 @@ export const pageMeta: Record<PageKey, Record<Locale, { title: string; descripti
       title: 'Documentação — Beeletronic API',
       description: 'Quickstart, autenticação por chave, endpoints, erros e limites.',
     },
-    en: {
-      title: 'Documentation — Beeletronic API',
-      description: 'Quickstart, key authentication, endpoints, errors and limits.',
+    es: {
+      title: 'Documentación — Beeletronic API',
+      description: 'Inicio rápido, autenticación por clave, endpoints, errores y límites.',
     },
   },
   app: {
     pt: { title: 'Painel — Beeletronic API', description: 'Chaves, uso, plano e faturas do workspace.' },
-    en: { title: 'Dashboard — Beeletronic API', description: 'Workspace keys, usage, plan and invoices.' },
+    es: { title: 'Panel — Beeletronic API', description: 'Claves, uso, plan y facturas del workspace.' },
   },
   entrar: {
     pt: { title: 'Entrar — Beeletronic API', description: 'Acesso por link mágico, sem senha.' },
-    en: { title: 'Sign in — Beeletronic API', description: 'Passwordless access by magic link.' },
+    es: { title: 'Entrar — Beeletronic API', description: 'Acceso sin contraseña por enlace mágico.' },
   },
 }

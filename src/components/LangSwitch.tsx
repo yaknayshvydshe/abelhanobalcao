@@ -1,11 +1,11 @@
-import { FlagBR, FlagUS } from '@/components/Flags'
+﻿import { FlagBR, FlagES } from '@/components/Flags'
 import { locale, t } from '@/i18n'
 import type { Locale } from '@/i18n/types'
 import { pageHref, type PageKey } from '@/site/routes'
 
 const options: readonly { id: Locale; label: string; Flag: () => React.JSX.Element }[] = [
   { id: 'pt', label: t.lang.pt, Flag: FlagBR },
-  { id: 'en', label: t.lang.en, Flag: FlagUS },
+  { id: 'es', label: t.lang.es, Flag: FlagES },
 ]
 
 export function LangSwitch({ page }: { page: PageKey }) {

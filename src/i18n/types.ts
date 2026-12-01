@@ -1,4 +1,4 @@
-﻿export type Locale = 'pt' | 'en'
+﻿export type Locale = 'pt' | 'es'
 
 export type SiteCopy = {
   readonly nav: {
@@ -124,7 +124,7 @@ export type Dict = {
   }
   readonly lang: {
     readonly pt: string
-    readonly en: string
+    readonly es: string
   }
   readonly hero: {
     readonly title: string

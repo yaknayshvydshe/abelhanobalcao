@@ -1,12 +1,12 @@
-import { en } from '@/i18n/en'
+﻿import { es } from '@/i18n/es'
 import { pt } from '@/i18n/pt'
 import type { Dict, Locale } from '@/i18n/types'
 
-const dicts: Record<Locale, Dict> = { pt, en }
+const dicts: Record<Locale, Dict> = { pt, es }
 
 const fromPath = (pathname: string): Locale => {
   const [, first] = pathname.split('/')
-  return first === 'en' ? 'en' : 'pt'
+  return first === 'es' ? 'es' : 'pt'
 }
 
 export const locale: Locale = fromPath(window.location.pathname)

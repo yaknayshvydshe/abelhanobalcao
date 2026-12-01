@@ -16,7 +16,7 @@ app.setNotFoundHandler(async (request, reply) => {
   }
 
   const [, locale, page] = request.url.split('/')
-  if ((locale === 'pt' || locale === 'en') && page) {
+  if ((locale === 'pt' || locale === 'es') && page) {
     return reply.sendFile(`${locale}/index.html`)
   }
 

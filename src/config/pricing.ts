@@ -1,4 +1,4 @@
-export type PlanId = 'free' | 'starter' | 'pro' | 'business'
+﻿export type PlanId = 'free' | 'starter' | 'pro' | 'business'
 
 export const PRICE_TRIAL_CENTS = 990
 export const PRICE_STARTER_CENTS = 2900
@@ -66,12 +66,12 @@ export const plans: readonly Plan[] = [
   },
 ]
 
-export const formatBRL = (cents: number, locale: 'pt' | 'en'): string =>
+export const formatBRL = (cents: number, locale: 'pt' | 'es'): string =>
   new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-US', {
     style: 'currency',
     currency: 'BRL',
     minimumFractionDigits: 2,
   }).format(cents / 100)
 
-export const formatNumber = (value: number, locale: 'pt' | 'en'): string =>
+export const formatNumber = (value: number, locale: 'pt' | 'es'): string =>
   new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-US').format(value)
