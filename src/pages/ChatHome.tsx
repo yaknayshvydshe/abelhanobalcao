@@ -2,28 +2,45 @@ import { useEffect, useState } from 'react'
 import { Honeycomb } from '@/components/Honeycomb'
 import { t } from '@/i18n'
 
+type Place = { name: string; distance: string; tag: string }
+type Group = { category: string; items: Place[] }
+
 export function ChatHome() {
   const copy = t.site.chat
   const [value, setValue] = useState('')
-  const [sent, setSent] = useState(false)
   const [model, setModel] = useState(copy.model)
+  const [thinking, setThinking] = useState(false)
+  const [groups, setGroups] = useState<Group[]>([])
 
   useEffect(() => {
     let alive = true
-
     fetch('/api/ai/model')
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { model?: unknown } | null) => {
-        if (alive && data && typeof data.model === 'string' && data.model.length > 0) {
-          setModel(data.model)
-        }
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { model?: unknown } | null) => {
+        if (alive && d && typeof d.model === 'string' && d.model.length > 0) setModel(d.model)
       })
       .catch(() => undefined)
-
     return () => {
       alive = false
     }
   }, [])
+
+  const search = async (query: string) => {
+    setThinking(true)
+    setGroups([])
+    const started = Date.now()
+    try {
+      const response = await fetch(`/api/ai/search?q=${encodeURIComponent(query)}`)
+      const data = (await response.json()) as { groups?: Group[] }
+      const elapsed = Date.now() - started
+      if (elapsed < 900) await new Promise((resolve) => setTimeout(resolve, 900 - elapsed))
+      setGroups(Array.isArray(data.groups) ? data.groups : [])
+    } catch {
+      setGroups([])
+    } finally {
+      setThinking(false)
+    }
+  }
 
   return (
     <section className="chat" aria-labelledby="chat-title">
@@ -40,7 +57,8 @@ export function ChatHome() {
           className="composer"
           onSubmit={(event) => {
             event.preventDefault()
-            if (value.trim().length > 0) setSent(true)
+            const query = value.trim()
+            if (query.length > 0) void search(query)
           }}
         >
           <label className="sr-only" htmlFor="chat-input">
@@ -54,10 +72,7 @@ export function ChatHome() {
             autoComplete="off"
             placeholder={copy.placeholder}
             value={value}
-            onChange={(event) => {
-              setValue(event.target.value)
-              setSent(false)
-            }}
+            onChange={(event) => setValue(event.target.value)}
           />
 
           <div className="composer__bar">
@@ -93,7 +108,37 @@ export function ChatHome() {
           </div>
         </form>
 
-        {sent && <p className="chat__demo">{copy.demo}</p>}
+        {thinking && (
+          <p className="chat__thinking" role="status">
+            <span className="chat__dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {copy.thinking}
+          </p>
+        )}
+
+        {!thinking && groups.length > 0 && (
+          <div className="results">
+            {groups.map((group) => (
+              <div className="results__group" key={group.category}>
+                <h2 className="results__title">{group.category}</h2>
+                <ul className="results__list">
+                  {group.items.map((item) => (
+                    <li key={item.name + item.distance}>
+                      <span className="results__name">{item.name}</span>
+                      <span className="results__meta">
+                        {item.tag} · {item.distance}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className="results__note">{copy.demoNote}</p>
+          </div>
+        )}
 
         <div className="chips">
           {copy.chips.map((chip) => (
@@ -103,7 +148,7 @@ export function ChatHome() {
               type="button"
               onClick={() => {
                 setValue(chip)
-                setSent(false)
+                void search(chip)
               }}
             >
               <span className="chip__plus" aria-hidden="true">

@@ -105,7 +105,8 @@ export type SiteCopy = {
     readonly mic: string
     readonly send: string
     readonly chips: readonly string[]
-    readonly demo: string
+    readonly thinking: string
+    readonly demoNote: string
   }
   readonly footerNote: string
 }

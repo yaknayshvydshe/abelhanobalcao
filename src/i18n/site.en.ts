@@ -170,7 +170,8 @@ const { text } = await bee.describe({
       'Answer a review',
       'Surprise me',
     ],
-    demo: 'Interface ready. The MiMo gateway lands in the next phase.',
+    thinking: 'Thinking…',
+    demoNote: 'Demo: real brands, fictional distances. Real geospatial search requires Google Places or MapKit.',
   },
   footerNote: 'Beeletronic API · LLM for fashion and footwear catalogues.',
 }

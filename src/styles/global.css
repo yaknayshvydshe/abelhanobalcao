@@ -1442,3 +1442,94 @@ dl {
   .splash__mark { animation: none; opacity: 1; }
   .splash__bar::after { animation: none; width: 100%; }
 }
+/* pensando e resultados */
+.chat__thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chat__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.chat__dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dot 1s ease-in-out infinite;
+}
+
+.chat__dots i:nth-child(2) { animation-delay: 0.15s; }
+.chat__dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.results {
+  width: min(820px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: left;
+}
+
+.results__group {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.results__title {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.results__list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.results__list li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.results__name {
+  font-size: 0.85rem;
+}
+
+.results__meta {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.results__note {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__dots i { animation: none; opacity: 1; }
+}
+
+@media (max-width: 680px) {
+  .results { grid-template-columns: 1fr; }
+}

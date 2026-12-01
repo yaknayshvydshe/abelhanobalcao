@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify'
+﻿import type { FastifyInstance } from 'fastify'
 import { plans, type PlanId } from '../config/pricing'
 import { chat, type ChatMessage } from './gateway'
 import { check, take, type Tenant } from './tenants'
@@ -47,11 +47,55 @@ const limitBody = (reason: string, used: number, limit: number, retryAfter?: num
   ...(retryAfter ? { retryAfter } : {}),
 })
 
+type Place = { name: string; distance: string; tag: string }
+type Group = { category: string; items: Place[] }
+
+const demoGroups = (): Group[] => [
+  {
+    category: 'Supermercados',
+    items: [
+      { name: 'Carrefour', distance: '1,2 km', tag: 'mercado' },
+      { name: 'Assaí Atacadista', distance: '2,4 km', tag: 'atacado' },
+      { name: 'Pão de Açúcar', distance: '3,1 km', tag: 'mercado' },
+    ],
+  },
+  {
+    category: 'Restaurantes',
+    items: [
+      { name: "McDonald's", distance: '800 m', tag: 'fast food' },
+      { name: 'Burger King', distance: '1,5 km', tag: 'fast food' },
+      { name: 'Subway', distance: '2,0 km', tag: 'sanduíche' },
+    ],
+  },
+  {
+    category: 'Lojas',
+    items: [
+      { name: 'Renner', distance: '2,2 km', tag: 'moda' },
+      { name: 'Centauro', distance: '2,8 km', tag: 'esporte' },
+      { name: 'Drogasil', distance: '600 m', tag: 'farmácia' },
+    ],
+  },
+]
+
 export async function aiRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/ai/model', async () => ({
-    model: process.env.MODEL_LABEL ?? 'MiMo V2.6 Flash',
+    model: process.env.MODEL_LABEL ?? 'bee-flash-lite',
     route: 'bee-free',
   }))
+
+  app.get('/api/ai/search', async (request, reply) => {
+    const { q } = request.query as { q?: string }
+    if (!q || q.trim().length === 0) {
+      return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
+    }
+
+    return reply.send({
+      query: q,
+      demo: true,
+      note: 'Resultados de demonstração: marcas reais, distâncias fictícias. A busca geoespacial real exige chave de Google Places ou token do MapKit.',
+      groups: demoGroups(),
+    })
+  })
 
   app.post('/api/ai/chat', async (request, reply) => {
     const body = (request.body ?? {}) as ChatBody
