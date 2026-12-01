@@ -1,4 +1,5 @@
 ﻿import type { Dict } from '@/i18n/types'
+import { sitePt } from '@/i18n/site.pt'
 
 export const pt: Dict = {
   locale: 'pt',
@@ -6,7 +7,7 @@ export const pt: Dict = {
   meta: {
     title: 'Abelha Shopping - Beeletronic',
     description:
-      'Agência de sites, reparo de eletrônicos e soluções em software. Vitrines rápidas, checkouts transparentes e APIs tipadas.',
+      'Agência de sites, reparo de eletrônicos e soluções em software. Beeletronic API: LLM para catálogo de moda e calçado.',
   },
   skip: 'Pular para o conteúdo',
   nav: {
@@ -21,22 +22,6 @@ export const pt: Dict = {
     accent: 'criá-lo.',
     lead:
       'Front-end e edge com TypeScript. Construo vitrines rápidas, checkouts transparentes e APIs tipadas que aguentam tráfego real — sem framework pesado no caminho.',
-  },
-  metrics: [
-    { value: '3', label: 'projetos no ar' },
-    { value: '1', label: 'arquivado · 2024' },
-    { value: '1.176', label: 'mídias indexadas' },
-    { value: '8', label: 'testes de paridade' },
-  ],
-  work: {
-    eyebrow: 'trabalho selecionado / 2026',
-    title: 'O que está em produção',
-    lead:
-      'Um marketplace de calçados em produção: vitrine servida na borda, API em TypeScript strict, checkout transparente e preço com fonte única no catálogo gerado no build.',
-    live: 'ver no ar',
-    repo: 'código',
-    roleLabel: 'função',
-    stackLabel: 'Stack de',
   },
   case: {
     eyebrow: 'estudo de caso / new tenis store',
@@ -82,51 +67,5 @@ worker vitrine ──proxy──▶ worker API ──▶ D1
     badge: 'Conexão HTTPS · TLS 1.3',
     links: 'Perfis',
   },
-  projects: {
-    'new-tenis-store': {
-      kind: 'Marketplace e checkout transparente',
-      summary:
-        'Loja de calçados em produção. Vitrine estática servida na borda e API em TypeScript strict com Mercado Pago, cotação de frete e persistência em D1.',
-      role: 'Arquitetura, front-end, API e integrações',
-      highlights: [
-        'Checkout transparente sem sair do domínio da loja',
-        'Preço com fonte única, vindo do catálogo gerado no build',
-        'Webhooks com verificação de assinatura e idempotência',
-      ],
-    },
-    'mecanica-alvorada': {
-      kind: 'Site de serviços automotivos',
-      summary:
-        'Site institucional para oficina mecânica em Cafelândia. Serviços, contato direto por WhatsApp e carregamento rápido em conexão ruim.',
-      role: 'Design e implementação',
-      highlights: [
-        'Página única com hierarquia de serviço clara',
-        'Contato a um toque, sem formulário morto',
-        'Peso reduzido para conexão móvel',
-      ],
-    },
-    'through-the-years': {
-      kind: 'Galeria pessoal de fotos e vídeos',
-      summary:
-        'Acervo próprio com 1.176 mídias, filtro por cidade e data, thumbnails geradas no build e paginação incremental.',
-      role: 'Pipeline de mídia e interface',
-      highlights: [
-        'Thumbnails e metadados gerados fora do runtime',
-        'Filtro por cidade com estado na URL',
-        'Carregamento incremental por bloco',
-      ],
-    },
-    'vermelho-celestial': {
-      kind: 'Landing page e catálogo de moda íntima',
-      summary:
-        'Identidade editorial, catálogo e navegação mobile-first em HTML e CSS puro, sem build.',
-      role: 'Design e implementação',
-      highlights: [
-        'Direção de arte editorial aplicada à vitrine',
-        'Navegação mobile-first com CSS puro',
-        'Base de código sem dependências',
-      ],
-      archived: 'domínio saiu do ar; código aberto segue no GitHub',
-    },
-  },
+  site: sitePt,
 }

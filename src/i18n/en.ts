@@ -1,4 +1,5 @@
 ﻿import type { Dict } from '@/i18n/types'
+import { siteEn } from '@/i18n/site.en'
 
 export const en: Dict = {
   locale: 'en',
@@ -6,7 +7,7 @@ export const en: Dict = {
   meta: {
     title: 'Abelha Shopping - Beeletronic',
     description:
-      'Website agency, electronics repair and software solutions. Fast storefronts, transparent checkouts and typed APIs.',
+      'Website agency, electronics repair and software solutions. Beeletronic API: an LLM for fashion and footwear catalogues.',
   },
   skip: 'Skip to content',
   nav: {
@@ -21,22 +22,6 @@ export const en: Dict = {
     accent: 'to create it.',
     lead:
       'Front-end and edge with TypeScript. I build fast storefronts, transparent checkouts and typed APIs that hold up under real traffic — with no heavy framework in the way.',
-  },
-  metrics: [
-    { value: '3', label: 'projects live' },
-    { value: '1', label: 'archived · 2024' },
-    { value: '1,176', label: 'media indexed' },
-    { value: '8', label: 'parity tests' },
-  ],
-  work: {
-    eyebrow: 'selected work / 2026',
-    title: 'What is in production',
-    lead:
-      'A footwear marketplace in production: storefront served at the edge, a strict TypeScript API, transparent checkout and a single source of price from the catalogue built at build time.',
-    live: 'live site',
-    repo: 'code',
-    roleLabel: 'role',
-    stackLabel: 'Stack for',
   },
   case: {
     eyebrow: 'case study / new tenis store',
@@ -82,51 +67,5 @@ storefront worker ──proxy──▶ API worker ──▶ D1
     badge: 'HTTPS connection · TLS 1.3',
     links: 'Profiles',
   },
-  projects: {
-    'new-tenis-store': {
-      kind: 'Marketplace and transparent checkout',
-      summary:
-        'Shoe store running in production. Static storefront served at the edge and a strict TypeScript API with Mercado Pago, shipping quotes and D1 persistence.',
-      role: 'Architecture, front end, API and integrations',
-      highlights: [
-        "Transparent checkout without leaving the store's domain",
-        'Single source of price, coming from the catalogue built at build time',
-        'Webhooks with signature verification and idempotency',
-      ],
-    },
-    'mecanica-alvorada': {
-      kind: 'Automotive services website',
-      summary:
-        'Institutional site for an auto repair shop in Cafelândia. Services, direct contact on WhatsApp and fast loading on a poor connection.',
-      role: 'Design and implementation',
-      highlights: [
-        'Single page with a clear service hierarchy',
-        'One-tap contact, no dead form',
-        'Reduced weight for mobile connections',
-      ],
-    },
-    'through-the-years': {
-      kind: 'Personal photo and video gallery',
-      summary:
-        'My own archive with 1,176 media items, filtered by city and date, thumbnails generated at build time and incremental pagination.',
-      role: 'Media pipeline and interface',
-      highlights: [
-        'Thumbnails and metadata generated outside runtime',
-        'City filter with state in the URL',
-        'Incremental loading by block',
-      ],
-    },
-    'vermelho-celestial': {
-      kind: 'Landing page and lingerie catalogue',
-      summary:
-        'Editorial identity, catalogue and mobile-first navigation in plain HTML and CSS, no build step.',
-      role: 'Design and implementation',
-      highlights: [
-        'Editorial art direction applied to the storefront',
-        'Mobile-first navigation with plain CSS',
-        'Dependency-free codebase',
-      ],
-      archived: 'domain is offline; the code stays open on GitHub',
-    },
-  },
+  site: siteEn,
 }

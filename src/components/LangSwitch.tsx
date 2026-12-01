@@ -1,13 +1,14 @@
 import { FlagBR, FlagUS } from '@/components/Flags'
-import { langHref, locale, t } from '@/i18n'
+import { locale, t } from '@/i18n'
 import type { Locale } from '@/i18n/types'
+import { pageHref, type PageKey } from '@/site/routes'
 
 const options: readonly { id: Locale; label: string; Flag: () => React.JSX.Element }[] = [
   { id: 'pt', label: t.lang.pt, Flag: FlagBR },
   { id: 'en', label: t.lang.en, Flag: FlagUS },
 ]
 
-export function LangSwitch() {
+export function LangSwitch({ page }: { page: PageKey }) {
   return (
     <div className="lang" role="group" aria-label="Idioma / Language">
       {options.map((option) => {
@@ -16,7 +17,7 @@ export function LangSwitch() {
           <a
             key={option.id}
             className={`lang__btn${current ? ' is-current' : ''}`}
-            href={langHref(option.id)}
+            href={pageHref(option.id, page)}
             hrefLang={option.id}
             aria-current={current ? 'true' : undefined}
           >

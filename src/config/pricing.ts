@@ -1,0 +1,77 @@
+export type PlanId = 'free' | 'starter' | 'pro' | 'business'
+
+export const PRICE_TRIAL_CENTS = 990
+export const PRICE_STARTER_CENTS = 2900
+export const TRIAL_DAYS = 30
+
+export const PRICE_PRO_CENTS = 9900
+export const PRICE_BUSINESS_CENTS = 29900
+
+export type Plan = {
+  readonly id: PlanId
+  readonly cents: number
+  readonly trialCents?: number
+  readonly requestsPerMonth: number | null
+  readonly requestsPerDay: number | null
+  readonly tokensOut: number
+  readonly models: string
+  readonly keys: number
+  readonly batch?: boolean
+  readonly webhook?: boolean
+  readonly support?: boolean
+}
+
+export const plans: readonly Plan[] = [
+  {
+    id: 'free',
+    cents: 0,
+    requestsPerMonth: null,
+    requestsPerDay: 50,
+    tokensOut: 400,
+    models: '8B',
+    keys: 1,
+  },
+  {
+    id: 'starter',
+    cents: PRICE_STARTER_CENTS,
+    trialCents: PRICE_TRIAL_CENTS,
+    requestsPerMonth: 1000,
+    requestsPerDay: null,
+    tokensOut: 2000,
+    models: '8B + 70B',
+    keys: 5,
+  },
+  {
+    id: 'pro',
+    cents: PRICE_PRO_CENTS,
+    requestsPerMonth: 10000,
+    requestsPerDay: null,
+    tokensOut: 20000,
+    models: '70B',
+    keys: 10,
+    batch: true,
+    webhook: true,
+  },
+  {
+    id: 'business',
+    cents: PRICE_BUSINESS_CENTS,
+    requestsPerMonth: 50000,
+    requestsPerDay: null,
+    tokensOut: 100000,
+    models: '70B',
+    keys: 25,
+    batch: true,
+    webhook: true,
+    support: true,
+  },
+]
+
+export const formatBRL = (cents: number, locale: 'pt' | 'en'): string =>
+  new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-US', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+  }).format(cents / 100)
+
+export const formatNumber = (value: number, locale: 'pt' | 'en'): string =>
+  new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-US').format(value)

@@ -20,17 +20,6 @@ export function Hero() {
           </a>
         </div>
       </div>
-
-      <div className="wrap">
-        <dl className="metrics">
-          {t.metrics.map((metric) => (
-            <div className="metrics__item" key={metric.label}>
-              <dt className="metrics__label">{metric.label}</dt>
-              <dd className="metrics__value">{metric.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   )
 }

@@ -1,11 +1,103 @@
 export type Locale = 'pt' | 'en'
 
-export type ProjectCopy = {
-  readonly kind: string
-  readonly summary: string
-  readonly role: string
-  readonly highlights: readonly string[]
-  readonly archived?: string
+export type SiteCopy = {
+  readonly nav: {
+    readonly api: string
+    readonly pricing: string
+    readonly docs: string
+    readonly app: string
+    readonly signIn: string
+  }
+  readonly strip: { readonly text: string; readonly cta: string }
+  readonly api: {
+    readonly eyebrow: string
+    readonly title: string
+    readonly lead: string
+    readonly problemTitle: string
+    readonly problem: readonly string[]
+    readonly endpointsTitle: string
+    readonly endpoints: readonly { readonly name: string; readonly summary: string }[]
+    readonly curlTitle: string
+    readonly curl: string
+    readonly ctaTitle: string
+    readonly ctaBody: string
+    readonly cta: string
+  }
+  readonly pricing: {
+    readonly eyebrow: string
+    readonly title: string
+    readonly lead: string
+    readonly perMonth: string
+    readonly perDay: string
+    readonly free: string
+    readonly trialNote: string
+    readonly quota: string
+    readonly tokens: string
+    readonly models: string
+    readonly keys: string
+    readonly compareTitle: string
+    readonly compareNote: string
+    readonly faqTitle: string
+    readonly faq: readonly { readonly q: string; readonly a: string }[]
+    readonly lgpdTitle: string
+    readonly lgpd: string
+  }
+  readonly docs: {
+    readonly eyebrow: string
+    readonly title: string
+    readonly lead: string
+    readonly quickstartTitle: string
+    readonly quickstart: readonly string[]
+    readonly authTitle: string
+    readonly authBody: string
+    readonly authCode: string
+    readonly endpointsTitle: string
+    readonly errorsTitle: string
+    readonly errors: readonly { readonly code: string; readonly name: string; readonly body: string }[]
+    readonly limitsTitle: string
+    readonly limits: readonly string[]
+    readonly sdkTitle: string
+    readonly sdkCode: string
+  }
+  readonly app: {
+    readonly eyebrow: string
+    readonly title: string
+    readonly lead: string
+    readonly keysTitle: string
+    readonly usageTitle: string
+    readonly planTitle: string
+    readonly invoicesTitle: string
+    readonly labels: {
+      readonly name: string
+      readonly prefix: string
+      readonly created: string
+      readonly status: string
+      readonly active: string
+      readonly revoked: string
+      readonly requests: string
+      readonly tokens: string
+      readonly plan: string
+      readonly renews: string
+      readonly trial: string
+      readonly invoice: string
+      readonly amount: string
+      readonly date: string
+      readonly open: string
+    }
+  }
+  readonly signIn: {
+    readonly eyebrow: string
+    readonly title: string
+    readonly lead: string
+    readonly label: string
+    readonly placeholder: string
+    readonly submit: string
+    readonly sentTitle: string
+    readonly sentBody: string
+    readonly back: string
+    readonly mockNote: string
+  }
+  readonly footerNote: string
 }
 
 export type Dict = {
@@ -28,16 +120,6 @@ export type Dict = {
     readonly accent: string
     readonly lead: string
   }
-  readonly metrics: readonly { readonly value: string; readonly label: string }[]
-  readonly work: {
-    readonly eyebrow: string
-    readonly title: string
-    readonly lead: string
-    readonly live: string
-    readonly repo: string
-    readonly roleLabel: string
-    readonly stackLabel: string
-  }
   readonly case: {
     readonly eyebrow: string
     readonly title: string
@@ -51,5 +133,5 @@ export type Dict = {
     readonly badge: string
     readonly links: string
   }
-  readonly projects: Readonly<Record<string, ProjectCopy>>
+  readonly site: SiteCopy
 }
