@@ -2,7 +2,7 @@
 #
 # bee-free        -> gemini-2.5-flash-lite (Google AI Studio)
 # bee-free-cloud  -> mesmo modelo, rota separada para fallback
-# bee-pro         -> modelo maior no mesmo provedor
+# bee-pro         -> gemini-pro-latest, modelo maior do mesmo provedor
 #
 # Requer GEMINI_API_KEY no ambiente. Sem chave, a rota falha e o gateway
 # devolve 503 — o app trata isso sem quebrar a tela.
