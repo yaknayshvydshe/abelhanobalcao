@@ -58,10 +58,40 @@ src/
 Preto `#0a0a0b` e amarelo `#fedd24`, do projeto de identidade "Bee". O amarelo é o único
 acento.
 
+## Rodar localmente
+
+### Sem Docker
+
+```bash
+npm install
+npm run build && npm run build:server
+node dist-server/server.js
+```
+
+Sobe o site e `/api/ai/*` na porta 8791. Sem o gateway no ar, `/api/ai/chat` responde
+`503 gateway_unreachable` — que é o comportamento esperado.
+
+### Com Docker
+
+```bash
+cp .env.example .env   # preencha CLOUD_API_KEY se for usar provedor hospedado
+docker compose up --build
+```
+
+| Serviço | Porta | Papel |
+| --- | --- | --- |
+| `app` | 8791 | Fastify + site + `/api/ai/*` |
+| `litellm` | 4000 | gateway com as três rotas e fallback |
+| `ollama` | 11434 | modelo local |
+| `postgres` | interno | chaves virtuais e gasto do LiteLLM |
+
+O modelo local é puxado do HuggingFace (`jedisct1/MiMo-7B-RL-GGUF:Q4_K_M`) e renomeado
+para `mimo:7b` no serviço `model-pull`. São ~4 GB de download no primeiro `up`.
+
 ## Deploy
 
-Destino definido: Cloudflare. O repositório ainda não tem `wrangler.toml` nem Worker — isso
-entra na fase de backend. O `public/_redirects` já está pronto para Cloudflare Pages.
+Destino definido: Cloudflare para o site; o Worker/D1 ainda não existe. O
+`public/_redirects` já está pronto para Cloudflare Pages.
 
 `hreflang`, canonical e sitemap apontam para `https://beeletronic.vercel.app`; troque pelo
 domínio final antes de publicar.
