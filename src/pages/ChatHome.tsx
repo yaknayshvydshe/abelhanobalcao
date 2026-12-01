@@ -5,12 +5,18 @@ import { t } from '@/i18n'
 type Place = { name: string; distance: string; tag: string }
 type Group = { category: string; items: Place[] }
 
+const unavailableText =
+  t.locale === 'pt'
+    ? 'O agente não respondeu. Verifique se o gateway está no ar e se a chave do modelo está configurada.'
+    : 'The agent did not answer. Check that the gateway is up and the model key is set.'
+
 export function ChatHome() {
   const copy = t.site.chat
   const [value, setValue] = useState('')
   const [model, setModel] = useState(copy.model)
   const [thinking, setThinking] = useState(false)
   const [groups, setGroups] = useState<Group[]>([])
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -28,15 +34,21 @@ export function ChatHome() {
   const search = async (query: string) => {
     setThinking(true)
     setGroups([])
+    setFailed(false)
     const started = Date.now()
+
     try {
       const response = await fetch(`/api/ai/search?q=${encodeURIComponent(query)}`)
       const data = (await response.json()) as { groups?: Group[] }
       const elapsed = Date.now() - started
       if (elapsed < 900) await new Promise((resolve) => setTimeout(resolve, 900 - elapsed))
-      setGroups(Array.isArray(data.groups) ? data.groups : [])
+
+      const list = response.ok && Array.isArray(data.groups) ? data.groups : []
+      setGroups(list)
+      if (list.length === 0) setFailed(true)
     } catch {
       setGroups([])
+      setFailed(true)
     } finally {
       setThinking(false)
     }
@@ -119,6 +131,8 @@ export function ChatHome() {
           </p>
         )}
 
+        {!thinking && failed && <p className="chat__thinking">{unavailableText}</p>}
+
         {!thinking && groups.length > 0 && (
           <div className="results">
             {groups.map((group) => (
@@ -136,7 +150,6 @@ export function ChatHome() {
                 </ul>
               </div>
             ))}
-            <p className="results__note">{copy.demoNote}</p>
           </div>
         )}
 

@@ -47,36 +47,6 @@ const limitBody = (reason: string, used: number, limit: number, retryAfter?: num
   ...(retryAfter ? { retryAfter } : {}),
 })
 
-type Place = { name: string; distance: string; tag: string }
-type Group = { category: string; items: Place[] }
-
-const demoGroups = (): Group[] => [
-  {
-    category: 'Supermercados',
-    items: [
-      { name: 'Carrefour', distance: '1,2 km', tag: 'mercado' },
-      { name: 'Assaí Atacadista', distance: '2,4 km', tag: 'atacado' },
-      { name: 'Pão de Açúcar', distance: '3,1 km', tag: 'mercado' },
-    ],
-  },
-  {
-    category: 'Restaurantes',
-    items: [
-      { name: "McDonald's", distance: '800 m', tag: 'fast food' },
-      { name: 'Burger King', distance: '1,5 km', tag: 'fast food' },
-      { name: 'Subway', distance: '2,0 km', tag: 'sanduíche' },
-    ],
-  },
-  {
-    category: 'Lojas',
-    items: [
-      { name: 'Renner', distance: '2,2 km', tag: 'moda' },
-      { name: 'Centauro', distance: '2,8 km', tag: 'esporte' },
-      { name: 'Drogasil', distance: '600 m', tag: 'farmácia' },
-    ],
-  },
-]
-
 export async function aiRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/ai/model', async () => ({
     model: process.env.MODEL_LABEL ?? 'bee-flash-lite',
@@ -89,12 +59,25 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
       return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
     }
 
-    return reply.send({
-      query: q,
-      demo: true,
-      note: 'Resultados de demonstração: marcas reais, distâncias fictícias. A busca geoespacial real exige chave de Google Places ou token do MapKit.',
-      groups: demoGroups(),
-    })
+    const result = await chat('public-search', 'starter', [
+      {
+        role: 'system',
+        content:
+          'Voce e um agente de descoberta local. Responda SOMENTE JSON valido, sem markdown, no formato {"groups":[{"category":"Supermercados","items":[{"name":"Carrefour","distance":"1,2 km","tag":"mercado"}]}]}. Traga 3 categorias com 3 itens cada, variando conforme a pergunta.',
+      },
+      { role: 'user', content: q },
+    ])
+
+    if (!result.ok) {
+      return reply.code(result.status).send({ error: result.code })
+    }
+
+    try {
+      const parsed = JSON.parse(result.text) as { groups?: unknown }
+      return reply.send({ query: q, model: result.model, groups: Array.isArray(parsed.groups) ? parsed.groups : [] })
+    } catch {
+      return reply.code(502).send({ error: 'invalid_model_output' })
+    }
   })
 
   app.post('/api/ai/chat', async (request, reply) => {
