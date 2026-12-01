@@ -1,20 +1,19 @@
 ﻿# LiteLLM proxy — três rotas com fallback em cascata.
 #
-# bee-free        -> MiMo-7B local (Ollama, CPU)
-# bee-free-cloud  -> MiMo em provedor hospedado
-# bee-pro         -> modelo maior hospedado
+# bee-free        -> Qwen3 4B no Ollama do host (CPU)
+# bee-free-cloud  -> mesma rota local nesta fase, trocável por provedor via .env
+# bee-pro         -> idem
 #
-# ATENÇÃO: "mimo:7b" não é uma tag oficial do registry público do Ollama.
-# Suba o GGUF que você escolher e ajuste o nome abaixo para o que o
-# `ollama list` mostrar. Sem isso a rota bee-free falha e cai no fallback.
+# O Ollama roda fora do Docker, na máquina host, na porta 11434.
+# host.docker.internal resolve para o host no Docker Desktop.
 
 model_list:
   - model_name: bee-free
     litellm_params:
-      model: ollama_chat/mimo:v2.6
-      api_base: http://ollama:11434
+      model: ollama_chat/qwen3-4b-abliterated:latest
+      api_base: http://host.docker.internal:11434
       rpm: 60
-      timeout: 120
+      timeout: 600
 
   - model_name: bee-free-cloud
     litellm_params:

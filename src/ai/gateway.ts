@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+﻿import { createHash } from 'node:crypto'
 import type { PlanId } from '../config/pricing'
 
 const GATEWAY_URL = process.env.LITELLM_URL ?? 'http://litellm:4000'
@@ -44,7 +44,7 @@ export async function chat(
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${virtualKey(storeId)}`,
+        authorization: `Bearer ${process.env.LITELLM_KEY ?? virtualKey(storeId)}`,
       },
       body: JSON.stringify({
         model: route[plan],

@@ -8,7 +8,7 @@
       LITELLM_URL: http://litellm:4000
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       LOG_LEVEL: info
-      MODEL_LABEL: ${MODEL_LABEL:-MiMo V2.6 Flash}
+      MODEL_LABEL: ${MODEL_LABEL:-Qwen3 4B local}
     depends_on:
       - litellm
 
@@ -25,30 +25,11 @@
       CLOUD_MODEL: ${CLOUD_MODEL}
       PRO_MODEL: ${PRO_MODEL}
       CLOUD_API_KEY: ${CLOUD_API_KEY}
+      CLOUD_API_BASE: ${CLOUD_API_BASE}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
-      - ollama
       - postgres
-
-  ollama:
-    image: ollama/ollama:latest
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama:/root/.ollama
-
-  model-pull:
-    image: ollama/ollama:latest
-    depends_on:
-      - ollama
-    environment:
-      OLLAMA_HOST: http://ollama:11434
-      MIMO_MODEL: ${MIMO_MODEL:-hf.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF:Q4_K_M}
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        until ollama list > /dev/null 2>&1; do sleep 2; done
-        ollama pull "$$MIMO_MODEL"
-        ollama cp "$$MIMO_MODEL" mimo:v2.6 || true
 
   postgres:
     image: postgres:16-alpine
@@ -65,5 +46,4 @@
       retries: 10
 
 volumes:
-  ollama:
   pgdata:
