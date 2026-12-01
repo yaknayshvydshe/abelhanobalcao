@@ -29,10 +29,10 @@ export const pt: Dict = {
     { value: '8', label: 'testes de paridade' },
   ],
   work: {
-    eyebrow: 'trabalho selecionado / 2024 — 2026',
-    title: 'Três no ar, um arquivado',
+    eyebrow: 'trabalho selecionado / 2026',
+    title: 'O que está em produção',
     lead:
-      'Cada um com um problema diferente: vender, ser encontrado, organizar acervo. Os três primeiros respondem hoje — o quarto saiu do ar e o código continua aberto.',
+      'Um marketplace de calçados em produção: vitrine servida na borda, API em TypeScript strict, checkout transparente e preço com fonte única no catálogo gerado no build.',
     live: 'ver no ar',
     repo: 'código',
     roleLabel: 'função',

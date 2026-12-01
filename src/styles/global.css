@@ -335,6 +335,10 @@ dl {
   gap: 1rem;
 }
 
+.grid--single {
+  grid-template-columns: minmax(0, 720px);
+}
+
 .card {
   height: 100%;
   display: flex;

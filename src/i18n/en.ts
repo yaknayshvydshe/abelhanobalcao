@@ -29,10 +29,10 @@ export const en: Dict = {
     { value: '8', label: 'parity tests' },
   ],
   work: {
-    eyebrow: 'selected work / 2024 — 2026',
-    title: 'Three live, one archived',
+    eyebrow: 'selected work / 2026',
+    title: 'What is in production',
     lead:
-      'Each one with a different problem: sell, be found, organise an archive. The first three answer today — the fourth went offline and its code stays open.',
+      'A footwear marketplace in production: storefront served at the edge, a strict TypeScript API, transparent checkout and a single source of price from the catalogue built at build time.',
     live: 'live site',
     repo: 'code',
     roleLabel: 'role',

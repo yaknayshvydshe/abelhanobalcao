@@ -53,6 +53,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Work() {
+  const featured = projects.filter((project) => project.slug === 'new-tenis-store')
+
   return (
     <section className="section" id="trabalho" aria-labelledby="work-title">
       <div className="wrap">
@@ -64,8 +66,8 @@ export function Work() {
           <p className="section__lead">{t.work.lead}</p>
         </header>
 
-        <div className="grid">
-          {projects.map((project, index) => (
+        <div className="grid grid--single">
+          {featured.map((project, index) => (
             <Reveal key={project.slug} delay={index * 60}>
               <ProjectCard project={project} index={index} />
             </Reveal>
