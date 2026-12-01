@@ -27,8 +27,15 @@ model_list:
       api_key: os.environ/GEMINI_API_KEY
       rpm: 300
 
+  - model_name: bee-hf
+    litellm_params:
+      model: huggingface/Qwen/Qwen2.5-72B-Instruct
+      api_key: os.environ/HUGGINGFACE_API_KEY
+      rpm: 30
+      timeout: 120
 router_settings:
   fallbacks:
+    - bee-hf: ["bee-free"]
     - bee-free: ["bee-free-cloud"]
     - bee-free-cloud: ["bee-pro"]
   num_retries: 1
