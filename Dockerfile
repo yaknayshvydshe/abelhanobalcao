@@ -1,13 +1,13 @@
-﻿FROM node:22-alpine AS build
+﻿FROM oven/bun:1 AS build
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY . .
-RUN npm run build && npm run build:server
+RUN bun run build && bun run build:server
 
-FROM node:22-alpine AS run
+FROM oven/bun:1 AS run
 WORKDIR /app
 ENV NODE_ENV=production
 
@@ -17,4 +17,4 @@ COPY --from=build /app/dist-server ./dist-server
 COPY --from=build /app/public ./public
 
 EXPOSE 8791
-CMD ["node", "dist-server/server.js"]
+CMD ["bun", "dist-server/server.js"]

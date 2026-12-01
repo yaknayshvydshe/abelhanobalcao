@@ -1,4 +1,4 @@
-# beeletronic
+﻿# beeletronic
 
 Site da Abelha Shopping - Beeletronic e da Beeletronic API — React 19 + TypeScript strict + Vite,
 em português e inglês.
@@ -28,14 +28,20 @@ Resend ou Mercado Pago neste repositório ainda. Login, chaves, uso e faturas us
 Preços vêm de `src/config/pricing.ts` — fonte única, como o brief exige. Nenhum valor
 hardcoded em página.
 
+## Toolchain
+
+Bun 1.4 para install, scripts e runtime do servidor. O bun.lock e o unico lockfile;
+nao ha package-lock.json. O package.json continua compativel com Node, entao CI
+que so tenha Node ainda roda os scripts pelo npm.
+
 ## Scripts
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run dev` | servidor local em `http://localhost:5173` |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run build` | typecheck + build em `dist/` |
-| `npm run preview` | serve o build local, com o mesmo fallback de rotas |
+| `bun run dev` | servidor local em `http://localhost:5173` |
+| `bun run typecheck` | `tsc --noEmit` |
+| `bun run build` | typecheck + build em `dist/` |
+| `bun run preview` | serve o build local, com o mesmo fallback de rotas |
 
 ## Estrutura
 
@@ -63,9 +69,9 @@ acento.
 ### Sem Docker
 
 ```bash
-npm install
-npm run build && npm run build:server
-node dist-server/server.js
+bun install
+bun run build && bun run build:server
+bun dist-server/server.js
 ```
 
 Sobe o site e `/api/ai/*` na porta 8791. Sem o gateway no ar, `/api/ai/chat` responde
