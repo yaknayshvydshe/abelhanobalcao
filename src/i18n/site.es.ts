@@ -36,7 +36,7 @@ export const siteEs: SiteCopy = {
     "tone": "directo"
   }'`,
     ctaTitle: 'Empieza por el Starter',
-    ctaBody: 'R$ 9,90 el primer mes, R$ 29,00 después. 1.000 peticiones al mes y 5 claves.',
+    ctaBody: 'R$ 9,90 el primer mes, R$ 49,90 después. 1.500 peticiones al mes y 5 claves.',
     cta: 'ver precios',
   },
   pricing: {

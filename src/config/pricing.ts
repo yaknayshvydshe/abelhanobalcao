@@ -37,7 +37,7 @@ export const plans: readonly Plan[] = [
     id: 'starter',
     cents: PRICE_STARTER_CENTS,
     trialCents: PRICE_TRIAL_CENTS,
-    requestsPerMonth: 1000,
+    requestsPerMonth: 1500,
     requestsPerDay: null,
     tokensOut: 2000,
     models: '8B + 70B',

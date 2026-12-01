@@ -36,7 +36,7 @@ export const sitePt: SiteCopy = {
     "tone": "direto"
   }'`,
     ctaTitle: 'Comece pelo Starter',
-    ctaBody: 'R$ 9,90 no primeiro mês, R$ 29,00 depois. 1.000 requisições por mês e 5 chaves.',
+    ctaBody: 'R$ 9,90 no primeiro mês, R$ 49,90 depois. 1.500 requisições por mês e 5 chaves.',
     cta: 'ver preços',
   },
   pricing: {
