@@ -8,7 +8,21 @@ type Group = { category: string; items: Place[] }
 const unavailableText =
   t.locale === 'pt'
     ? 'O agente não respondeu. Verifique se o gateway está no ar e se a chave do modelo está configurada.'
-    : 'The agent did not answer. Check that the gateway is up and the model key is set.'
+    : 'El agente no respondió. Verifica si el gateway está activo y la clave del modelo configurada.'
+
+const parseGroups = (raw: string): Group[] => {
+  const clean = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '')
+  const start = clean.indexOf('{')
+  const end = clean.lastIndexOf('}')
+  if (start < 0 || end <= start) return []
+
+  try {
+    const parsed = JSON.parse(clean.slice(start, end + 1)) as { groups?: unknown }
+    return Array.isArray(parsed.groups) ? (parsed.groups as Group[]) : []
+  } catch {
+    return []
+  }
+}
 
 export function ChatHome() {
   const copy = t.site.chat
@@ -16,6 +30,7 @@ export function ChatHome() {
   const [model, setModel] = useState(copy.model)
   const [thinking, setThinking] = useState(false)
   const [groups, setGroups] = useState<Group[]>([])
+  const [partial, setPartial] = useState('')
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -34,20 +49,58 @@ export function ChatHome() {
   const search = async (query: string) => {
     setThinking(true)
     setGroups([])
+    setPartial('')
     setFailed(false)
-    const started = Date.now()
 
     try {
-      const response = await fetch(`/api/ai/search?q=${encodeURIComponent(query)}`)
-      const data = (await response.json()) as { groups?: Group[] }
-      const elapsed = Date.now() - started
-      if (elapsed < 900) await new Promise((resolve) => setTimeout(resolve, 900 - elapsed))
+      const response = await fetch(`/api/ai/stream?q=${encodeURIComponent(query)}`)
+      if (!response.ok || !response.body) {
+        setFailed(true)
+        return
+      }
 
-      const list = response.ok && Array.isArray(data.groups) ? data.groups : []
-      setGroups(list)
-      if (list.length === 0) setFailed(true)
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let text = ''
+
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+
+        buffer += decoder.decode(value, { stream: true })
+        const blocks = buffer.split('\n\n')
+        buffer = blocks.pop() ?? ''
+
+        for (const block of blocks) {
+          const event = /^event: (.+)$/m.exec(block)?.[1]
+          const dataLine = /^data: (.+)$/m.exec(block)?.[1]
+          if (!event || !dataLine) continue
+
+          const payload = JSON.parse(dataLine) as { text?: string; code?: string }
+
+          if (event === 'delta' && payload.text) {
+            text += payload.text
+            setThinking(false)
+            setPartial(text)
+          }
+
+          if (event === 'error') {
+            setFailed(true)
+            setThinking(false)
+            return
+          }
+        }
+      }
+
+      const parsed = parseGroups(text)
+      if (parsed.length > 0) {
+        setGroups(parsed)
+        setPartial('')
+      } else if (text.trim().length === 0) {
+        setFailed(true)
+      }
     } catch {
-      setGroups([])
       setFailed(true)
     } finally {
       setThinking(false)
@@ -132,6 +185,8 @@ export function ChatHome() {
         )}
 
         {!thinking && failed && <p className="chat__thinking">{unavailableText}</p>}
+
+        {!thinking && partial.length > 0 && <p className="chat__partial">{partial}</p>}
 
         {!thinking && groups.length > 0 && (
           <div className="results">

@@ -1533,3 +1533,13 @@ dl {
 @media (max-width: 680px) {
   .results { grid-template-columns: 1fr; }
 }
+.chat__partial {
+  width: min(820px, 100%);
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+  white-space: pre-wrap;
+}

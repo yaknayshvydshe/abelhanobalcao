@@ -1,87 +1,169 @@
-﻿import { createHash } from 'node:crypto'
-import type { PlanId } from '../config/pricing'
+﻿const GATEWAY_URL = process.env.LITELLM_URL ?? 'http://localhost:4000'
+const GATEWAY_KEY = process.env.LITELLM_KEY ?? process.env.LITELLM_MASTER_KEY ?? ''
+const DEFAULT_MODEL = process.env.BEE_ROUTE ?? 'bee-free'
+const TIMEOUT_MS = Number(process.env.LITELLM_TIMEOUT_MS ?? 60_000)
+const MAX_ATTEMPTS = 3
 
-const GATEWAY_URL = process.env.LITELLM_URL ?? 'http://localhost:4000'
-const MASTER_KEY = process.env.LITELLM_MASTER_KEY ?? ''
+export type ChatRole = 'system' | 'user' | 'assistant'
 
-/** Rota do gateway por plano. O fallback entre elas fica no config.yaml do LiteLLM. */
-const route: Record<PlanId, string> = {
-  free: 'bee-free',
-  starter: 'bee-free-cloud',
-  pro: 'bee-pro',
-  business: 'bee-pro',
+export type ChatMessage = {
+  readonly role: ChatRole
+  readonly content: string
 }
 
-/**
- * Chave virtual por loja, derivada do id. Determinística: a mesma loja sempre
- * recebe a mesma chave, sem precisar de tabela local nesta fase.
- */
-export function virtualKey(storeId: string): string {
-  return 'sk-bee-' + createHash('sha256').update(storeId + MASTER_KEY).digest('hex').slice(0, 32)
+export type ChatOptions = {
+  readonly model?: string
+  readonly maxTokens?: number
+  readonly temperature?: number
+  readonly signal?: AbortSignal
 }
 
-export type ChatMessage = { readonly role: 'system' | 'user' | 'assistant'; readonly content: string }
+export type ChatSuccess = {
+  readonly ok: true
+  readonly text: string
+  readonly model: string
+  readonly usage?: { readonly prompt: number; readonly completion: number }
+}
 
-export type ChatResult =
-  | { readonly ok: true; readonly text: string; readonly model: string }
-  | { readonly ok: false; readonly status: 429 | 503; readonly code: string; readonly retryAfter?: number }
+export type ChatFailure = {
+  readonly ok: false
+  readonly status: 429 | 502 | 503
+  readonly code: string
+  readonly retryAfter?: number
+}
 
-type LiteLLMResponse = {
-  choices?: { message?: { content?: string } }[]
+export type ChatResult = ChatSuccess | ChatFailure
+
+type CompletionResponse = {
+  choices?: { message?: { content?: string }; delta?: { content?: string } }[]
   model?: string
+  usage?: { prompt_tokens?: number; completion_tokens?: number }
+}
+
+const retryable = (status: number): boolean => status === 429 || status === 503
+
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
+
+const headers = (): HeadersInit => ({
+  'content-type': 'application/json',
+  authorization: `Bearer ${GATEWAY_KEY}`,
+})
+
+const body = (messages: readonly ChatMessage[], options: ChatOptions, stream: boolean): string =>
+  JSON.stringify({
+    model: options.model ?? DEFAULT_MODEL,
+    messages,
+    max_tokens: options.maxTokens ?? 400,
+    temperature: options.temperature ?? 0.4,
+    ...(stream ? { stream: true } : {}),
+  })
+
+const toFailure = (status: number, retryAfter?: number): ChatFailure => {
+  if (status === 429) return { ok: false, status: 429, code: 'rate_limited', retryAfter }
+  return { ok: false, status: 503, code: `gateway_${status}`, retryAfter }
 }
 
 export async function chat(
-  storeId: string,
-  plan: PlanId,
   messages: readonly ChatMessage[],
-  signal?: AbortSignal,
-  opts?: { maxTokens?: number; temperature?: number },
+  options: ChatOptions = {},
 ): Promise<ChatResult> {
-  const started = Date.now()
+  let last: ChatFailure = { ok: false, status: 503, code: 'gateway_unreachable' }
 
-  try {
-    const response = await fetch(`${GATEWAY_URL}/v1/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${process.env.LITELLM_KEY ?? process.env.LITELLM_MASTER_KEY ?? virtualKey(storeId)}`,
-      },
-      body: JSON.stringify({
-        model: route[plan],
-        messages,
-        max_tokens: opts?.maxTokens ?? 400,
-        temperature: opts?.temperature ?? 0.4,
-      }),
-      signal,
-    })
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(`${GATEWAY_URL}/v1/chat/completions`, {
+        method: 'POST',
+        headers: headers(),
+        body: body(messages, options, false),
+        signal: options.signal ?? AbortSignal.timeout(TIMEOUT_MS),
+      })
 
-    if (response.status === 429) {
-      const retryAfter = Number(response.headers.get('retry-after') ?? '60')
-      return { ok: false, status: 429, code: 'model_rate_limited', retryAfter }
+      if (!response.ok) {
+        const retryAfter = Number(response.headers.get('retry-after') ?? '0') || undefined
+        last = toFailure(response.status, retryAfter)
+        if (retryable(response.status) && attempt < MAX_ATTEMPTS) {
+          await sleep(Math.min(8000, 400 * 2 ** (attempt - 1)) + Math.random() * 200)
+          continue
+        }
+        return last
+      }
+
+      const json = (await response.json()) as CompletionResponse
+      const text = json.choices?.[0]?.message?.content ?? ''
+
+      if (text.length === 0) {
+        last = { ok: false, status: 502, code: 'empty_completion' }
+        if (attempt < MAX_ATTEMPTS) continue
+        return last
+      }
+
+      return {
+        ok: true,
+        text,
+        model: json.model ?? options.model ?? DEFAULT_MODEL,
+        usage: {
+          prompt: json.usage?.prompt_tokens ?? 0,
+          completion: json.usage?.completion_tokens ?? 0,
+        },
+      }
+    } catch (error) {
+      const aborted = error instanceof Error && error.name === 'AbortError'
+      last = { ok: false, status: aborted ? 502 : 503, code: aborted ? 'timeout' : 'gateway_unreachable' }
+      if (!aborted && attempt < MAX_ATTEMPTS) {
+        await sleep(300 * attempt)
+        continue
+      }
+      return last
     }
+  }
 
-    if (!response.ok) {
-      return { ok: false, status: 503, code: `gateway_${response.status}` }
+  return last
+}
+
+/** Consome o SSE do LiteLLM e entrega apenas os deltas de texto. */
+export async function* stream(
+  messages: readonly ChatMessage[],
+  options: ChatOptions = {},
+): AsyncGenerator<string, void, void> {
+  const response = await fetch(`${GATEWAY_URL}/v1/chat/completions`, {
+    method: 'POST',
+    headers: headers(),
+    body: body(messages, options, true),
+    signal: options.signal ?? AbortSignal.timeout(TIMEOUT_MS * 3),
+  })
+
+  if (!response.ok || !response.body) {
+    throw new Error(`gateway_${response.status}`)
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n')
+    buffer = lines.pop() ?? ''
+
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed.startsWith('data:')) continue
+
+      const payload = trimmed.slice(5).trim()
+      if (payload === '[DONE]') return
+
+      try {
+        const parsed = JSON.parse(payload) as CompletionResponse
+        const delta = parsed.choices?.[0]?.delta?.content ?? ''
+        if (delta.length > 0) yield delta
+      } catch {
+        return
+      }
     }
-
-    const body = (await response.json()) as LiteLLMResponse
-    const text = body.choices?.[0]?.message?.content ?? ''
-
-    console.log(
-      JSON.stringify({
-        event: 'ai_call',
-        storeId,
-        plan,
-        route: route[plan],
-        model: body.model,
-        ms: Date.now() - started,
-        chars: text.length,
-      }),
-    )
-
-    return { ok: true, text, model: body.model ?? route[plan] }
-  } catch {
-    return { ok: false, status: 503, code: 'gateway_unreachable' }
   }
 }
+
+export const currentModel = (): string => DEFAULT_MODEL

@@ -1,13 +1,9 @@
-import type { FastifyInstance } from 'fastify'
+﻿import type { FastifyInstance } from 'fastify'
 import { plans, type PlanId } from '../config/pricing'
-import { chat, type ChatMessage } from './gateway'
-import { check, take, type Tenant } from './tenants'
+import { chat, currentModel, stream, type ChatMessage } from './gateway'
+import { check, type Tenant } from './tenants'
 
-type ChatBody = {
-  storeId?: unknown
-  plan?: unknown
-  messages?: unknown
-}
+type SearchBody = { q?: unknown }
 
 const isPlan = (value: unknown): value is PlanId =>
   typeof value === 'string' && plans.some((plan) => plan.id === value)
@@ -27,110 +23,106 @@ const parseMessages = (value: unknown): ChatMessage[] | null => {
   return parsed
 }
 
-const tenantFrom = (body: ChatBody): Tenant | null => {
-  if (typeof body.storeId !== 'string' || body.storeId.length === 0) return null
-  if (!isPlan(body.plan)) return null
+const tenantFrom = (query: { storeId?: string; plan?: string }): Tenant | null => {
+  if (typeof query.storeId !== 'string' || query.storeId.length === 0) return null
+  if (!isPlan(query.plan)) return null
 
   return {
-    storeId: body.storeId,
-    plan: body.plan,
+    storeId: query.storeId,
+    plan: query.plan,
     dailyRequests: 0,
     monthlyRequests: 0,
     monthlySpendCents: 0,
   }
 }
 
-const limitBody = (reason: string, used: number, limit: number, retryAfter?: number) => ({
-  error: reason,
-  used,
-  limit,
-  ...(retryAfter ? { retryAfter } : {}),
-})
+const SEARCH_SYSTEM =
+  'Voce e um agente de descoberta local. Responda SOMENTE JSON valido, sem markdown, no formato {"groups":[{"category":"Supermercados","items":[{"name":"Carrefour","distance":"1,2 km","tag":"mercado"}]}]}. Traga 3 categorias com 3 itens cada, variando conforme a pergunta.'
+
+const extractGroups = (raw: string): unknown[] => {
+  const clean = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '')
+  const start = clean.indexOf('{')
+  const end = clean.lastIndexOf('}')
+  if (start < 0 || end <= start) return []
+
+  try {
+    const parsed = JSON.parse(clean.slice(start, end + 1)) as { groups?: unknown }
+    return Array.isArray(parsed.groups) ? parsed.groups : []
+  } catch {
+    return []
+  }
+}
 
 export async function aiRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/ai/model', async () => ({
-    model: process.env.MODEL_LABEL ?? 'Bee v1.0 Flash',
-    route: 'bee-free',
+    model: process.env.MODEL_LABEL ?? 'bee-flash-lite',
+    route: currentModel(),
   }))
 
+  /** Busca estruturada: espera a resposta inteira e devolve os grupos. */
   app.get('/api/ai/search', async (request, reply) => {
-    const { q } = request.query as { q?: string }
-    if (!q || q.trim().length === 0) {
+    const { q } = request.query as SearchBody
+    if (typeof q !== 'string' || q.trim().length === 0) {
       return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
     }
 
-    const result = await chat('public-search', 'starter', [
-      {
-        role: 'system',
-        content:
-          'Voce e um agente de descoberta local. Responda SOMENTE JSON valido, sem markdown, no formato {"groups":[{"category":"Supermercados","items":[{"name":"Carrefour","distance":"1,2 km","tag":"mercado"}]}]}. Traga 3 categorias com 3 itens cada, variando conforme a pergunta.',
-      },
-      { role: 'user', content: q },
-    ], undefined, { maxTokens: 900, temperature: 0 })
+    const result = await chat(
+      [
+        { role: 'system', content: SEARCH_SYSTEM },
+        { role: 'user', content: q },
+      ],
+      { maxTokens: 900, temperature: 0 },
+    )
 
-    if (!result.ok) {
-      return reply.code(result.status).send({ error: result.code })
+    if (!result.ok) return reply.code(result.status).send({ error: result.code })
+
+    const groups = extractGroups(result.text)
+    if (groups.length === 0) {
+      return reply.code(502).send({ error: 'invalid_model_output', raw: result.text.slice(0, 400) })
     }
 
-    const raw = result.text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '')
-    const start = raw.indexOf('{')
-    const end = raw.lastIndexOf('}')
-    const slice = start >= 0 && end > start ? raw.slice(start, end + 1) : ''
-
-    try {
-      const parsed = JSON.parse(slice) as { groups?: unknown }
-      return reply.send({ query: q, model: result.model, groups: Array.isArray(parsed.groups) ? parsed.groups : [] })
-    } catch {
-      return reply.code(502).send({ error: 'invalid_model_output' })
-    }
+    return reply.send({ query: q, model: result.model, groups })
   })
 
-  app.post('/api/ai/chat', async (request, reply) => {
-    const body = (request.body ?? {}) as ChatBody
-    const tenant = tenantFrom(body)
-    const messages = parseMessages(body.messages)
-
-    if (!tenant) {
-      return reply.code(422).send({ error: 'invalid_payload', field: 'storeId ou plan' })
+  /** Chat em streaming SSE: cada evento carrega um delta de texto. */
+  app.get('/api/ai/stream', async (request, reply) => {
+    const { q } = request.query as SearchBody
+    if (typeof q !== 'string' || q.trim().length === 0) {
+      return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
     }
 
-    if (!messages) {
-      return reply.code(422).send({ error: 'invalid_payload', field: 'messages' })
+    reply.raw.writeHead(200, {
+      'content-type': 'text/event-stream; charset=utf-8',
+      'cache-control': 'no-cache, no-transform',
+      connection: 'keep-alive',
+      'x-accel-buffering': 'no',
+    })
+
+    const send = (event: string, data: unknown) => {
+      reply.raw.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
     }
 
-    const gate = check(tenant)
-    if (!gate.ok) {
-      const status = gate.reason === 'rate_minute' ? 429 : 429
-      reply.header('retry-after', String(gate.retryAfter ?? 60))
-      reply.header('x-ratelimit-limit', String(plans.find((p) => p.id === tenant.plan)?.requestsPerDay ?? 0))
-      return reply
-        .code(status)
-        .send(limitBody(gate.reason ?? 'quota_daily', 0, 0, gate.retryAfter))
-    }
+    try {
+      send('start', { model: currentModel() })
 
-    const result = await chat(tenant.storeId, tenant.plan, messages, AbortSignal.timeout(45_000))
-
-    if (!result.ok) {
-      if (result.status === 429) {
-        reply.header('retry-after', String(result.retryAfter ?? 60))
+      for await (const delta of stream([
+        { role: 'system', content: SEARCH_SYSTEM },
+        { role: 'user', content: q },
+      ], { maxTokens: 900, temperature: 0 })) {
+        send('delta', { text: delta })
       }
-      return reply.code(result.status).send({ error: result.code, retryAfter: result.retryAfter })
+
+      send('done', { ok: true })
+    } catch (error) {
+      send('error', { code: error instanceof Error ? error.message : 'stream_failed' })
+    } finally {
+      reply.raw.end()
     }
-
-    const counter = take(tenant)
-    reply.header('x-ratelimit-limit', String(counter.limit))
-    reply.header('x-ratelimit-remaining', String(Math.max(0, counter.limit - counter.used)))
-
-    return reply.send({ text: result.text, model: result.model, used: counter.used, limit: counter.limit })
   })
 
   app.get('/api/ai/limits', async (request, reply) => {
-    const query = request.query as { storeId?: string; plan?: string }
-    const tenant = tenantFrom({ storeId: query.storeId, plan: query.plan })
-
-    if (!tenant) {
-      return reply.code(422).send({ error: 'invalid_payload', field: 'storeId ou plan' })
-    }
+    const tenant = tenantFrom(request.query as { storeId?: string; plan?: string })
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'storeId ou plan' })
 
     const plan = plans.find((item) => item.id === tenant.plan)
     const gate = check(tenant)
@@ -143,5 +135,19 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
       blocked: !gate.ok,
       reason: gate.reason ?? null,
     })
+  })
+
+  app.post('/api/ai/chat', async (request, reply) => {
+    const body = (request.body ?? {}) as { messages?: unknown }
+    const messages = parseMessages(body.messages)
+    if (!messages) return reply.code(422).send({ error: 'invalid_payload', field: 'messages' })
+
+    const result = await chat(messages)
+    if (!result.ok) {
+      if (result.retryAfter) reply.header('retry-after', String(result.retryAfter))
+      return reply.code(result.status).send({ error: result.code })
+    }
+
+    return reply.send({ text: result.text, model: result.model, usage: result.usage })
   })
 }
