@@ -1,4 +1,4 @@
-import type { SiteCopy } from '@/i18n/types'
+﻿import type { SiteCopy } from '@/i18n/types'
 
 export const sitePt: SiteCopy = {
   nav: { api: 'API', pricing: 'preços', docs: 'docs', app: 'painel', signIn: 'entrar' },
@@ -158,10 +158,9 @@ const { text } = await bee.describe({
     mockNote: 'Fase 1: nenhum e-mail é enviado de fato. O envio real entra com o Worker e o Resend.',
   },
   chat: {
-    classic: 'Usar o chat clássico',
     title: 'Explorar qualquer coisa',
     placeholder: 'Descreva o produto, o review ou a dúvida…',
-    model: 'MiMo 7B',
+    model: 'MiMo V2.6 Flash',
     attach: 'Anexar arquivo',
     mic: 'Ditar',
     send: 'Enviar',
@@ -171,8 +170,6 @@ const { text } = await bee.describe({
       'Responder um review',
       'Surpreenda-me',
     ],
-    foot: 'Procurando outros modelos?',
-    footLink: 'Acesse o chat clássico',
     demo: 'Interface pronta. O gateway com o MiMo entra na próxima fase.',
   },
   footerNote: 'Beeletronic API · LLM para catálogo de moda e calçado.',

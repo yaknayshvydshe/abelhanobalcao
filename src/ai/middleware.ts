@@ -48,6 +48,11 @@ const limitBody = (reason: string, used: number, limit: number, retryAfter?: num
 })
 
 export async function aiRoutes(app: FastifyInstance): Promise<void> {
+  app.get('/api/ai/model', async () => ({
+    model: process.env.MODEL_LABEL ?? 'MiMo V2.6 Flash',
+    route: 'bee-free',
+  }))
+
   app.post('/api/ai/chat', async (request, reply) => {
     const body = (request.body ?? {}) as ChatBody
     const tenant = tenantFrom(body)

@@ -1,23 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Honeycomb } from '@/components/Honeycomb'
 import { t } from '@/i18n'
-import { pageHref } from '@/site/routes'
 
 export function ChatHome() {
   const copy = t.site.chat
   const [value, setValue] = useState('')
   const [sent, setSent] = useState(false)
+  const [model, setModel] = useState(copy.model)
+
+  useEffect(() => {
+    let alive = true
+
+    fetch('/api/ai/model')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { model?: unknown } | null) => {
+        if (alive && data && typeof data.model === 'string' && data.model.length > 0) {
+          setModel(data.model)
+        }
+      })
+      .catch(() => undefined)
+
+    return () => {
+      alive = false
+    }
+  }, [])
 
   return (
     <section className="chat" aria-labelledby="chat-title">
       <Honeycomb className="chat__mesh" />
       <div className="chat__glow" aria-hidden="true" />
-
-      <div className="chat__top">
-        <a className="chat__pill" href={pageHref(t.locale, 'api')}>
-          {copy.classic} ↗
-        </a>
-      </div>
 
       <div className="chat__center">
         <img className="chat__mark" src="/abelha.svg" alt="" />
@@ -64,8 +75,7 @@ export function ChatHome() {
 
             <span className="composer__model">
               <span className="composer__dot" aria-hidden="true" />
-              {copy.model}
-              <span aria-hidden="true">⌄</span>
+              {model}
             </span>
 
             <button className="iconbtn iconbtn--solid" type="submit" aria-label={copy.send}>
@@ -104,13 +114,6 @@ export function ChatHome() {
           ))}
         </div>
       </div>
-
-      <p className="chat__foot">
-        {copy.foot}{' '}
-        <a href={pageHref(t.locale, 'api')}>
-          {copy.footLink} ↗
-        </a>
-      </p>
     </section>
   )
 }

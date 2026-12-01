@@ -1,4 +1,4 @@
-# LiteLLM proxy — três rotas com fallback em cascata.
+﻿# LiteLLM proxy — três rotas com fallback em cascata.
 #
 # bee-free        -> MiMo-7B local (Ollama, CPU)
 # bee-free-cloud  -> MiMo em provedor hospedado
@@ -11,7 +11,7 @@
 model_list:
   - model_name: bee-free
     litellm_params:
-      model: ollama_chat/mimo:7b
+      model: ollama_chat/mimo:v2.6
       api_base: http://ollama:11434
       rpm: 60
       timeout: 120

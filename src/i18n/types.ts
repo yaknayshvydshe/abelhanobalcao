@@ -98,7 +98,6 @@ export type SiteCopy = {
     readonly mockNote: string
   }
   readonly chat: {
-    readonly classic: string
     readonly title: string
     readonly placeholder: string
     readonly model: string
@@ -106,8 +105,6 @@ export type SiteCopy = {
     readonly mic: string
     readonly send: string
     readonly chips: readonly string[]
-    readonly foot: string
-    readonly footLink: string
     readonly demo: string
   }
   readonly footerNote: string
