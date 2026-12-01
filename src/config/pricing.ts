@@ -16,6 +16,10 @@ export type Plan = {
   readonly requestsPerMonth: number | null
   readonly requestsPerDay: number | null
   readonly tokensOut: number
+  /** Teto de tokens por dia (free). null = sem teto diario. */
+  readonly tokensPerDay: number | null
+  /** Teto de tokens por mes (pagos). null = sem teto por token. */
+  readonly tokensPerMonth: number | null
   readonly models: string
   readonly keys: number
   readonly batch?: boolean
@@ -30,6 +34,8 @@ export const plans: readonly Plan[] = [
     requestsPerMonth: null,
     requestsPerDay: 50,
     tokensOut: 400,
+    tokensPerDay: 5_000,
+    tokensPerMonth: null,
     models: '8B',
     keys: 1,
   },
@@ -40,6 +46,8 @@ export const plans: readonly Plan[] = [
     requestsPerMonth: 1500,
     requestsPerDay: null,
     tokensOut: 2000,
+    tokensPerDay: null,
+    tokensPerMonth: 250_000,
     models: '8B + 70B',
     keys: 5,
   },
@@ -49,6 +57,8 @@ export const plans: readonly Plan[] = [
     requestsPerMonth: 10000,
     requestsPerDay: null,
     tokensOut: 20000,
+    tokensPerDay: null,
+    tokensPerMonth: null,
     models: '70B',
     keys: 10,
     batch: true,
@@ -60,6 +70,8 @@ export const plans: readonly Plan[] = [
     requestsPerMonth: 50000,
     requestsPerDay: null,
     tokensOut: 100000,
+    tokensPerDay: null,
+    tokensPerMonth: null,
     models: '70B',
     keys: 25,
     batch: true,

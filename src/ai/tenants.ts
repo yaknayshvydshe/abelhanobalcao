@@ -34,7 +34,7 @@ const today = (): string => {
   return utcMinus3.toISOString().slice(0, 10)
 }
 
-const state = new Map<string, { day: string; requests: number; minute: number; minuteBucket: number }>()
+const state = new Map<string, { day: string; requests: number; tokens: number; minute: number; minuteBucket: number }>()
 
 const bucket = (): { day: string; minute: number } => {
   const now = Date.now()
@@ -46,7 +46,7 @@ const getState = (storeId: string) => {
   const clock = bucket()
 
   if (!current || current.day !== clock.day) {
-    const fresh = { day: clock.day, requests: 0, minute: 0, minuteBucket: clock.minute }
+    const fresh = { day: clock.day, requests: 0, tokens: 0, minute: 0, minuteBucket: clock.minute }
     state.set(storeId, fresh)
     return fresh
   }
@@ -69,6 +69,14 @@ export function check(tenant: Tenant): LimitState {
     return { ok: false, reason: 'rate_minute', retryAfter: 60 - (Math.floor(Date.now() / 1000) % 60) }
   }
 
+  if (plan.tokensPerDay !== null && entry.tokens >= plan.tokensPerDay) {
+    return { ok: false, reason: 'quota_daily', retryAfter: 3600 }
+  }
+
+  if (plan.tokensPerMonth !== null && entry.tokens >= plan.tokensPerMonth) {
+    return { ok: false, reason: 'quota_monthly', retryAfter: 86_400 }
+  }
+
   if (plan.requestsPerDay !== null && entry.requests >= plan.requestsPerDay + tenant.dailyRequests) {
     return { ok: false, reason: 'quota_daily', retryAfter: 3600 }
   }
@@ -77,16 +85,19 @@ export function check(tenant: Tenant): LimitState {
     return { ok: false, reason: 'quota_monthly', retryAfter: 86_400 }
   }
 
-  if (tenant.monthlySpendCents >= spendCeilingCents[tenant.plan]) {
+  // Teto 0 significa sem teto: no free o freio e a cota de token.
+  const ceiling = spendCeilingCents[tenant.plan]
+  if (ceiling > 0 && tenant.monthlySpendCents >= ceiling) {
     return { ok: false, reason: 'spend_ceiling' }
   }
 
   return { ok: true }
 }
 
-export function take(tenant: Tenant): { used: number; limit: number } {
+export function take(tenant: Tenant, tokensUsed = 0): { used: number; limit: number } {
   const entry = getState(tenant.storeId)
   entry.requests += 1
+  entry.tokens += Math.max(0, Math.round(tokensUsed))
   entry.minute += 1
 
   const plan = plans.find((item) => item.id === tenant.plan)

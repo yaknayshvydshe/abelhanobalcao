@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Honeycomb } from '@/components/Honeycomb'
 import { t } from '@/i18n'
+import { storeHeaders } from '@/lib/store'
 
 type Place = { name: string; distance: string; tag: string }
 type Group = { category: string; items: Place[] }
@@ -53,7 +54,7 @@ export function ChatHome() {
     setFailed(false)
 
     try {
-      const response = await fetch(`/api/ai/stream?q=${encodeURIComponent(query)}`)
+      const response = await fetch(`/api/ai/stream?q=${encodeURIComponent(query)}`, { headers: storeHeaders() })
       if (!response.ok || !response.body) {
         setFailed(true)
         return

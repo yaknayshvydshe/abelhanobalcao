@@ -1,12 +1,14 @@
 import type { FastifyInstance } from 'fastify'
 import { plans, type PlanId } from '../config/pricing'
 import { chat, currentModel, stream, type ChatMessage } from './gateway'
-import { check, type Tenant } from './tenants'
+import { check, take, type Tenant } from './tenants'
 
 type SearchBody = { q?: unknown }
 
 const isPlan = (value: unknown): value is PlanId =>
   typeof value === 'string' && plans.some((plan) => plan.id === value)
+
+const STORE_ID = /^[A-Za-z0-9_-]{8,64}$/
 
 const parseMessages = (value: unknown): ChatMessage[] | null => {
   if (!Array.isArray(value) || value.length === 0) return null
@@ -23,18 +25,55 @@ const parseMessages = (value: unknown): ChatMessage[] | null => {
   return parsed
 }
 
-const tenantFrom = (query: { storeId?: string; plan?: string }): Tenant | null => {
-  if (typeof query.storeId !== 'string' || query.storeId.length === 0) return null
-  if (!isPlan(query.plan)) return null
+/**
+ * Identidade da loja em qualquer rota que gaste token.
+ * Ordem: header x-store-id (o que o navegador manda), depois query ou corpo.
+ * Plano ausente cai em free — nunca em um plano pago por omissao.
+ */
+const tenantOfRequest = (request: {
+  headers: Record<string, unknown>
+  query?: unknown
+  body?: unknown
+}): Tenant | null => {
+  const header = request.headers['x-store-id']
+  const query = (request.query ?? {}) as { storeId?: unknown; plan?: unknown }
+  const body = (request.body ?? {}) as { storeId?: unknown; plan?: unknown }
 
-  return {
-    storeId: query.storeId,
-    plan: query.plan,
-    dailyRequests: 0,
-    monthlyRequests: 0,
-    monthlySpendCents: 0,
-  }
+  const rawId =
+    (typeof header === 'string' && header) ||
+    (typeof query.storeId === 'string' && query.storeId) ||
+    (typeof body.storeId === 'string' && body.storeId) ||
+    ''
+
+  if (!STORE_ID.test(rawId)) return null
+
+  const rawPlan = query.plan ?? body.plan
+  const plan: PlanId = isPlan(rawPlan) ? rawPlan : 'free'
+
+  return { storeId: rawId, plan, dailyRequests: 0, monthlyRequests: 0, monthlySpendCents: 0 }
 }
+
+/** Resposta unica de cota: o cliente precisa saber se estourou e onde assinar. */
+const quotaReply = (
+  reason: string,
+  detail: { limit: number; used: number; retryAfter?: number },
+): Record<string, unknown> => ({
+  error: reason,
+  code: reason,
+  message:
+    reason === 'quota_monthly'
+      ? 'Voce atingiu o limite do plano neste mes. Assine em pricing.html.'
+      : 'Sua licenca gratuita diaria esgotou. Assine em pricing.html.',
+  limit: detail.limit,
+  used: detail.used,
+  retryAfter: detail.retryAfter ?? null,
+})
+
+const tokensOf = (usage?: { readonly prompt?: number; readonly completion?: number }): number =>
+  (usage?.prompt ?? 0) + (usage?.completion ?? 0)
+
+/** Aproximacao para streaming, que nao devolve usage: ~4 caracteres por token. */
+const estimateTokens = (chars: number): number => Math.max(1, Math.ceil(chars / 4))
 
 const SEARCH_SYSTEM =
   'Voce e um agente de descoberta local. Responda SOMENTE JSON valido, sem markdown, no formato {"groups":[{"category":"Supermercados","items":[{"name":"Carrefour","distance":"1,2 km","tag":"mercado"}]}]}. Traga 3 categorias com 3 itens cada, variando conforme a pergunta.'
@@ -66,6 +105,18 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
       return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
     }
 
+    const tenant = tenantOfRequest(request)
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'x-store-id' })
+
+    const plan = plans.find((item) => item.id === tenant.plan)
+    const limit = plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0
+
+    const gate = check(tenant)
+    if (!gate.ok) {
+      if (gate.retryAfter) reply.header('retry-after', String(gate.retryAfter))
+      return reply.code(429).send(quotaReply(gate.reason ?? 'quota_daily', { limit, used: limit, retryAfter: gate.retryAfter }))
+    }
+
     const result = await chat(
       [
         { role: 'system', content: SEARCH_SYSTEM },
@@ -76,12 +127,16 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
 
     if (!result.ok) return reply.code(result.status).send({ error: result.code })
 
+    const counter = take(tenant, tokensOf(result.usage))
+    reply.header('x-ratelimit-limit', String(counter.limit))
+    reply.header('x-ratelimit-remaining', String(Math.max(0, counter.limit - counter.used)))
+
     const groups = extractGroups(result.text)
     if (groups.length === 0) {
       return reply.code(502).send({ error: 'invalid_model_output', raw: result.text.slice(0, 400) })
     }
 
-    return reply.send({ query: q, model: result.model, groups })
+    return reply.send({ query: q, model: result.model, groups, used: counter.used, limit: counter.limit })
   })
 
   /** Chat em streaming SSE: cada evento carrega um delta de texto. */
@@ -89,6 +144,19 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
     const { q } = request.query as SearchBody
     if (typeof q !== 'string' || q.trim().length === 0) {
       return reply.code(422).send({ error: 'invalid_payload', field: 'q' })
+    }
+
+    const tenant = tenantOfRequest(request)
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'x-store-id' })
+
+    const plan = plans.find((item) => item.id === tenant.plan)
+    const limit = plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0
+
+    // A conferencia tem de ser ANTES de abrir o SSE: depois do writeHead nao ha como enviar 429.
+    const gate = check(tenant)
+    if (!gate.ok) {
+      if (gate.retryAfter) reply.header('retry-after', String(gate.retryAfter))
+      return reply.code(429).send(quotaReply(gate.reason ?? 'quota_daily', { limit, used: limit, retryAfter: gate.retryAfter }))
     }
 
     reply.raw.writeHead(200, {
@@ -102,17 +170,24 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
       reply.raw.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
     }
 
+    let outChars = 0
+
     try {
       send('start', { model: currentModel() })
 
-      for await (const delta of stream([
-        { role: 'system', content: SEARCH_SYSTEM },
-        { role: 'user', content: q },
-      ], { maxTokens: 900, temperature: 0 })) {
+      for await (const delta of stream(
+        [
+          { role: 'system', content: SEARCH_SYSTEM },
+          { role: 'user', content: q },
+        ],
+        { maxTokens: 900, temperature: 0 },
+      )) {
+        outChars += delta.length
         send('delta', { text: delta })
       }
 
-      send('done', { ok: true })
+      const counter = take(tenant, estimateTokens(q.length + outChars))
+      send('done', { ok: true, used: counter.used, limit: counter.limit })
     } catch (error) {
       send('error', { code: error instanceof Error ? error.message : 'stream_failed' })
     } finally {
@@ -121,17 +196,17 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
   })
 
   app.get('/api/ai/limits', async (request, reply) => {
-    const tenant = tenantFrom(request.query as { storeId?: string; plan?: string })
-    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'storeId ou plan' })
+    const tenant = tenantOfRequest(request)
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'x-store-id' })
 
     const plan = plans.find((item) => item.id === tenant.plan)
     const gate = check(tenant)
 
     return reply.send({
       plan: tenant.plan,
-      limit: plan?.requestsPerDay ?? plan?.requestsPerMonth ?? 0,
+      limit: plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0,
       tokensOut: plan?.tokensOut ?? 0,
-      remaining: gate.ok ? (plan?.requestsPerDay ?? plan?.requestsPerMonth ?? 0) : 0,
+      remaining: gate.ok ? (plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0) : 0,
       blocked: !gate.ok,
       reason: gate.reason ?? null,
     })
@@ -142,12 +217,28 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
     const messages = parseMessages(body.messages)
     if (!messages) return reply.code(422).send({ error: 'invalid_payload', field: 'messages' })
 
+    const tenant = tenantOfRequest(request)
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'x-store-id' })
+
+    const plan = plans.find((item) => item.id === tenant.plan)
+    const limit = plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0
+
+    const gate = check(tenant)
+    if (!gate.ok) {
+      if (gate.retryAfter) reply.header('retry-after', String(gate.retryAfter))
+      return reply.code(429).send(quotaReply(gate.reason ?? 'quota_daily', { limit, used: limit, retryAfter: gate.retryAfter }))
+    }
+
     const result = await chat(messages)
     if (!result.ok) {
       if (result.retryAfter) reply.header('retry-after', String(result.retryAfter))
       return reply.code(result.status).send({ error: result.code })
     }
 
-    return reply.send({ text: result.text, model: result.model, usage: result.usage })
+    const counter = take(tenant, tokensOf(result.usage))
+    reply.header('x-ratelimit-limit', String(counter.limit))
+    reply.header('x-ratelimit-remaining', String(Math.max(0, counter.limit - counter.used)))
+
+    return reply.send({ text: result.text, model: result.model, usage: result.usage, used: counter.used, limit: counter.limit })
   })
 }
