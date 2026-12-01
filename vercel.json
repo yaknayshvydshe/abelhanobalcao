@@ -1,3 +1,8 @@
 {
-  "redirects": [{ "source": "/", "destination": "/pt/", "permanent": false }]
+  "redirects": [{ "source": "/", "destination": "/pt/", "permanent": false }],
+  "rewrites": [
+    { "source": "/pt/:path*", "destination": "/pt/index.html" },
+    { "source": "/es/:path*", "destination": "/es/index.html" },
+    { "source": "/api/:path*", "destination": "https://beeletronic-api.fly.dev/api/:path*" }
+  ]
 }

@@ -1,7 +1,9 @@
-﻿export type PlanId = 'free' | 'starter' | 'pro' | 'business'
+export type PlanId = 'free' | 'starter' | 'pro' | 'business'
 
 export const PRICE_TRIAL_CENTS = 990
-export const PRICE_STARTER_CENTS = 2900
+/** Teto de tokens do trial: impede que o mes de R$ 9,90 vire prejuizo quando o preco do modelo dobrar. */
+export const TRIAL_TOKEN_BUDGET = 50_000
+export const PRICE_STARTER_CENTS = 4990
 export const TRIAL_DAYS = 30
 
 export const PRICE_PRO_CENTS = 9900

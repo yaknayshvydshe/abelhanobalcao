@@ -1,4 +1,4 @@
-﻿import type { SiteCopy } from '@/i18n/types'
+import type { SiteCopy } from '@/i18n/types'
 
 export const sitePt: SiteCopy = {
   nav: { api: 'API', pricing: 'preços', docs: 'docs', app: 'painel', signIn: 'entrar' },
@@ -160,7 +160,7 @@ const { text } = await bee.describe({
   chat: {
     title: 'Explorar qualquer coisa',
     placeholder: 'Descreva o produto, o review ou a dúvida…',
-    model: 'MiMo V2.6 Flash',
+    model: 'Bee v1.0 Flash',
     attach: 'Anexar arquivo',
     mic: 'Ditar',
     send: 'Enviar',

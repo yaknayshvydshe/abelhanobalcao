@@ -160,7 +160,7 @@ const { text } = await bee.describe({
   chat: {
     title: 'Explorar cualquier cosa',
     placeholder: 'Describe el producto, la reseña o la duda…',
-    model: 'bee-flash-lite',
+    model: 'Bee v1.0 Flash',
     attach: 'Adjuntar archivo',
     mic: 'Dictar',
     send: 'Enviar',

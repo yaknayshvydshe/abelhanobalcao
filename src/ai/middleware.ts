@@ -1,4 +1,4 @@
-﻿import type { FastifyInstance } from 'fastify'
+import type { FastifyInstance } from 'fastify'
 import { plans, type PlanId } from '../config/pricing'
 import { chat, type ChatMessage } from './gateway'
 import { check, take, type Tenant } from './tenants'
@@ -49,7 +49,7 @@ const limitBody = (reason: string, used: number, limit: number, retryAfter?: num
 
 export async function aiRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/ai/model', async () => ({
-    model: process.env.MODEL_LABEL ?? 'bee-flash-lite',
+    model: process.env.MODEL_LABEL ?? 'Bee v1.0 Flash',
     route: 'bee-free',
   }))
 
