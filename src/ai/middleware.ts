@@ -1,4 +1,4 @@
-﻿import type { FastifyInstance } from 'fastify'
+import type { FastifyInstance } from 'fastify'
 import { plans, type PlanId } from '../config/pricing'
 import { chat, currentModel, stream, type ChatMessage } from './gateway'
 import { check, type Tenant } from './tenants'
