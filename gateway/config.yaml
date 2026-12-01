@@ -1,42 +1,39 @@
-﻿# LiteLLM proxy — três rotas com fallback em cascata.
+﻿# LiteLLM proxy — Gemini como bee-flash-lite, com fallback em cascata.
 #
-# bee-free        -> Qwen3 4B no Ollama do host (CPU)
-# bee-free-cloud  -> mesma rota local nesta fase, trocável por provedor via .env
-# bee-pro         -> idem
+# bee-free        -> gemini-2.5-flash-lite (Google AI Studio)
+# bee-free-cloud  -> mesmo modelo, rota separada para fallback
+# bee-pro         -> modelo maior no mesmo provedor
 #
-# O Ollama roda fora do Docker, na máquina host, na porta 11434.
-# host.docker.internal resolve para o host no Docker Desktop.
+# Requer GEMINI_API_KEY no ambiente. Sem chave, a rota falha e o gateway
+# devolve 503 — o app trata isso sem quebrar a tela.
 
 model_list:
   - model_name: bee-free
     litellm_params:
-      model: ollama_chat/qwen3-4b-abliterated:latest
-      api_base: http://host.docker.internal:11434
+      model: gemini/gemini-2.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
       rpm: 60
-      timeout: 600
+      timeout: 60
 
   - model_name: bee-free-cloud
     litellm_params:
       model: os.environ/CLOUD_MODEL
-      api_base: os.environ/CLOUD_API_BASE
-      api_key: os.environ/CLOUD_API_KEY
+      api_key: os.environ/GEMINI_API_KEY
       rpm: 120
 
   - model_name: bee-pro
     litellm_params:
       model: os.environ/PRO_MODEL
-      api_base: os.environ/CLOUD_API_BASE
-      api_key: os.environ/CLOUD_API_KEY
+      api_key: os.environ/GEMINI_API_KEY
       rpm: 300
 
 router_settings:
   fallbacks:
     - bee-free: ["bee-free-cloud"]
     - bee-free-cloud: ["bee-pro"]
-  num_retries: 2
+  num_retries: 1
   retry_after: 2
   allowed_fails: 1
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
-  database_url: os.environ/DATABASE_URL

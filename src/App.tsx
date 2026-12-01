@@ -1,4 +1,5 @@
-import { Nav } from '@/components/Nav'
+﻿import { Nav } from '@/components/Nav'
+import { Splash } from '@/components/Splash'
 import { Footer } from '@/components/Footer'
 import { ChatHome } from '@/pages/ChatHome'
 import { ApiPage } from '@/pages/ApiPage'
@@ -22,6 +23,7 @@ export default function App({ page }: { page: PageKey }) {
 
   return (
     <>
+      <Splash />
       <a className="skip" href="#conteudo">
         {t.skip}
       </a>

@@ -8,7 +8,6 @@ const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info' } })
 await app.register(fastifyStatic, {
   root: fileURLToPath(new URL('../dist', import.meta.url)),
   prefix: '/',
-  wildcard: false,
 })
 
 app.setNotFoundHandler(async (request, reply) => {
