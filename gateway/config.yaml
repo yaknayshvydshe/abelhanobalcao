@@ -1,31 +1,34 @@
-﻿# LiteLLM proxy — Gemini como bee-flash-lite, com fallback em cascata.
+﻿# LiteLLM proxy — rotas com fallback em cascata.
 #
-# bee-free        -> gemini-2.5-flash-lite (Google AI Studio)
-# bee-free-cloud  -> mesmo modelo, rota separada para fallback
-# bee-pro         -> gemini-pro-latest, modelo maior do mesmo provedor
+# bee-free        -> Groq free tier (1.000 req/dia, 30 rpm)   [padrao]
+# bee-free-cloud  -> Gemini (20 req/dia no free tier)
+# bee-pro         -> Gemini (modelo maior; exige billing)
+# bee-hf          -> Hugging Face (exige creditos pre-pagos)
 #
-# Requer GEMINI_API_KEY no ambiente. Sem chave, a rota falha e o gateway
-# devolve 503 — o app trata isso sem quebrar a tela.
+# Chaves vem do .env. Sem a chave da rota, ela falha e cai no fallback.
+# drop_params: o Gemini recusa 'temperature' e derrubava a requisicao com 400.
 
 model_list:
   - model_name: bee-free
     litellm_params:
-      model: gemini/gemini-3.5-flash-lite
-      api_key: os.environ/GEMINI_API_KEY
-      rpm: 60
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 30
       timeout: 60
 
   - model_name: bee-free-cloud
     litellm_params:
-      model: os.environ/CLOUD_MODEL
+      model: gemini/gemini-flash-latest
       api_key: os.environ/GEMINI_API_KEY
-      rpm: 120
+      rpm: 10
+      timeout: 60
 
   - model_name: bee-pro
     litellm_params:
-      model: os.environ/PRO_MODEL
+      model: gemini/gemini-pro-latest
       api_key: os.environ/GEMINI_API_KEY
-      rpm: 300
+      rpm: 10
+      timeout: 90
 
   - model_name: bee-hf
     litellm_params:
@@ -33,17 +36,18 @@ model_list:
       api_key: os.environ/HUGGINGFACE_API_KEY
       rpm: 30
       timeout: 120
+
 router_settings:
   fallbacks:
-    - bee-hf: ["bee-free"]
     - bee-free: ["bee-free-cloud"]
     - bee-free-cloud: ["bee-pro"]
+    - bee-hf: ["bee-free"]
   num_retries: 1
   retry_after: 2
   allowed_fails: 1
 
-general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
-
 litellm_settings:
   drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
