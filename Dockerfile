@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+﻿FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -16,5 +16,5 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/dist-server ./dist-server
 COPY --from=build /app/public ./public
 
-EXPOSE 8787
+EXPOSE 8791
 CMD ["node", "dist-server/server.js"]

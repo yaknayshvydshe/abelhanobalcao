@@ -1,4 +1,4 @@
-import Fastify from 'fastify'
+﻿import Fastify from 'fastify'
 import fastifyStatic from '@fastify/static'
 import { fileURLToPath } from 'node:url'
 import { aiRoutes } from './ai/middleware'
@@ -26,6 +26,6 @@ app.setNotFoundHandler(async (request, reply) => {
 
 await app.register(aiRoutes)
 
-const port = Number(process.env.PORT ?? 8787)
+const port = Number(process.env.PORT ?? 8791)
 
 await app.listen({ port, host: '0.0.0.0' })
