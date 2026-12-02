@@ -5,10 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "style-dictionary build --config style-dictionary.config.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "build:server": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist-server/server.js"
+    "build:server": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist-server/server.js",
+    "tokens": "style-dictionary build --config style-dictionary.config.mjs",
+    "lint": "biome check .",
+    "test:e2e": "playwright test",
+    "3d:validate": "node tools/gltf-check.mjs",
+    "3d:optimize": "gltf-transform optimize",
+    "3d:inspect": "gltf-transform inspect"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",
@@ -18,12 +24,17 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@gltf-transform/cli": "4.5.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.3.4",
     "esbuild": "^0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "style-dictionary": "5.8.0",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

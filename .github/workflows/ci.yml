@@ -31,6 +31,23 @@ jobs:
       - name: Build do site e do servidor
         run: bun run build && bun run build:server
 
+      - name: Lint
+        run: bunx biome ci .
+
+      - name: Navegador do Playwright
+        run: bunx playwright install --with-deps chromium
+
+      - name: Fumaça no navegador
+        run: bunx playwright test --project=chromium --project=mobile
+
+      - name: Guardar relatório do Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
       - name: Conferir que o bundle nao tem BOM
         # BOM em package.json quebra o Vite com erro de JSON.parse, e o erro
         # aparece longe da causa. Este passo falha antes.
