@@ -13,7 +13,7 @@ import validator from 'gltf-validator';
 const file = process.argv[2];
 if (!file) {
   console.log('uso: node tools/gltf-check.mjs <arquivo.glb|arquivo.gltf>');
-  process.exit(0);
+  process.exit(1);
 }
 
 const bytes = new Uint8Array(readFileSync(file));

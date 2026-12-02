@@ -18,7 +18,8 @@ test('home em português, rodapé sem resíduo e selo único', async ({ page }) 
 test('home em espanhol responde', async ({ page }) => {
   const response = await page.goto('/es/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('body')).toContainText('Beeletronic');
+  await expect(page).toHaveTitle(/Beeletronic/i);
+  await expect(page.locator('.nav__brand')).toBeVisible();
 });
 
 test('celular não tem rolagem horizontal', async ({ page }) => {
