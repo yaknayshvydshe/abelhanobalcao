@@ -39,7 +39,7 @@ export function DocsPage() {
                 <h2 className="subhead">{copy.authTitle}</h2>
                 <p className="section__lead">{copy.authBody}</p>
                 <figure className="codeblock">
-                  <pre>
+                  <pre tabIndex={0}>
                     <code>{copy.authCode}</code>
                   </pre>
                 </figure>
@@ -47,7 +47,7 @@ export function DocsPage() {
 
               <section id="endpoints">
                 <h2 className="subhead">{copy.endpointsTitle}</h2>
-                <div className="tablewrap">
+                <div className="tablewrap" tabIndex={0}>
                   <table className="table">
                     <thead>
                       <tr>
@@ -85,7 +85,7 @@ export function DocsPage() {
 
               <section id="errors">
                 <h2 className="subhead">{copy.errorsTitle}</h2>
-                <div className="tablewrap">
+                <div className="tablewrap" tabIndex={0}>
                   <table className="table">
                     <thead>
                       <tr>
@@ -121,7 +121,7 @@ export function DocsPage() {
               <section id="sdk">
                 <h2 className="subhead">{copy.sdkTitle}</h2>
                 <figure className="codeblock">
-                  <pre>
+                  <pre tabIndex={0}>
                     <code>{copy.sdkCode}</code>
                   </pre>
                 </figure>

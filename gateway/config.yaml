@@ -1,4 +1,4 @@
-﻿# LiteLLM proxy — rotas com fallback em cascata.
+# LiteLLM proxy — rotas com fallback em cascata.
 #
 # bee-free        -> Groq free tier (1.000 req/dia, 30 rpm)   [padrao]
 # bee-free-cloud  -> Gemini (20 req/dia no free tier)

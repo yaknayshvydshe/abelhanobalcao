@@ -30,7 +30,7 @@ export function ApiPage() {
             <Reveal>
               <figure className="codeblock">
                 <figcaption>{copy.curlTitle}</figcaption>
-                <pre>
+                <pre tabIndex={0}>
                   <code>{copy.curl}</code>
                 </pre>
               </figure>

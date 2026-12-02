@@ -74,7 +74,7 @@ export function PricingPage() {
             {copy.compareTitle}
           </h2>
 
-          <div className="tablewrap">
+          <div className="tablewrap" tabIndex={0}>
             <table className="table">
               <thead>
                 <tr>
