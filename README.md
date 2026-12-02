@@ -116,3 +116,22 @@ Destino definido: Cloudflare para o site; o Worker/D1 ainda não existe. O
 
 `hreflang`, canonical e sitemap apontam para `https://beeletronic.vercel.app`; troque pelo
 domínio final antes de publicar.
+
+## Design e qualidade (02/12/2026)
+
+- **Tokens:** `design/tokens.json` é a fonte; `npm run tokens` gera
+  `src/styles/tokens.css`, importado no topo de `global.css`. Não edite o CSS
+  gerado.
+- **Marca:** `design/brand.md` fixa paleta, tipo, espaço, movimento, escrita e
+  o que é proibido. Toda tela nova segue esse guia.
+- **Variantes:** `design/variants/index.html` tem três composições (split,
+  centrado, técnico) com a mesma copy; `preview-desktop.png` e
+  `preview-mobile.png` mostram o resultado. A escolha é do proprietário.
+- **Playwright:** `npm run test:e2e` cobre PT, ES, o selo `bee-1.0-flash` e
+  390 px. O CI roda `biome ci`, build, typecheck e Playwright.
+- **3D:** `design/3d/sneaker.js` é o modelo em three.js puro;
+  `design/3d/viewer.html` abre no Vite. `npm run 3d:validate <arquivo.glb>`
+  valida GLB/glTF externo e `npm run 3d:optimize` chama o glTF Transform.
+- **Dependências:** Dependabot ativo; Renovate usa `RENOVATE_TOKEN`; Socket usa
+  `SOCKET_SECURITY_API_KEY`; auto-merge só com o rótulo `auto-merge` em PR de
+  dependência aprovado.
