@@ -27,7 +27,7 @@ jobs:
           echo "PR #$PR de $author; rótulos: $labels"
 
           case "$author" in
-            renovate\[bot\]|dependabot\[bot\]) ;;
+            renovate\[bot\]|dependabot\[bot\]|app/renovate|app/dependabot) ;;
             *) echo "Autor não é robô de dependência; nada a fazer."; exit 0 ;;
           esac
 

@@ -9,6 +9,7 @@
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); overflow:hidden; }
     canvas { display:block; width:100vw; height:100vh; }
+    canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
     .hud { position:fixed; inset:auto 1rem 1rem 1rem; display:flex; justify-content:space-between; gap:1rem; align-items:end; pointer-events:none; }
     .hud__box { border:1px solid var(--line); background:#0a0a0bcc; backdrop-filter:blur(8px); border-radius:10px; padding:.7rem .85rem; }
     .hud small { display:block; color:var(--muted); font:600 .64rem/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
@@ -20,7 +21,7 @@
 </head>
 <body>
   <canvas id="stage" aria-label="Modelo 3D de tênis feito em código"></canvas>
-  <div class="hint">script puro · three.js · sem GLB</div>
+  <div class="hint">script puro · arraste ou use as setas · sem GLB</div>
   <div class="hud">
     <div class="hud__box"><small>modelo</small><b>Runner <span class="accent">/ amarelo</span></b></div>
     <div class="hud__box"><small>superfície</small><b><span id="tri">—</span> triângulos · PBR</b></div>
@@ -45,12 +46,26 @@
     controls.target.set(0, 0.55, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.7;
     controls.minDistance = 4;
     controls.maxDistance = 9;
     controls.enablePan = false;
+    controls.autoRotateSpeed = 0.7;
     controls.update();
+
+    // Teclado: setas giram/deslocam, PageUp/PageDown aproximam. O canvas recebe
+    // foco com Tab e tem anel visível.
+    canvas.tabIndex = 0;
+    controls.listenToKeyEvents(window);
+    canvas.addEventListener('focus', () => canvas.classList.add('is-focused'));
+    canvas.addEventListener('blur', () => canvas.classList.remove('is-focused'));
+
+    // Movimento reduzido: sem rotação automática; o visitante ainda controla.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const applyMotion = () => {
+      controls.autoRotate = !reduced.matches;
+    };
+    applyMotion();
+    reduced.addEventListener('change', applyMotion);
 
     const resize = () => {
       const width = window.innerWidth;

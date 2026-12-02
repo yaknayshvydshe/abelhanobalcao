@@ -7,7 +7,7 @@ export default {
   source: ['design/tokens.json'],
   platforms: {
     css: {
-      transformGroup: 'css',
+      transforms: ['name/kebab'],
       buildPath: 'src/styles/',
       files: [
         {
