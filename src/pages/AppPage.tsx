@@ -75,7 +75,7 @@ export function AppPage() {
         </div>
 
         <h2 className="subhead">{copy.keysTitle}</h2>
-        <div className="tablewrap">
+        <div className="tablewrap" tabIndex={0}>
           <table className="table">
             <thead>
               <tr>
@@ -107,7 +107,7 @@ export function AppPage() {
         </div>
 
         <h2 className="subhead">{copy.invoicesTitle}</h2>
-        <div className="tablewrap">
+        <div className="tablewrap" tabIndex={0}>
           <table className="table">
             <thead>
               <tr>

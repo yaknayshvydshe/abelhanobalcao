@@ -1,9 +1,15 @@
 ﻿import Fastify from 'fastify'
 import fastifyStatic from '@fastify/static'
 import { fileURLToPath } from 'node:url'
+import { generateRoutes } from './ai/generate'
 import { aiRoutes } from './ai/middleware'
 
-const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info' } })
+const app = Fastify({
+  logger: { level: process.env.LOG_LEVEL ?? 'info' },
+  // Atras do proxy do Fly/Vercel: sem isto, request.ip e sempre 127.0.0.1
+  // e o limite por IP do /api/generate nao separa ninguem.
+  trustProxy: true,
+})
 
 await app.register(fastifyStatic, {
   root: fileURLToPath(new URL('../dist', import.meta.url)),
@@ -24,6 +30,7 @@ app.setNotFoundHandler(async (request, reply) => {
 })
 
 await app.register(aiRoutes)
+await app.register(generateRoutes)
 
 const port = Number(process.env.PORT ?? 8791)
 
