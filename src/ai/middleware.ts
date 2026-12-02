@@ -1,6 +1,15 @@
 import type { FastifyInstance } from 'fastify'
+import {
+  checkInput,
+  findModule,
+  hasSku,
+  maxTokensFor,
+  modules,
+  PROMPT_BASE,
+} from '../config/modules'
 import { plans, type PlanId } from '../config/pricing'
 import { chat, currentModel, stream, type ChatMessage } from './gateway'
+import { messagesFor } from './prompts'
 import { check, take, type Tenant } from './tenants'
 
 type SearchBody = { q?: unknown }
@@ -97,6 +106,86 @@ export async function aiRoutes(app: FastifyInstance): Promise<void> {
     model: process.env.MODEL_LABEL ?? 'bee-flash-lite',
     route: currentModel(),
   }))
+
+  /** Catalogo publico: o que cada modulo pede e quais SKUs aceita. Sem token gasto. */
+  app.get('/api/ai/modules', async () => ({
+    base: PROMPT_BASE,
+    modules: modules.map((module) => ({
+      id: module.id,
+      label: module.label,
+      required: module.required,
+      skus: module.skus,
+    })),
+  }))
+
+  /**
+   * Executa um modulo. O `max_tokens` efetivo e o menor entre o do modulo e o
+   * teto de saida do plano: o catalogo pede 2500, o Starter entrega 2000.
+   */
+  app.post('/api/ai/modules/:id', async (request, reply) => {
+    const { id } = request.params as { id?: unknown }
+    if (typeof id !== 'string') {
+      return reply.code(422).send({ error: 'invalid_payload', field: 'id' })
+    }
+
+    const tenant = tenantOfRequest(request)
+    if (!tenant) return reply.code(422).send({ error: 'invalid_payload', field: 'x-store-id' })
+
+    const module = findModule(id)
+    if (!module) return reply.code(404).send({ error: 'unknown_module', id })
+
+    const plan = plans.find((item) => item.id === tenant.plan)
+    const limit = plan?.tokensPerDay ?? plan?.tokensPerMonth ?? 0
+
+    const gate = check(tenant)
+    if (!gate.ok) {
+      if (gate.retryAfter) reply.header('retry-after', String(gate.retryAfter))
+      return reply.code(429).send(quotaReply(gate.reason ?? 'quota_daily', { limit, used: limit, retryAfter: gate.retryAfter }))
+    }
+
+    const body = (request.body ?? {}) as { input?: unknown; sku?: unknown }
+
+    const checked = checkInput(module, body.input)
+    if (!checked.ok) {
+      return reply.code(422).send({
+        error: 'invalid_payload',
+        missing: checked.missing,
+        invalid: checked.invalid,
+      })
+    }
+
+    const sku = body.sku
+    if (sku !== undefined && (typeof sku !== 'string' || !hasSku(module, sku))) {
+      return reply.code(422).send({ error: 'invalid_sku', skus: module.skus })
+    }
+
+    const messages = messagesFor(module, checked.input)
+    if (!messages) return reply.code(500).send({ error: 'prompt_base_missing', base: PROMPT_BASE })
+
+    const result = await chat(messages, {
+      maxTokens: maxTokensFor(module, plan?.tokensOut ?? 0),
+      temperature: module.temperature,
+    })
+
+    if (!result.ok) {
+      if (result.retryAfter) reply.header('retry-after', String(result.retryAfter))
+      return reply.code(result.status).send({ error: result.code })
+    }
+
+    const counter = take(tenant, tokensOf(result.usage))
+    reply.header('x-ratelimit-limit', String(counter.limit))
+    reply.header('x-ratelimit-remaining', String(Math.max(0, counter.limit - counter.used)))
+
+    return reply.send({
+      module: module.id,
+      sku: typeof sku === 'string' ? sku : null,
+      text: result.text,
+      model: result.model,
+      usage: result.usage,
+      used: counter.used,
+      limit: counter.limit,
+    })
+  })
 
   /** Busca estruturada: espera a resposta inteira e devolve os grupos. */
   app.get('/api/ai/search', async (request, reply) => {

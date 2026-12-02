@@ -19,6 +19,21 @@ em português e inglês.
 Cloudflare faz o rewrite via `public/_redirects`, e o plugin `routeFallback` faz o mesmo no dev
 e no preview.
 
+## Módulos de prompt (API)
+
+Catálogo em `src/config/modules.ts` (fonte única, como `pricing.ts`): 4 módulos, cada um com campos
+obrigatórios, SKUs e parâmetros do modelo. O texto da base fica em `src/ai/prompts.ts`.
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /api/ai/modules` | lista id, label, campos obrigatórios e SKUs; não gasta token |
+| `POST /api/ai/modules/:id` | valida `input`, confere `sku` e chama o modelo |
+
+`POST` exige `x-store-id` como as demais rotas de IA e passa pela cota do plano. O `max_tokens`
+efetivo é o menor entre o do módulo (2500) e o teto de saída do plano — no Starter (2000) vale
+2000. Campo ausente ou vazio responde `422 invalid_payload` com `missing`/`invalid`; SKU fora da
+lista responde `422 invalid_sku`.
+
 ## Estado da implementação
 
 **Fase 1 concluída: interface com dados de demonstração.** Não há Worker, D1, Durable Object,
