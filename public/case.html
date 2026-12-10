@@ -1,0 +1,3434 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>case — Abelha no Balcão · newtenistore.com.br</title>
+    <meta
+      name="description"
+      content="Estudo de caso de logística e operação digital para a newtenistore.com.br: organização de produtos, consulta com filtros e atendimento por voz."
+    />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href="https://beeletronic.vercel.app/case.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://beeletronic.vercel.app/case.html" />
+    <link rel="alternate" hreflang="es" href="https://beeletronic.vercel.app/case.html?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://beeletronic.vercel.app/case.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Abelha no Balcão" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://beeletronic.vercel.app/case.html" />
+    <meta property="og:title" content="case — Abelha no Balcão · newtenistore.com.br" />
+    <meta
+      property="og:description"
+      content="Estudo de caso de logística e operação digital para a newtenistore.com.br: organização de produtos, consulta com filtros e atendimento por voz."
+    />
+    <meta property="og:image" content="https://beeletronic.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="case — Abelha no Balcão · newtenistore.com.br" />
+    <meta
+      name="twitter:description"
+      content="Estudo de caso de logística e operação digital para a newtenistore.com.br."
+    />
+    <meta name="twitter:image" content="https://beeletronic.vercel.app/og.jpg" />
+    <link rel="icon" href="/abelha.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #08080a;
+        --bg-soft: #0b0b0e;
+        --panel: #101014;
+        --panel-2: #141419;
+        --line: #26262c;
+        --line-soft: rgba(255, 255, 255, 0.06);
+        --ink: #f1eee7;
+        --muted: #a09d95;
+        --muted-2: #706e68;
+        --accent: #fedd24;
+        --accent-ink: #090909;
+        --green: #7ee2a8;
+        --sans: 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --max: 1180px;
+        --pad: clamp(1.15rem, 4vw, 3rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 520px at 88% -8%, rgba(254, 221, 36, 0.055), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+        padding: 0;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--max);
+        margin-inline: auto;
+        padding-inline: var(--pad);
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.75rem 1rem;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+      }
+
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+        flex: none;
+      }
+
+      /* topbar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(14px);
+      }
+
+      .topbar__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        max-width: var(--max);
+        margin-inline: auto;
+        padding: 0.72rem var(--pad);
+      }
+
+      .brand {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        margin-left: -0.4rem;
+        border-radius: 50%;
+        color: var(--ink);
+        transition: background 0.2s;
+      }
+
+      .brand img {
+        display: block;
+        width: 30px;
+        height: auto;
+        transition: transform 0.2s;
+      }
+
+      .brand:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .brand:hover img {
+        transform: scale(1.04);
+      }
+
+      .topbar__right {
+        display: flex;
+        align-items: center;
+      }
+
+      .lang {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+
+      .lang button {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        padding: 0.3rem 0.48rem;
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .lang button:hover {
+        color: var(--ink);
+      }
+
+      .lang button.is-active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line-soft) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(58% 62% at 52% 38%, #000 8%, transparent 78%);
+        pointer-events: none;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        top: -40%;
+        right: -12%;
+        width: 72%;
+        aspect-ratio: 1;
+        background: radial-gradient(circle, rgba(254, 221, 36, 0.09), transparent 62%);
+        pointer-events: none;
+      }
+
+      .hero__inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding-block: clamp(3.5rem, 8vw, 6.5rem);
+      }
+
+      .hero h1 {
+        margin-top: 0;
+        font-size: clamp(2.6rem, 5.7vw, 5.05rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      .hero h1 span {
+        display: block;
+      }
+
+      .hero h1 .accent {
+        color: var(--accent);
+      }
+
+      .hero__lead {
+        max-width: 54ch;
+        margin-top: 1.6rem;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.5vw, 1.16rem);
+        line-height: 1.65;
+      }
+
+      .hero__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 1.8rem;
+      }
+
+      .hero__tags span {
+        border: 1px solid var(--line);
+        padding: 0.3rem 0.55rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* dossier */
+      .dossier {
+        position: relative;
+        border: 1px solid var(--line);
+        padding: 1.1rem;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
+          var(--panel);
+      }
+
+      .dossier::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+      }
+
+      .dossier__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .dossier__status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--green);
+      }
+
+      .dossier__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 4px rgba(126, 226, 168, 0.12);
+      }
+
+      .dossier__rows {
+        display: grid;
+        gap: 0.55rem;
+        margin-top: 0.9rem;
+      }
+
+      .dossier__row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px dashed var(--line);
+      }
+
+      .dossier__row:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .dossier__row dt {
+        flex: none;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .dossier__row dd {
+        color: var(--ink);
+        font-size: 0.76rem;
+        text-align: right;
+      }
+
+      /* mock */
+      .mock {
+        margin-top: 1rem;
+        border: 1px solid var(--line);
+        padding: 0.8rem;
+        background: var(--bg);
+      }
+
+      .mock__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .mock__online {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--green);
+      }
+
+      .mock__online::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .mock__filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35rem;
+        margin-top: 0.7rem;
+      }
+
+      .mock__filters > span {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.2rem 0.4rem;
+        border: 1px solid var(--line);
+        padding: 0.34rem 0.45rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+      }
+
+      .mock__filters b {
+        margin-left: auto;
+        color: var(--ink);
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .mock__result {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.55rem;
+        border: 1px solid rgba(254, 221, 36, 0.38);
+        padding: 0.55rem;
+        background: rgba(254, 221, 36, 0.06);
+      }
+
+      .mock__badge {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 34px;
+        height: 34px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .mock__copy {
+        display: grid;
+        gap: 0.1rem;
+      }
+
+      .mock__copy strong {
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .mock__copy small {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.54rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .mock__check {
+        margin-left: auto;
+        color: var(--accent);
+        font-size: 1rem;
+      }
+
+      /* signal strip */
+      .signal {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-soft);
+      }
+
+      .signal__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .signal__item {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 1rem 1.15rem;
+        border-left: 1px solid var(--line);
+      }
+
+      .signal__item:first-child {
+        border-left: 0;
+      }
+
+      .signal__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .signal__item p {
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      /* docs layout */
+      .docshell {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(2rem, 5vw, 4.5rem);
+        padding-block: clamp(3rem, 7vw, 5rem);
+      }
+
+      .toc {
+        position: sticky;
+        top: 84px;
+      }
+
+      .toc__label {
+        margin: 0 0 0.8rem;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc nav {
+        display: grid;
+      }
+
+      .toc a {
+        display: block;
+        padding: 0.34rem 0 0.34rem 0.8rem;
+        border-left: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.74rem;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .toc a:hover {
+        color: var(--ink);
+      }
+
+      .toc a.is-active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .toc__mail {
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        line-height: 1.6;
+        word-break: break-all;
+      }
+
+      .toc__mail a:hover {
+        color: var(--accent);
+      }
+
+      /* sections */
+      .doc {
+        min-width: 0;
+      }
+
+      .doc__section {
+        padding-bottom: clamp(3rem, 5vw, 4.5rem);
+        margin-bottom: clamp(3rem, 5vw, 4.5rem);
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 92px;
+      }
+
+      .doc__section:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .section__head {
+        display: grid;
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+      }
+
+      .section__kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .doc h2 {
+        max-width: 24ch;
+        font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+
+      .doc h3 {
+        font-size: 1.05rem;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+
+      .doc p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .doc .lead {
+        max-width: 68ch;
+        font-size: clamp(1rem, 1.3vw, 1.1rem);
+      }
+
+      .lead__link {
+        color: var(--ink);
+        border-bottom: 1px solid var(--accent);
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .lead__link:hover {
+        color: var(--accent);
+      }
+
+      .block-title {
+        margin: 2rem 0 0;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .steps {
+        display: grid;
+        gap: 0.55rem;
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.86rem;
+        counter-reset: step;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.6rem;
+        counter-increment: step;
+      }
+
+      .steps li::before {
+        content: counter(step, decimal-leading-zero);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        padding-top: 0.15rem;
+      }
+
+      .dashlist {
+        display: grid;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .dashlist li::before {
+        content: '— ';
+        color: var(--accent);
+      }
+
+      .arch {
+        margin: 2rem 0 0;
+        border: 1px solid var(--line);
+        background: var(--bg-soft);
+      }
+
+      .arch figcaption {
+        padding: 0.6rem 0.9rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.55rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .arch pre {
+        margin: 0;
+        padding: 1rem;
+        overflow-x: auto;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        line-height: 1.7;
+      }
+
+      .tablewrap {
+        margin-top: 1rem;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+
+      .table th,
+      .table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .table thead th {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.52rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .table tbody th {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .table tbody td {
+        color: var(--muted);
+      }
+
+      .table tbody tr:last-child th,
+      .table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .table code {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+      }
+
+      .tool-list {
+        display: grid;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+
+      .tool-list div {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: baseline;
+        gap: 1rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .tool-list code {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+      }
+
+      .tool-list p {
+        font-size: 0.82rem;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-top: 2rem;
+        border: 1px solid var(--line);
+        background: var(--line);
+      }
+
+      .fact {
+        display: grid;
+        align-content: start;
+        gap: 0.3rem;
+        padding: 1rem;
+        background: var(--panel);
+      }
+
+      .fact__value {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 1rem;
+      }
+
+      .fact__label {
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .benefit {
+        display: grid;
+        align-content: start;
+        gap: 0.35rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .benefit__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .benefit h3 {
+        font-size: 0.95rem;
+      }
+
+      .benefit p {
+        font-size: 0.8rem;
+      }
+
+      .funnel {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .funnel__step {
+        display: grid;
+        align-content: start;
+        gap: 0.35rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .funnel__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .funnel h3 {
+        font-size: 0.92rem;
+      }
+
+      .funnel p {
+        font-size: 0.79rem;
+      }
+
+      .callout {
+        display: grid;
+        gap: 0.35rem;
+        margin-top: 2rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--accent);
+        background: var(--panel);
+      }
+
+      .callout__label {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .callout p {
+        font-size: 0.82rem;
+      }
+
+      .scope {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .scope__col {
+        display: grid;
+        align-content: start;
+        gap: 0.6rem;
+      }
+
+      .scope__col .dashlist li::before {
+        content: none;
+      }
+
+      .next {
+        display: grid;
+        gap: 0;
+        margin-top: 2rem;
+      }
+
+      .next__item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        padding: 0.8rem 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .next__item:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .next__item p {
+        color: var(--ink);
+        font-size: 0.86rem;
+      }
+
+      .priority {
+        padding: 0.2rem 0.4rem;
+        border: 1px solid var(--line);
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.52rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .priority--high {
+        border-color: rgba(254, 221, 36, 0.45);
+        color: var(--accent);
+      }
+
+      .metrics-note {
+        margin-top: 0.8rem;
+        color: var(--muted-2);
+        font-size: 0.75rem;
+      }
+
+      .stacknote {
+        display: grid;
+        gap: 0.4rem;
+        margin-top: 1.4rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+
+      .stacknote strong {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .stacknote p {
+        font-size: 0.8rem;
+      }
+
+      .decision__num svg,
+      .result__num svg,
+      .aboutitem__num svg,
+      .funnel__num svg,
+      .benefit__num svg {
+        display: block;
+        width: 18px;
+        height: 18px;
+      }
+
+      .problem {
+        scroll-margin-top: 92px;
+      }
+
+      .casebox {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        align-items: start;
+        gap: 2rem;
+      }
+
+      .casebox__copy h3 {
+        margin-bottom: 0.55rem;
+      }
+
+      .casebox__copy > p + p {
+        margin-top: 1rem;
+      }
+
+      .quote {
+        max-width: 28ch;
+        margin: 2rem 0 0;
+        padding-left: 1.1rem;
+        border-left: 2px solid var(--accent);
+        color: var(--ink);
+        font-size: clamp(1.2rem, 2vw, 1.55rem);
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+
+      .before {
+        border: 1px solid var(--line);
+        padding: 1rem;
+        background: var(--panel);
+      }
+
+      .before__label {
+        margin: 0 0 0.7rem;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .before ol {
+        display: grid;
+        gap: 0.55rem;
+        counter-reset: before;
+      }
+
+      .before li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.73rem;
+        counter-increment: before;
+      }
+
+      .before li::before {
+        content: '0' counter(before);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .role__body {
+        max-width: 68ch;
+        color: var(--ink) !important;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        line-height: 1.65;
+      }
+
+      .role__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 1.6rem;
+      }
+
+      .role__tags span {
+        border: 1px solid var(--line);
+        padding: 0.34rem 0.6rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .decision-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .decision {
+        display: grid;
+        align-content: start;
+        gap: 0.55rem;
+        border: 1px solid var(--line);
+        padding: 1.2rem;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent),
+          var(--panel);
+      }
+
+      .decision__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+      }
+
+      .decision p {
+        font-size: 0.84rem;
+      }
+
+      .stackgrid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+
+      .stackgroup {
+        display: grid;
+        align-content: start;
+        gap: 0.6rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .stackgroup > span {
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      .tech {
+        border: 1px solid var(--line);
+        padding: 0.3rem 0.5rem;
+        background: var(--panel);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 0.6rem;
+      }
+
+      .results {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .result {
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+        padding: 1rem;
+        border-top: 2px solid var(--accent);
+        background: var(--panel);
+      }
+
+      .result__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .result h3 {
+        font-size: 0.95rem;
+      }
+
+      .result p {
+        font-size: 0.79rem;
+      }
+
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.6rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--bg-soft);
+      }
+
+      .flow__node {
+        border: 1px solid var(--line);
+        padding: 0.4rem 0.55rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .flow__arrow {
+        color: var(--muted-2);
+        font-family: var(--mono);
+      }
+
+      .flow__node--accent {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .deliverables {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .deliverable {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        min-height: 220px;
+        border: 1px solid var(--line);
+        padding: 1.2rem;
+        background: var(--panel);
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .deliverable:hover {
+        border-color: rgba(254, 221, 36, 0.55);
+        transform: translateY(-2px);
+      }
+
+      .deliverable h3 {
+        font-size: 1.15rem;
+      }
+
+      .deliverable p {
+        font-size: 0.83rem;
+      }
+
+      .deliverable__tag {
+        margin-top: auto;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.53rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .aboutgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+
+      .aboutitem {
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .aboutitem__num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+      }
+
+      .aboutitem p {
+        font-size: 0.81rem;
+      }
+
+      /* CTA */
+      .cta {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .cta__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding-block: clamp(3rem, 6vw, 4.5rem);
+      }
+
+      .cta h2 {
+        max-width: 18ch;
+        margin-top: 0;
+        color: var(--accent-ink);
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+
+      .cta p {
+        max-width: 46ch;
+        margin-top: 0.7rem;
+        color: rgba(9, 9, 9, 0.68);
+      }
+
+      .cta__button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 1rem 1.15rem;
+        background: var(--accent-ink);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.02em;
+        word-break: break-all;
+        transition: transform 0.2s, background 0.2s;
+      }
+
+      .cta__button:hover {
+        transform: translateY(-2px);
+        background: #111;
+      }
+
+      .cta__button svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+
+      /* footer */
+      .footer {
+        border-top: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem 1.5rem;
+        padding-block: 1.4rem;
+        color: var(--muted-2);
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer a {
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+
+      .footer a:hover {
+        color: var(--accent);
+      }
+
+      /* responsive */
+      @media (max-width: 980px) {
+        .hero__inner {
+          grid-template-columns: 1fr;
+          gap: 2.2rem;
+        }
+
+        .dossier {
+          max-width: 560px;
+        }
+
+        .docshell {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .toc {
+          position: static;
+        }
+
+        .toc nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.3rem;
+        }
+
+        .toc a {
+          padding: 0.34rem 0.58rem;
+          border: 1px solid var(--line);
+        }
+
+        .toc a.is-active {
+          border-color: var(--accent);
+        }
+
+        .toc__mail {
+          display: none;
+        }
+
+        .stackgrid,
+        .results,
+        .deliverables,
+        .aboutgrid,
+        .facts,
+        .benefits,
+        .funnel {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar__inner {
+          padding-block: 0.66rem;
+        }
+
+        .signal__grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .signal__item {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .signal__item:nth-child(2n) {
+          border-right: 0;
+        }
+
+        .casebox {
+          grid-template-columns: 1fr;
+        }
+
+        .decision-grid,
+        .stackgrid,
+        .results,
+        .deliverables,
+        .aboutgrid,
+        .facts,
+        .benefits,
+        .funnel,
+        .scope {
+          grid-template-columns: 1fr;
+        }
+
+        .tool-list div {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+
+        .deliverable {
+          min-height: 0;
+        }
+
+        .quote {
+          max-width: none;
+        }
+
+        .cta__inner {
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .lang button {
+          padding: 0.3rem 0.4rem;
+        }
+
+        .mock__filters {
+          grid-template-columns: 1fr;
+        }
+
+        .flow {
+          gap: 0.35rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="/pt/" aria-label="Abelha no Balcão — início" title="Abelha no Balcão" data-i18n-aria="brand.aria">
+          <img src="/abelha.svg" alt="" width="30" height="30" />
+        </a>
+
+        <div class="topbar__right">
+          <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang.aria">
+            <button type="button" data-set-lang="pt" class="is-active" aria-pressed="true" aria-label="Português (Brasil)">PT-BR</button>
+            <button type="button" data-set-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero">
+        <div class="wrap hero__inner">
+          <div class="hero__copy">
+            <h1>
+              <span data-i18n="hero.title1">A loja online</span>
+              <span class="accent" data-i18n="hero.title2">como parte da operação.</span>
+            </h1>
+            <p class="hero__lead" data-i18n="hero.lead">
+              Como a Abelha no Balcão transformou a busca manual por produtos em uma experiência de
+              consulta, filtro e venda mais rápida.
+            </p>
+            <div class="hero__tags" aria-label="Temas" data-i18n-aria="hero.tagsAria">
+              <span data-i18n="hero.tag1">varejo</span>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-label="Resumo do projeto" data-i18n-aria="dossier.aria">
+            <div class="dossier__head">
+              <span data-i18n="dossier.label">ficha do projeto</span>
+              <span class="dossier__status">
+                <span class="dossier__dot" aria-hidden="true"></span>
+                <span data-i18n="dossier.status">entregue</span>
+              </span>
+            </div>
+
+            <dl class="dossier__rows">
+              <div class="dossier__row">
+                <dt data-i18n="dossier.client">cliente</dt>
+                <dd>newtenistore.com.br</dd>
+              </div>
+              <div class="dossier__row">
+                <dt data-i18n="dossier.role">papel</dt>
+                <dd data-i18n="dossier.roleValue">logística e operação</dd>
+              </div>
+              <div class="dossier__row">
+                <dt data-i18n="dossier.type">tipo</dt>
+                <dd data-i18n="dossier.typeValue">automação de atendimento</dd>
+              </div>
+              <div class="dossier__row">
+                <dt data-i18n="dossier.stack">stack</dt>
+                <dd>TypeScript · Node.js · Workers · D1 · Gemini Live · Mercado Pago</dd>
+              </div>
+            </dl>
+
+            <div class="mock" aria-hidden="true">
+              <div class="mock__top">
+                <span data-i18n="mock.title">consulta de produto</span>
+                <span class="mock__online" data-i18n="mock.online">online</span>
+              </div>
+              <div class="mock__filters">
+                <span><span data-i18n="mock.size">tamanho</span><b>42</b></span>
+                <span><span data-i18n="mock.color">cor</span><b data-i18n="mock.colorValue">preto</b></span>
+                <span><span data-i18n="mock.brand">marca</span><b>Nike</b></span>
+                <span><span data-i18n="mock.model">modelo</span><b>SkateBoard Dunk Low</b></span>
+              </div>
+              <div class="mock__result">
+                <span class="mock__badge">42</span>
+                <span class="mock__copy">
+                  <strong data-i18n="mock.available">disponível em estoque</strong>
+                  <small data-i18n="mock.voice">consulta por voz</small>
+                </span>
+                <span class="mock__check" aria-hidden="true">✓</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="signal" aria-label="Resumo do caso" data-i18n-aria="signal.aria">
+        <div class="wrap signal__grid">
+          <div class="signal__item">
+            <span class="signal__num">01</span>
+            <p data-i18n="signal.one">busca manual de fotos</p>
+          </div>
+          <div class="signal__item">
+            <span class="signal__num">02</span>
+            <p data-i18n="signal.two">busca e filtros no site</p>
+          </div>
+          <div class="signal__item">
+            <span class="signal__num">03</span>
+            <p data-i18n="signal.three">atendimento por voz</p>
+          </div>
+          <div class="signal__item">
+            <span class="signal__num">04</span>
+            <p data-i18n="signal.four">venda mais ágil</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap docshell">
+        <aside class="toc">
+          <p class="toc__label" data-i18n="toc.label">documentação</p>
+          <nav aria-label="Nesta página" data-i18n-aria="toc.aria">
+            <a href="#caso" data-i18n="toc.case">produção</a>
+            <a href="#problema" data-i18n="toc.problem">problema</a>
+            <a href="#papel" data-i18n="toc.role">solução</a>
+            <a href="#decisoes" data-i18n="toc.decisions">decisões</a>
+            <a href="#arquitetura" data-i18n="toc.architecture">arquitetura</a>
+            <a href="#voz" data-i18n="toc.voice">voz</a>
+            <a href="#dados" data-i18n="toc.data">dados</a>
+            <a href="#stack" data-i18n="toc.stack">stack</a>
+            <a href="#conversao" data-i18n="toc.conversion">conversão</a>
+            <a href="#resultado" data-i18n="toc.result">resultado</a>
+            <a href="#escopo" data-i18n="toc.scope">escopo</a>
+            <a href="#conformidade" data-i18n="toc.compliance">conformidade</a>
+          </nav>
+          <p class="toc__mail">
+            <a href="https://instagram.com/abelhanobalcao">@abelhanobalcao</a>
+          </p>
+        </aside>
+
+        <article class="doc">
+          <section class="doc__section" id="caso">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="case.eyebrow">produção</span>
+              </div>
+              <h2 data-i18n="case.title">New Tenis Store</h2>
+              <p class="lead">
+                <span data-i18n="case.leadBefore">A </span><a class="lead__link" href="https://newtenistore.com.br" target="_blank" rel="noreferrer noopener">newtenistore.com.br</a><span data-i18n="case.leadAfter"> precisava organizar a loja online para atender melhor o próprio modelo de negócio. A operação existia, mas a informação de produto não estava acessível no momento da venda.</span>
+              </p>
+            </div>
+
+            <div class="problem" id="problema">
+              <div class="casebox">
+                <div class="casebox__copy">
+                  <h3 data-i18n="case.problemTitle">O problema</h3>
+                  <p data-i18n="case.problemBody">
+                    A cada cliente atendido, era preciso procurar a foto do produto antes de responder.
+                    Não havia um site que reunisse busca e filtros de tamanho, cor, marca e modelo. O
+                    catálogo estava na operação — mas não na mão de quem vendia.
+                  </p>
+                  <blockquote class="quote" data-i18n="case.quote">
+                    Atender era procurar. Vender dependia de encontrar.
+                  </blockquote>
+                </div>
+
+                <aside class="before" aria-label="Como era antes" data-i18n-aria="case.beforeAria">
+                  <p class="before__label" data-i18n="case.beforeLabel">antes</p>
+                  <ol>
+                    <li data-i18n="case.before1">cliente pergunta</li>
+                    <li data-i18n="case.before2">equipe procura a foto</li>
+                    <li data-i18n="case.before3">informação não está no site</li>
+                    <li data-i18n="case.before4">venda perde velocidade</li>
+                  </ol>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <section class="doc__section" id="papel">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="role.eyebrow">solução</span>
+              </div>
+              <h2 data-i18n="role.title">Organizar para atender.</h2>
+            </div>
+
+            <p class="role__body" data-i18n="role.body">
+              Apresentei a solução de logística da operação. O trabalho foi organizar os produtos, dar
+              clareza à disponibilidade e manter o zelo pelos itens em cada etapa, do estoque à resposta
+              ao cliente.
+            </p>
+
+            <div class="role__tags" aria-label="Atividades" data-i18n-aria="role.tagsAria">
+              <span data-i18n="role.tag1">organização de produtos</span>
+              <span data-i18n="role.tag2">disponibilidade</span>
+              <span data-i18n="role.tag3">zelo pelos itens</span>
+            </div>
+          </section>
+
+          <section class="doc__section" id="decisoes">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="decisions.eyebrow">decisões</span>
+              </div>
+              <h2 data-i18n="decisions.title">Automatizar o que travava a venda.</h2>
+              <p class="lead" data-i18n="decisions.lead">
+                Com a demanda alta, o processo manual deixava o atendimento lento. A automação entrou como
+                resposta para o cliente, não como fim em si.
+              </p>
+            </div>
+
+            <div class="decision-grid">
+              <article class="decision">
+                <span class="decision__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="voz__icon">
+                    <g fill="currentColor">
+                      <rect x="1.3" y="8.5" width="3" height="7" rx="1.5"></rect>
+                      <rect x="5.9" y="4" width="3" height="16" rx="1.5"></rect>
+                      <rect x="10.5" y="6.5" width="3" height="11" rx="1.5"></rect>
+                      <rect x="15.1" y="4" width="3" height="16" rx="1.5"></rect>
+                      <rect x="19.7" y="8.5" width="3" height="7" rx="1.5"></rect>
+                    </g>
+                  </svg>
+                </span>
+                <h3 data-i18n="decisions.oneTitle">Automação do atendimento</h3>
+                <p data-i18n="decisions.oneBody">
+                  O caminho entre a pergunta do cliente e a resposta com o produto disponível ficou mais
+                  curto. A equipe deixou de depender da busca manual para conseguir vender.
+                </p>
+              </article>
+
+              <article class="decision">
+                <span class="decision__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="decisions.twoTitle">Consulta no site</h3>
+                <p data-i18n="decisions.twoBody">
+                  Busca e filtros de tamanho, cor, marca e modelo deram autonomia ao cliente. A loja passou
+                  a responder sozinha, e a equipe ganhou tempo para atender melhor.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc__section" id="arquitetura">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="arch.eyebrow">arquitetura</span>
+              </div>
+              <h2 data-i18n="arch.title">Um front estático, Workers e D1 no caminho da venda.</h2>
+              <p class="lead" data-i18n="arch.lead">
+                O catálogo é estático; o checkout e o token da voz passam por Workers. O D1 guarda os
+                dados do backend, não o catálogo público.
+              </p>
+            </div>
+
+            <figure class="arch">
+              <figcaption data-i18n="arch.diagramLabel">fluxo da operação</figcaption>
+              <pre tabindex="0" data-i18n="arch.diagram">cliente
+   │  HTML · CSS · JS
+   ▼
+front estático ── catálogo + carrinho
+   │  POST /api/checkout
+   ▼
+Worker de checkout ──▶ D1 (pedidos)
+   │
+   ├──▶ Mercado Pago (pagamento)
+   └──▶ Mercado Livre (e-mail)
+
+cliente ── voz ──▶ Worker de token ──▶ Gemini Live
+                                      │
+                                      └── function calling ──▶ catálogo</pre>
+            </figure>
+
+            <h3 class="block-title" data-i18n="arch.tableTitle">componentes</h3>
+            <div class="tablewrap" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th data-i18n="arch.colComponent">componente</th>
+                    <th data-i18n="arch.colRole">papel</th>
+                    <th data-i18n="arch.colTech">tecnologia</th>
+                    <th data-i18n="arch.colWhere">onde vive</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th data-i18n="arch.front">front estático</th>
+                    <td data-i18n="arch.frontRole">catálogo, busca, carrinho, voz e analytics</td>
+                    <td data-i18n="arch.frontTech">HTML · CSS · JavaScript · TypeScript</td>
+                    <td data-i18n="arch.frontWhere">navegador</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.checkout">Worker de checkout</th>
+                    <td data-i18n="arch.checkoutRole">recebe o pedido e chama a API do Mercado Pago</td>
+                    <td data-i18n="arch.checkoutTech">Cloudflare Workers</td>
+                    <td data-i18n="arch.checkoutWhere">edge</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.token">Worker de token de voz</th>
+                    <td data-i18n="arch.tokenRole">emite um token efêmero para a sessão de voz</td>
+                    <td data-i18n="arch.tokenTech">Cloudflare Workers</td>
+                    <td data-i18n="arch.tokenWhere">edge</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.d1">D1</th>
+                    <td data-i18n="arch.d1Role">guarda pedidos e dados do backend</td>
+                    <td data-i18n="arch.d1Tech">Cloudflare D1</td>
+                    <td data-i18n="arch.d1Where">edge</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.mp">Mercado Pago</th>
+                    <td data-i18n="arch.mpRole">processa o pagamento online</td>
+                    <td data-i18n="arch.mpTech">API Mercado Pago</td>
+                    <td data-i18n="arch.mpWhere">Mercado Pago</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.ml">Mercado Livre</th>
+                    <td data-i18n="arch.mlRole">envia o e-mail automático de confirmação</td>
+                    <td data-i18n="arch.mlTech">Mercado Livre</td>
+                    <td data-i18n="arch.mlWhere">Mercado Livre</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.stock">Painel de estoque</th>
+                    <td data-i18n="arch.stockRole">cadastro, precificação e sincronia com a loja física</td>
+                    <td data-i18n="arch.stockTech">sistema interno</td>
+                    <td data-i18n="arch.stockWhere">time de operação</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.gemini">Gemini Live</th>
+                    <td data-i18n="arch.geminiRole">conversa em tempo real e chama ferramentas do catálogo</td>
+                    <td data-i18n="arch.geminiTech">WebSocket · function calling</td>
+                    <td data-i18n="arch.geminiWhere">Google</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="arch.channels">WhatsApp e Instagram</th>
+                    <td data-i18n="arch.channelsRole">fechamento, dúvidas e relacionamento</td>
+                    <td data-i18n="arch.channelsTech">canais oficiais</td>
+                    <td data-i18n="arch.channelsWhere">time de operação</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="block-title" data-i18n="arch.flowTitle">uma venda em cinco passos</h3>
+            <ol class="steps">
+              <li data-i18n="arch.flow1">cliente encontra a peça no catálogo ou na busca</li>
+              <li data-i18n="arch.flow2">escolhe tamanho e adiciona ao carrinho</li>
+              <li data-i18n="arch.flow3">checkout envia o pedido ao Worker</li>
+              <li data-i18n="arch.flow4">Worker registra no D1 e chama a API do Mercado Pago</li>
+              <li data-i18n="arch.flow5">Mercado Livre envia o e-mail de confirmação e o WhatsApp segue no relacionamento</li>
+            </ol>
+
+            <div class="callout">
+              <span class="callout__label" data-i18n="arch.noteTitle">Node.js e D1</span>
+              <p data-i18n="arch.noteBody">
+                Node.js roda no build e nas ferramentas do catálogo, fora do caminho da requisição. O D1
+                é o banco do backend; o catálogo público é estático e indexado em JSON-LD.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc__section" id="voz">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="voice.eyebrow">atendimento por voz</span>
+              </div>
+              <h2 data-i18n="voice.title">Voz em tempo real, com o catálogo como ferramenta.</h2>
+              <p class="lead" data-i18n="voice.lead">
+                O site tem um agente de voz que atende no celular. A conversa acontece em tempo real e o
+                assistente consulta o catálogo antes de responder.
+              </p>
+            </div>
+
+            <h3 class="block-title" data-i18n="voice.howTitle">como funciona</h3>
+            <ol class="steps">
+              <li data-i18n="voice.how1">o cliente toca em “Falar” e diz o que procura</li>
+              <li data-i18n="voice.how2">o áudio vai para o Gemini Live por WebSocket, com um token emitido por um Worker</li>
+              <li data-i18n="voice.how3">o modelo responde em áudio e chama ferramentas para consultar o catálogo</li>
+              <li data-i18n="voice.how4">o site mostra foto, cor, preço, numeração e link; a peça pode ir para o carrinho</li>
+            </ol>
+
+            <h3 class="block-title" data-i18n="voice.toolsTitle">ferramentas do assistente</h3>
+            <p data-i18n="voice.toolsBody">
+              O assistente usa function calling para consultar o catálogo antes de falar. As ferramentas
+              são:
+            </p>
+            <div class="tool-list">
+              <div>
+                <code>mostrar_peca</code>
+                <p data-i18n="voice.toolShowBody">mostra até duas peças com foto, cor, preço, numeração e link.</p>
+              </div>
+              <div>
+                <code>listar_mais_baratas</code>
+                <p data-i18n="voice.toolCheapBody">lista as opções mais baratas, por categoria.</p>
+              </div>
+            </div>
+
+            <h3 class="block-title" data-i18n="voice.limitsTitle">limites da sessão</h3>
+            <ul class="dashlist">
+              <li data-i18n="voice.limit1">15 segundos de espera entre uma conversa e outra</li>
+              <li data-i18n="voice.limit2">sessão de até 5 minutos</li>
+              <li data-i18n="voice.limit3">encerramento após cerca de 23 segundos sem fala</li>
+              <li data-i18n="voice.limit4">reconexão quando a sessão cai</li>
+            </ul>
+
+            <div class="callout">
+              <span class="callout__label" data-i18n="voice.whereTitle">onde aparece</span>
+              <p data-i18n="voice.whereBody">
+                O botão de voz aparece apenas em telas menores que 1025px. A experiência foi desenhada
+                para o celular, onde o cliente está com o produto na mão.
+              </p>
+            </div>
+
+            <h3 class="block-title" data-i18n="voice.benefitsTitle">o que a loja ganha</h3>
+            <div class="benefits">
+              <article class="benefit">
+                <span class="benefit__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="voice.benefit1Title">Autonomia do cliente</h3>
+                <p data-i18n="voice.benefit1Body">O cliente procura e ouve as opções sem esperar a equipe.</p>
+              </article>
+              <article class="benefit">
+                <span class="benefit__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <path d="M12 7.5V12l3 2"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="voice.benefit2Title">Menos tempo da equipe</h3>
+                <p data-i18n="voice.benefit2Body">O atendimento repetitivo sai do balcão e vira consulta.</p>
+              </article>
+              <article class="benefit">
+                <span class="benefit__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2"></rect>
+                    <path d="M11 18.5h2"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="voice.benefit3Title">Venda fora do balcão</h3>
+                <p data-i18n="voice.benefit3Body">A loja atende quem está no celular, a qualquer hora.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc__section" id="dados">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="data.eyebrow">dados e catálogo</span>
+              </div>
+              <h2 data-i18n="data.title">O catálogo nasce do sistema interno da loja.</h2>
+              <p class="lead" data-i18n="data.lead">
+                O catálogo é montado a partir dos arquivos e do cadastro interno da loja. O site organiza
+                esses dados para busca, filtro e publicação.
+              </p>
+            </div>
+
+            <div class="facts">
+              <div class="fact">
+                <span class="fact__value">79</span>
+                <span class="fact__label" data-i18n="data.fact1Label">produtos no catálogo</span>
+              </div>
+              <div class="fact">
+                <span class="fact__value">26–43</span>
+                <span class="fact__label" data-i18n="data.fact2Label">numeração</span>
+              </div>
+              <div class="fact">
+                <span class="fact__value">R$ 19,90–199,90</span>
+                <span class="fact__label" data-i18n="data.fact3Label">faixa de preço</span>
+              </div>
+              <div class="fact">
+                <span class="fact__value">Cafelândia/PR</span>
+                <span class="fact__label" data-i18n="data.fact4Label">loja física</span>
+              </div>
+            </div>
+
+            <h3 class="block-title" data-i18n="data.sourceTitle">de onde vêm os dados</h3>
+            <p data-i18n="data.sourceBody">
+              Os produtos são cadastrados no sistema interno da loja. O site organiza os dados do
+              catálogo a partir dos arquivos de imagem e de um mapa de correções.
+            </p>
+
+            <h3 class="block-title" data-i18n="data.systemTitle">o que o sistema entende</h3>
+            <p data-i18n="data.systemBody">
+              Marcas, cores, modelos e categorias: tênis, chinelo, sandália, bota, mocassim e bolsa.
+            </p>
+
+            <h3 class="block-title" data-i18n="data.stockTitle">estoque e atualização</h3>
+            <p data-i18n="data.stockBody">
+              O painel de estoque centraliza o cadastro e a precificação. A sincronia com a loja física
+              é feita por um funcionário do estoque com acesso aos arquivos internos.
+            </p>
+            <p data-i18n="data.pageBody">
+              O catálogo é paginado em 20 itens e pode ser ordenado por preço ou nome.
+            </p>
+            <p data-i18n="data.seoBody">
+              Para SEO, o catálogo também é publicado como ItemList em JSON-LD, com os produtos e preços.
+            </p>
+
+            <h3 class="block-title" data-i18n="data.tableTitle">dados e responsáveis</h3>
+            <div class="tablewrap" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th data-i18n="data.colData">dado</th>
+                    <th data-i18n="data.colFormat">formato atual</th>
+                    <th data-i18n="data.colSource">fonte</th>
+                    <th data-i18n="data.colOwner">quem atualiza</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th data-i18n="data.row1Data">produto, marca, cor, tamanhos e preço</th>
+                    <td data-i18n="data.row1Format">nome do arquivo + mapa de correções</td>
+                    <td data-i18n="data.row1Source">client-side</td>
+                    <td data-i18n="data.row1Owner">server-side</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="data.row2Data">categoria</th>
+                    <td data-i18n="data.row2Format">derivada do nome</td>
+                    <td data-i18n="data.row2Source">client-side</td>
+                    <td data-i18n="data.row2Owner">server-side</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="data.row3Data">estoque por tamanho</th>
+                    <td data-i18n="data.row3Format">lista de tamanhos disponíveis</td>
+                    <td data-i18n="data.row3Source">client-side</td>
+                    <td data-i18n="data.row3Owner">vendas</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="data.row4Data">pedido</th>
+                    <td data-i18n="data.row4Format">payload do checkout</td>
+                    <td data-i18n="data.row4Source">D1</td>
+                    <td data-i18n="data.row4Owner">Worker</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="data.row5Data">analytics</th>
+                    <td data-i18n="data.row5Format">eventos de cliente e servidor</td>
+                    <td data-i18n="data.row5Source">Google Analytics</td>
+                    <td data-i18n="data.row5Owner">Google</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <span class="callout__label" data-i18n="data.noteTitle">leitura honesta</span>
+              <p data-i18n="data.noteBody">
+                A implementação deste fluxo de trabalho possibilita organizar melhor os produtos que
+                estão cadastrados em sistema interno para serem repassados por domínios públicos de
+                endereços web.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc__section" id="stack">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="stack.eyebrow">stack</span>
+              </div>
+              <h2 data-i18n="stack.title">As camadas da entrega.</h2>
+            </div>
+
+            <div class="stackgrid">
+              <div class="stackgroup">
+                <span data-i18n="stack.front">front-end</span>
+                <div class="chips">
+                  <span class="tech">HTML</span>
+                  <span class="tech">CSS</span>
+                  <span class="tech">JavaScript</span>
+                  <span class="tech">TypeScript</span>
+                </div>
+              </div>
+              <div class="stackgroup">
+                <span data-i18n="stack.back">back-end &amp; edge</span>
+                <div class="chips">
+                  <span class="tech">Node.js</span>
+                  <span class="tech">Cloudflare Workers</span>
+                  <span class="tech" data-i18n="stack.tokenWorker">Worker de token</span>
+                </div>
+              </div>
+              <div class="stackgroup">
+                <span data-i18n="stack.data">dados</span>
+                <div class="chips">
+                  <span class="tech">D1</span>
+                  <span class="tech">JSON-LD</span>
+                  <span class="tech" data-i18n="stack.stockPanel">painel de estoque</span>
+                </div>
+              </div>
+              <div class="stackgroup">
+                <span data-i18n="stack.integrations">integrações</span>
+                <div class="chips">
+                  <span class="tech">Gemini Live</span>
+                  <span class="tech">WebSocket</span>
+                  <span class="tech" data-i18n="stack.functionCalling">function calling</span>
+                  <span class="tech">Mercado Pago</span>
+                  <span class="tech">Mercado Livre</span>
+                  <span class="tech">Google Analytics</span>
+                  <span class="tech">WhatsApp</span>
+                  <span class="tech">Instagram</span>
+                  <span class="tech">Google Maps</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stacknote">
+              <strong data-i18n="stack.noteTitle">onde cada peça entra</strong>
+              <p data-i18n="stack.noteBody">
+                Node.js roda no build e nas ferramentas do catálogo. O catálogo público é estático; o D1
+                guarda pedidos e dados do backend.
+              </p>
+              <p data-i18n="stack.voiceNote">
+                O atendimento por voz usa Gemini Live via WebSocket: um Worker emite o token da sessão e
+                o modelo consulta o catálogo por function calling.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc__section" id="resultado">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="result.eyebrow">resultado</span>
+              </div>
+              <h2 data-i18n="result.title">Venda mais ágil. Cliente mais autônomo.</h2>
+              <p class="lead" data-i18n="result.lead">
+                As vendas ficaram mais ágeis. O cliente pode consultar o site e realizar o atendimento por
+                voz para procurar um calçado disponível.
+              </p>
+            </div>
+
+            <div class="results">
+              <article class="result">
+                <span class="result__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M4 18a8 8 0 1 1 16 0"></path>
+                    <path d="m12 18 4-5"></path>
+                    <circle cx="12" cy="18" r="1"></circle>
+                  </svg>
+                </span>
+                <h3 data-i18n="result.oneTitle">Venda mais rápida</h3>
+                <p data-i18n="result.oneBody">
+                  Menos tempo procurando informação, mais tempo respondendo e fechando.
+                </p>
+              </article>
+              <article class="result">
+                <span class="result__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="result.twoTitle">Consulta autônoma</h3>
+                <p data-i18n="result.twoBody">
+                  Tamanho, cor, marca e modelo disponíveis no site, sem depender da equipe.
+                </p>
+              </article>
+              <article class="result">
+                <span class="result__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="voz__icon">
+                    <g fill="currentColor">
+                      <rect x="1.3" y="8.5" width="3" height="7" rx="1.5"></rect>
+                      <rect x="5.9" y="4" width="3" height="16" rx="1.5"></rect>
+                      <rect x="10.5" y="6.5" width="3" height="11" rx="1.5"></rect>
+                      <rect x="15.1" y="4" width="3" height="16" rx="1.5"></rect>
+                      <rect x="19.7" y="8.5" width="3" height="7" rx="1.5"></rect>
+                    </g>
+                  </svg>
+                </span>
+                <h3 data-i18n="result.threeTitle">Atendimento por voz</h3>
+                <p data-i18n="result.threeBody">O cliente também procura o calçado disponível por voz.</p>
+              </article>
+            </div>
+
+            <div class="flow" aria-hidden="true">
+              <span class="flow__node" data-i18n="result.flow1">cliente</span>
+              <span class="flow__arrow">→</span>
+              <span class="flow__node" data-i18n="result.flow2">site + filtros</span>
+              <span class="flow__arrow">→</span>
+              <span class="flow__node" data-i18n="result.flow3">atendimento por voz</span>
+              <span class="flow__arrow">→</span>
+              <span class="flow__node flow__node--accent" data-i18n="result.flow4">produto disponível</span>
+            </div>
+
+            <h3 class="block-title" data-i18n="result.metricsTitle">métricas do projeto</h3>
+            <div class="tablewrap" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th data-i18n="result.colIndicator">indicador</th>
+                    <th data-i18n="result.colBefore">antes</th>
+                    <th data-i18n="result.colAfter">depois</th>
+                    <th data-i18n="result.colSource">fonte</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th data-i18n="result.metric1">tempo médio de atendimento</th>
+                    <td data-i18n="result.m1Before">1h</td>
+                    <td data-i18n="result.m1After">15 minutos</td>
+                    <td data-i18n="result.m1Source">vendedor comunicando ao motoboy o despacho</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="result.metric2">consultas no site</th>
+                    <td data-i18n="result.m2Before">inexistente</td>
+                    <td data-i18n="result.m2After">500 acessos orgânicos</td>
+                    <td data-i18n="result.m2Source">Google Analytics</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="result.metric3">uso do atendimento por voz</th>
+                    <td data-i18n="result.m3Before">inexistente</td>
+                    <td data-i18n="result.m3After">50 consultas</td>
+                    <td data-i18n="result.m3Source">Gemini Live</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="result.metric4">conversão</th>
+                    <td data-i18n="result.m4Before">baixa</td>
+                    <td data-i18n="result.m4After">alta</td>
+                    <td data-i18n="result.m4Source">histórico de mensagens do atendimento</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="result.metric5">pedidos</th>
+                    <td data-i18n="result.m5Before">pedido via Instagram</td>
+                    <td data-i18n="result.m5After">pedido via site</td>
+                    <td data-i18n="result.m5Source">operacional da loja</td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="result.metric6">redução de busca manual</th>
+                    <td data-i18n="result.m6Before">obrigatório</td>
+                    <td data-i18n="result.m6After">opcional</td>
+                    <td data-i18n="result.m6Source">vendedor interno</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="metrics-note" data-i18n="result.metricsNote">
+              Indicadores informados pela operação da loja e pelo Google Analytics.
+            </p>
+          </section>
+
+          <section class="doc__section" id="conversao">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="conversion.eyebrow">conversão</span>
+              </div>
+              <h2 data-i18n="conversion.title">Do catálogo ao pedido, com checkout online.</h2>
+              <p class="lead" data-i18n="conversion.lead">
+                O funil tem busca, produto, carrinho e checkout. O pagamento online é processado pelo
+                Mercado Pago; o WhatsApp continua como canal de relacionamento.
+              </p>
+            </div>
+
+            <div class="funnel">
+              <div class="funnel__step">
+                <span class="funnel__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="conversion.step1Title">busca e filtros</h3>
+                <p data-i18n="conversion.step1Body">o cliente encontra a peça por termo, tamanho ou categoria.</p>
+              </div>
+              <div class="funnel__step">
+                <span class="funnel__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V3h9.8l7.7 7.7a2 2 0 0 1 0 2.8Z"></path>
+                    <circle cx="8" cy="8" r="1.4"></circle>
+                  </svg>
+                </span>
+                <h3 data-i18n="conversion.step2Title">produto</h3>
+                <p data-i18n="conversion.step2Body">a página mostra foto, cor, preço, numeração e link.</p>
+              </div>
+              <div class="funnel__step">
+                <span class="funnel__num">
+                  <svg class="cart-toggle__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 4h2.2l2.1 10.2a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <circle cx="10" cy="20" r="1.4" fill="currentColor"></circle>
+                    <circle cx="18" cy="20" r="1.4" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <h3 data-i18n="conversion.step3Title">carrinho</h3>
+                <p data-i18n="conversion.step3Body">item, tamanho, quantidade e valor ficam no navegador.</p>
+              </div>
+              <div class="funnel__step">
+                <span class="funnel__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="2.5" y="5" width="19" height="14" rx="2"></rect>
+                    <path d="M2.5 9.5h19"></path>
+                    <path d="M6 15h4"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="conversion.step4Title">checkout</h3>
+                <p data-i18n="conversion.step4Body">o pedido vai para o Worker, que chama a API do Mercado Pago e registra no D1.</p>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="doc__section" id="escopo">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="scope.eyebrow">escopo</span>
+              </div>
+              <h2 data-i18n="scope.title">O que a Abelha no Balcão construiu, o que já existia.</h2>
+              <p class="lead" data-i18n="scope.lead">
+                A entrega separa o que foi construído no site do que já fazia parte da operação da loja.
+              </p>
+            </div>
+
+            <div class="scope">
+              <div class="scope__col">
+                <h3 data-i18n="scope.deliveredTitle">Entregue pela Abelha no Balcão</h3>
+                <ul class="dashlist">
+                  <li data-i18n="scope.delivered1">organização do catálogo</li>
+                  <li data-i18n="scope.delivered2">site, busca e filtros</li>
+                  <li data-i18n="scope.delivered3">carrinho e checkout com Mercado Pago</li>
+                  <li data-i18n="scope.delivered4">atendimento por voz</li>
+                  <li data-i18n="scope.delivered5">Google Analytics e SEO</li>
+                </ul>
+              </div>
+              <div class="scope__col">
+                <h3 data-i18n="scope.existingTitle">Já existia na operação</h3>
+                <ul class="dashlist">
+                  <li data-i18n="scope.existing1">loja física em Cafelândia/PR</li>
+                  <li data-i18n="scope.existing2">WhatsApp e Instagram oficiais</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="doc__section" id="conformidade">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="compliance.eyebrow">conformidade e dados</span>
+              </div>
+              <h2 data-i18n="compliance.title">O que a voz coleta e como a loja trata isso.</h2>
+              <p class="lead" data-i18n="compliance.lead">
+                A loja tem páginas legais e a voz envia áudio para um modelo de terceiros. A explicação
+                precisa ser simples.
+              </p>
+            </div>
+
+            <div class="decision-grid">
+              <article class="decision">
+                <h3 data-i18n="compliance.legalTitle">Páginas legais</h3>
+                <p data-i18n="compliance.legalBody">
+                  Privacidade, trocas e devoluções, termos de uso e política de cookies estão publicados
+                  no site.
+                </p>
+                <ul class="dashlist">
+                  <li><a class="lead__link" href="https://newtenistore.com.br/pages/privacidade.html" target="_blank" rel="noreferrer noopener" data-i18n="compliance.legalPrivacy">privacidade</a></li>
+                  <li><a class="lead__link" href="https://newtenistore.com.br/pages/trocas-e-devolucoes.html" target="_blank" rel="noreferrer noopener" data-i18n="compliance.legalReturns">trocas e devoluções</a></li>
+                  <li><a class="lead__link" href="https://newtenistore.com.br/pages/termos.html" target="_blank" rel="noreferrer noopener" data-i18n="compliance.legalTerms">termos de uso</a></li>
+                  <li><a class="lead__link" href="https://newtenistore.com.br/pages/cookies.html" target="_blank" rel="noreferrer noopener" data-i18n="compliance.legalCookies">cookies</a></li>
+                </ul>
+              </article>
+
+              <article class="decision">
+                <h3 data-i18n="compliance.voiceTitle">Dados da voz</h3>
+                <p data-i18n="compliance.voiceBody">
+                  Durante a conversa, o áudio e a transcrição são processados pelo Gemini Live para
+                  transcrever e responder em tempo real. O site deve informar isso na política de
+                  privacidade.
+                </p>
+              </article>
+
+              <article class="decision">
+                <h3 data-i18n="compliance.lgpdTitle">LGPD</h3>
+                <p data-i18n="compliance.lgpdBody">
+                  Dados pessoais são tratados conforme a LGPD. Pedidos de acesso ou exclusão devem seguir
+                  os canais oficiais da loja.
+                </p>
+              </article>
+
+              <article class="decision">
+                <h3 data-i18n="compliance.analyticsTitle">Cookies e analytics</h3>
+                <p data-i18n="compliance.analyticsBody">
+                  O site usa consentimento de cookies e analytics de cliente e servidor. O Cloudflare
+                  Insights também é carregado.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc__section" id="entregamos">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="deliverables.eyebrow">o que entregamos</span>
+              </div>
+              <h2 data-i18n="deliverables.title">Presença, conversão e operação.</h2>
+              <p class="lead" data-i18n="deliverables.lead">
+                Uma entrega pensada para o varejo funcionar fora do balcão também.
+              </p>
+            </div>
+
+            <div class="deliverables">
+              <article class="deliverable">
+                <h3 data-i18n="deliverables.aTitle">Presença digital</h3>
+                <p data-i18n="deliverables.aBody">
+                  Site comercial rápido, responsivo e com o básico de SEO resolvido.
+                </p>
+                <span class="deliverable__tag" data-i18n="deliverables.aTag">web · seo</span>
+              </article>
+
+              <article class="deliverable">
+                <h3 data-i18n="deliverables.bTitle">Conversão</h3>
+                <p data-i18n="deliverables.bBody">
+                  Página de vendas, fluxo de carrinho e consulta de produto — auditados.
+                </p>
+                <span class="deliverable__tag" data-i18n="deliverables.bTag">funil · venda</span>
+              </article>
+
+              <article class="deliverable">
+                <h3 data-i18n="deliverables.cTitle">Automação</h3>
+                <p data-i18n="deliverables.cBody">
+                  Atendimento, estoque e processos repetitivos de conferência.
+                </p>
+                <span class="deliverable__tag" data-i18n="deliverables.cTag">processo · estoque</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="doc__section" id="sobre">
+            <div class="section__head">
+              <div class="section__kicker">
+                <span data-i18n="about.eyebrow">sobre</span>
+              </div>
+              <h2 data-i18n="about.title">Soluções em varejo, marcas e serviços.</h2>
+              <p class="lead" data-i18n="about.lead">
+                A Abelha no Balcão organiza operações digitais que precisam vender, atender e escalar sem
+                perder o cuidado com o produto.
+              </p>
+            </div>
+
+            <div class="aboutgrid">
+              <article class="aboutitem">
+                <span class="aboutitem__num">
+                  <svg class="cart-toggle__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 4h2.2l2.1 10.2a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <circle cx="10" cy="20" r="1.4" fill="currentColor"></circle>
+                    <circle cx="18" cy="20" r="1.4" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <h3 data-i18n="about.oneTitle">Varejo</h3>
+                <p data-i18n="about.oneBody">Catálogo, estoque e atendimento no mesmo fluxo.</p>
+              </article>
+              <article class="aboutitem">
+                <span class="aboutitem__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <path d="M3.5 12h17"></path>
+                    <path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5S14.3 18.2 12 20.5C9.7 18.2 8.5 15.3 8.5 12S9.7 5.8 12 3.5Z"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="about.twoTitle">Sites de marcas</h3>
+                <p data-i18n="about.twoBody">
+                  Presença digital com a identidade e o ritmo de cada marca.
+                </p>
+              </article>
+              <article class="aboutitem">
+                <span class="aboutitem__num">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M14.5 6.5a3.5 3.5 0 0 0-4.9 4.9L4 17l3 3 5.6-5.6a3.5 3.5 0 0 0 4.9-4.9l-2.3 2.3-2.6-2.6 2.9-2.7Z"></path>
+                  </svg>
+                </span>
+                <h3 data-i18n="about.threeTitle">Prestadores de serviço</h3>
+                <p data-i18n="about.threeBody">
+                  Automação e presença para quem vende tempo e confiança.
+                </p>
+              </article>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <section class="cta" id="contato">
+        <div class="wrap cta__inner">
+          <div>
+            <h2 data-i18n="cta.title">Tem um problema de operação?</h2>
+            <p data-i18n="cta.body">Vamos organizar o próximo passo.</p>
+          </div>
+
+          <a class="cta__button" href="https://instagram.com/abelhanobalcao">
+            <span data-i18n="cta.button">@abelhanobalcao</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <span>© 2026 Abelha no Balcão</span>
+        <nav aria-label="Rodapé" data-i18n-aria="footer.aria">
+          <a
+            href="https://github.com/yaknayshvydshe/abelhanobalcao"
+            target="_blank"
+            rel="noreferrer noopener"
+            data-i18n="footer.github"
+            >github ↗</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const copy = {
+          pt: {
+            metaTitle: 'case — Abelha no Balcão · newtenistore.com.br',
+            metaDescription:
+              'Estudo de caso de logística e operação digital para a newtenistore.com.br: organização de produtos, consulta com filtros e atendimento por voz.',
+            skip: 'Pular para o conteúdo',
+            brand: { aria: 'Abelha no Balcão — início' },
+            lang: { aria: 'Idioma' },
+            hero: {
+              title1: 'A loja online',
+              title2: 'como parte da operação.',
+              lead: 'Como a Abelha no Balcão transformou a busca manual por produtos em uma experiência de consulta, filtro e venda mais rápida.',
+              tagsAria: 'Temas',
+              tag1: 'varejo',
+            },
+            dossier: {
+              aria: 'Resumo do projeto',
+              label: 'ficha do projeto',
+              status: 'entregue',
+              client: 'cliente',
+              role: 'papel',
+              roleValue: 'logística e operação',
+              type: 'tipo',
+              typeValue: 'automação de atendimento',
+              stack: 'stack',
+            },
+            mock: {
+              title: 'consulta de produto',
+              online: 'online',
+              size: 'tamanho',
+              color: 'cor',
+              colorValue: 'preto',
+              brand: 'marca',
+              model: 'modelo',
+              available: 'disponível em estoque',
+              voice: 'consulta por voz',
+            },
+            signal: {
+              aria: 'Resumo do caso',
+              one: 'busca manual de fotos',
+              two: 'busca e filtros no site',
+              three: 'atendimento por voz',
+              four: 'venda mais ágil',
+            },
+            toc: {
+              aria: 'Nesta página',
+              label: 'documentação',
+              case: 'produção',
+              problem: 'problema',
+              role: 'solução',
+              decisions: 'decisões',
+              architecture: 'arquitetura',
+              voice: 'voz',
+              data: 'dados',
+              stack: 'stack',
+              conversion: 'conversão',
+              result: 'resultado',
+              scope: 'escopo',
+              compliance: 'conformidade',
+            },
+            case: {
+              beforeAria: 'Como era antes',
+              eyebrow: 'produção',
+              title: 'New Tenis Store',
+              leadBefore: 'A ',
+              leadAfter:
+                ' precisava organizar a loja online para atender melhor o próprio modelo de negócio. A operação existia, mas a informação de produto não estava acessível no momento da venda.',
+              problemTitle: 'O problema',
+              problemBody:
+                'A cada cliente atendido, era preciso procurar a foto do produto antes de responder. Não havia um site que reunisse busca e filtros de tamanho, cor, marca e modelo. O catálogo estava na operação — mas não na mão de quem vendia.',
+              quote: 'Atender era procurar. Vender dependia de encontrar.',
+              beforeLabel: 'antes',
+              before1: 'cliente pergunta',
+              before2: 'equipe procura a foto',
+              before3: 'informação não está no site',
+              before4: 'venda perde velocidade',
+            },
+            role: {
+              eyebrow: 'solução',
+              tagsAria: 'Atividades',
+              title: 'Organizar para atender.',
+              body: 'Apresentei a solução de logística da operação. O trabalho foi organizar os produtos, dar clareza à disponibilidade e manter o zelo pelos itens em cada etapa, do estoque à resposta ao cliente.',
+              tag1: 'organização de produtos',
+              tag2: 'disponibilidade',
+              tag3: 'zelo pelos itens',
+            },
+            decisions: {
+              eyebrow: 'decisões',
+              title: 'Automatizar o que travava a venda.',
+              lead: 'Com a demanda alta, o processo manual deixava o atendimento lento. A automação entrou como resposta para o cliente, não como fim em si.',
+              oneTitle: 'Automação do atendimento',
+              oneBody:
+                'O caminho entre a pergunta do cliente e a resposta com o produto disponível ficou mais curto. A equipe deixou de depender da busca manual para conseguir vender.',
+              twoTitle: 'Consulta no site',
+              twoBody:
+                'Busca e filtros de tamanho, cor, marca e modelo deram autonomia ao cliente. A loja passou a responder sozinha, e a equipe ganhou tempo para atender melhor.',
+            },
+            arch: {
+              eyebrow: 'arquitetura',
+              title: 'Um front estático, Workers e D1 no caminho da venda.',
+              lead: 'O catálogo é estático; o checkout e o token da voz passam por Workers. O D1 guarda os dados do backend, não o catálogo público.',
+              diagramLabel: 'fluxo da operação',
+              diagram: `cliente
+   │  HTML · CSS · JS
+   ▼
+front estático ── catálogo + carrinho
+   │  POST /api/checkout
+   ▼
+Worker de checkout ──▶ D1 (pedidos)
+   │
+   ├──▶ Mercado Pago (pagamento)
+   └──▶ Mercado Livre (e-mail)
+
+cliente ── voz ──▶ Worker de token ──▶ Gemini Live
+                                      │
+                                      └── function calling ──▶ catálogo`,
+              tableTitle: 'componentes',
+              colComponent: 'componente',
+              colRole: 'papel',
+              colTech: 'tecnologia',
+              colWhere: 'onde vive',
+              front: 'front estático',
+              frontRole: 'catálogo, busca, carrinho, voz e analytics',
+              frontTech: 'HTML · CSS · JavaScript · TypeScript',
+              frontWhere: 'navegador',
+              checkout: 'Worker de checkout',
+              checkoutRole: 'recebe o pedido e chama a API do Mercado Pago',
+              checkoutTech: 'Cloudflare Workers',
+              checkoutWhere: 'edge',
+              token: 'Worker de token de voz',
+              tokenRole: 'emite um token efêmero para a sessão de voz',
+              tokenTech: 'Cloudflare Workers',
+              tokenWhere: 'edge',
+              d1: 'D1',
+              d1Role: 'guarda pedidos e dados do backend',
+              d1Tech: 'Cloudflare D1',
+              d1Where: 'edge',
+              mp: 'Mercado Pago',
+              mpRole: 'processa o pagamento online',
+              mpTech: 'API Mercado Pago',
+              mpWhere: 'Mercado Pago',
+              ml: 'Mercado Livre',
+              mlRole: 'envia o e-mail automático de confirmação',
+              mlTech: 'Mercado Livre',
+              mlWhere: 'Mercado Livre',
+              stock: 'Painel de estoque',
+              stockRole: 'cadastro, precificação e sincronia com a loja física',
+              stockTech: 'sistema interno',
+              stockWhere: 'time de operação',
+              gemini: 'Gemini Live',
+              geminiRole: 'conversa em tempo real e chama ferramentas do catálogo',
+              geminiTech: 'WebSocket · function calling',
+              geminiWhere: 'Google',
+              channels: 'WhatsApp e Instagram',
+              channelsRole: 'fechamento, dúvidas e relacionamento',
+              channelsTech: 'canais oficiais',
+              channelsWhere: 'time de operação',
+              flowTitle: 'uma venda em cinco passos',
+              flow1: 'cliente encontra a peça no catálogo ou na busca',
+              flow2: 'escolhe tamanho e adiciona ao carrinho',
+              flow3: 'checkout envia o pedido ao Worker',
+              flow4: 'Worker registra no D1 e chama a API do Mercado Pago',
+              flow5: 'Mercado Livre envia o e-mail de confirmação e o WhatsApp segue no relacionamento',
+              noteTitle: 'Node.js e D1',
+              noteBody:
+                'Node.js roda no build e nas ferramentas do catálogo, fora do caminho da requisição. O D1 é o banco do backend; o catálogo público é estático e indexado em JSON-LD.',
+            },
+            voice: {
+              eyebrow: 'atendimento por voz',
+              title: 'Voz em tempo real, com o catálogo como ferramenta.',
+              lead: 'O site tem um agente de voz que atende no celular. A conversa acontece em tempo real e o assistente consulta o catálogo antes de responder.',
+              howTitle: 'como funciona',
+              how1: 'o cliente toca em “Falar” e diz o que procura',
+              how2: 'o áudio vai para o Gemini Live por WebSocket, com um token emitido por um Worker',
+              how3: 'o modelo responde em áudio e chama ferramentas para consultar o catálogo',
+              how4: 'o site mostra foto, cor, preço, numeração e link; a peça pode ir para o carrinho',
+              toolsTitle: 'ferramentas do assistente',
+              toolsBody:
+                'O assistente usa function calling para consultar o catálogo antes de falar. As ferramentas são:',
+              toolShowBody: 'mostra até duas peças com foto, cor, preço, numeração e link.',
+              toolCheapBody: 'lista as opções mais baratas, por categoria.',
+              limitsTitle: 'limites da sessão',
+              limit1: '15 segundos de espera entre uma conversa e outra',
+              limit2: 'sessão de até 5 minutos',
+              limit3: 'encerramento após cerca de 23 segundos sem fala',
+              limit4: 'reconexão quando a sessão cai',
+              whereTitle: 'onde aparece',
+              whereBody:
+                'O botão de voz aparece apenas em telas menores que 1025px. A experiência foi desenhada para o celular, onde o cliente está com o produto na mão.',
+              benefitsTitle: 'o que a loja ganha',
+              benefit1Title: 'Autonomia do cliente',
+              benefit1Body: 'O cliente procura e ouve as opções sem esperar a equipe.',
+              benefit2Title: 'Menos tempo da equipe',
+              benefit2Body: 'O atendimento repetitivo sai do balcão e vira consulta.',
+              benefit3Title: 'Venda fora do balcão',
+              benefit3Body: 'A loja atende quem está no celular, a qualquer hora.',
+            },
+            data: {
+              eyebrow: 'dados e catálogo',
+              title: 'O catálogo nasce do sistema interno da loja.',
+              lead: 'O catálogo é montado a partir dos arquivos e do cadastro interno da loja. O site organiza esses dados para busca, filtro e publicação.',
+              fact1Label: 'produtos no catálogo',
+              fact2Label: 'numeração',
+              fact3Label: 'faixa de preço',
+              fact4Label: 'loja física',
+              sourceTitle: 'de onde vêm os dados',
+              sourceBody:
+                'Os produtos são cadastrados no sistema interno da loja. O site organiza os dados do catálogo a partir dos arquivos de imagem e de um mapa de correções.',
+              systemTitle: 'o que o sistema entende',
+              systemBody:
+                'Marcas, cores, modelos e categorias: tênis, chinelo, sandália, bota, mocassim e bolsa.',
+              stockTitle: 'estoque e atualização',
+              stockBody:
+                'O painel de estoque centraliza o cadastro e a precificação. A sincronia com a loja física é feita por um funcionário do estoque com acesso aos arquivos internos.',
+              pageBody: 'O catálogo é paginado em 20 itens e pode ser ordenado por preço ou nome.',
+              seoBody:
+                'Para SEO, o catálogo também é publicado como ItemList em JSON-LD, com os produtos e preços.',
+              tableTitle: 'dados e responsáveis',
+              colData: 'dado',
+              colFormat: 'formato atual',
+              colSource: 'fonte',
+              colOwner: 'quem atualiza',
+              row1Data: 'produto, marca, cor, tamanhos e preço',
+              row1Format: 'nome do arquivo + mapa de correções',
+              row1Source: 'client-side',
+              row1Owner: 'server-side',
+              row2Data: 'categoria',
+              row2Format: 'derivada do nome',
+              row2Source: 'client-side',
+              row2Owner: 'server-side',
+              row3Data: 'estoque por tamanho',
+              row3Format: 'lista de tamanhos disponíveis',
+              row3Source: 'client-side',
+              row3Owner: 'vendas',
+              row4Data: 'pedido',
+              row4Format: 'payload do checkout',
+              row4Source: 'D1',
+              row4Owner: 'Worker',
+              row5Data: 'analytics',
+              row5Format: 'eventos de cliente e servidor',
+              row5Source: 'Google Analytics',
+              row5Owner: 'Google',
+              noteTitle: 'leitura honesta',
+              noteBody:
+                'A implementação deste fluxo de trabalho possibilita organizar melhor os produtos que estão cadastrados em sistema interno para serem repassados por domínios públicos de endereços web.',
+            },
+            stack: {
+              eyebrow: 'stack',
+              title: 'As camadas da entrega.',
+              front: 'front-end',
+              back: 'back-end & edge',
+              data: 'dados',
+              integrations: 'integrações',
+              tokenWorker: 'Worker de token',
+              stockPanel: 'painel de estoque',
+              functionCalling: 'function calling',
+              noteTitle: 'onde cada peça entra',
+              noteBody:
+                'Node.js roda no build e nas ferramentas do catálogo. O catálogo público é estático; o D1 guarda pedidos e dados do backend.',
+              voiceNote:
+                'O atendimento por voz usa Gemini Live via WebSocket: um Worker emite o token da sessão e o modelo consulta o catálogo por function calling.',
+            },
+            conversion: {
+              eyebrow: 'conversão',
+              title: 'Do catálogo ao pedido, com checkout online.',
+              lead: 'O funil tem busca, produto, carrinho e checkout. O pagamento online é processado pelo Mercado Pago; o WhatsApp continua como canal de relacionamento.',
+              step1Title: 'busca e filtros',
+              step1Body: 'o cliente encontra a peça por termo, tamanho ou categoria.',
+              step2Title: 'produto',
+              step2Body: 'a página mostra foto, cor, preço, numeração e link.',
+              step3Title: 'carrinho',
+              step3Body: 'item, tamanho, quantidade e valor ficam no navegador.',
+              step4Title: 'checkout',
+              step4Body: 'o pedido vai para o Worker, que chama a API do Mercado Pago e registra no D1.',
+            },
+            result: {
+              eyebrow: 'resultado',
+              title: 'Venda mais ágil. Cliente mais autônomo.',
+              lead: 'As vendas ficaram mais ágeis. O cliente pode consultar o site e realizar o atendimento por voz para procurar um calçado disponível.',
+              oneTitle: 'Venda mais rápida',
+              oneBody: 'Menos tempo procurando informação, mais tempo respondendo e fechando.',
+              twoTitle: 'Consulta autônoma',
+              twoBody: 'Tamanho, cor, marca e modelo disponíveis no site, sem depender da equipe.',
+              threeTitle: 'Atendimento por voz',
+              threeBody: 'O cliente também procura o calçado disponível por voz.',
+              flow1: 'cliente',
+              flow2: 'site + filtros',
+              flow3: 'atendimento por voz',
+              flow4: 'produto disponível',
+              metricsTitle: 'métricas do projeto',
+              colIndicator: 'indicador',
+              colBefore: 'antes',
+              colAfter: 'depois',
+              colSource: 'fonte',
+              metric1: 'tempo médio de atendimento',
+              metric2: 'consultas no site',
+              metric3: 'uso do atendimento por voz',
+              metric4: 'conversão',
+              metric5: 'pedidos',
+              metric6: 'redução de busca manual',
+              m1Before: '1h',
+              m1After: '15 minutos',
+              m1Source: 'vendedor comunicando ao motoboy o despacho',
+              m2Before: 'inexistente',
+              m2After: '500 acessos orgânicos',
+              m2Source: 'Google Analytics',
+              m3Before: 'inexistente',
+              m3After: '50 consultas',
+              m3Source: 'Gemini Live',
+              m4Before: 'baixa',
+              m4After: 'alta',
+              m4Source: 'histórico de mensagens do atendimento',
+              m5Before: 'pedido via Instagram',
+              m5After: 'pedido via site',
+              m5Source: 'operacional da loja',
+              m6Before: 'obrigatório',
+              m6After: 'opcional',
+              m6Source: 'vendedor interno',
+              metricsNote:
+                'Indicadores informados pela operação da loja e pelo Google Analytics.',
+            },
+            scope: {
+              eyebrow: 'escopo',
+              title: 'O que a Abelha no Balcão construiu, o que já existia.',
+              lead: 'A entrega separa o que foi construído no site do que já fazia parte da operação da loja.',
+              deliveredTitle: 'Entregue pela Abelha no Balcão',
+              delivered1: 'organização do catálogo',
+              delivered2: 'site, busca e filtros',
+              delivered3: 'carrinho e checkout com Mercado Pago',
+              delivered4: 'atendimento por voz',
+              delivered5: 'Google Analytics e SEO',
+              existingTitle: 'Já existia na operação',
+              existing1: 'loja física em Cafelândia/PR',
+              existing2: 'WhatsApp e Instagram oficiais',
+            },
+            compliance: {
+              eyebrow: 'conformidade e dados',
+              title: 'O que a voz coleta e como a loja trata isso.',
+              lead: 'A loja tem páginas legais e a voz envia áudio para um modelo de terceiros. A explicação precisa ser simples.',
+              legalTitle: 'Páginas legais',
+              legalBody:
+                'Privacidade, trocas e devoluções, termos de uso e política de cookies estão publicados no site.',
+              legalPrivacy: 'privacidade',
+              legalReturns: 'trocas e devoluções',
+              legalTerms: 'termos de uso',
+              legalCookies: 'cookies',
+              voiceTitle: 'Dados da voz',
+              voiceBody:
+                'Durante a conversa, o áudio e a transcrição são processados pelo Gemini Live para transcrever e responder em tempo real. O site deve informar isso na política de privacidade.',
+              lgpdTitle: 'LGPD',
+              lgpdBody:
+                'Dados pessoais são tratados conforme a LGPD. Pedidos de acesso ou exclusão devem seguir os canais oficiais da loja.',
+              analyticsTitle: 'Cookies e analytics',
+              analyticsBody:
+                'O site usa consentimento de cookies e analytics de cliente e servidor. O Cloudflare Insights também é carregado.',
+            },
+            deliverables: {
+              eyebrow: 'o que entregamos',
+              title: 'Presença, conversão e operação.',
+              lead: 'Uma entrega pensada para o varejo funcionar fora do balcão também.',
+              aTitle: 'Presença digital',
+              aBody: 'Site comercial rápido, responsivo e com o básico de SEO resolvido.',
+              aTag: 'web · seo',
+              bTitle: 'Conversão',
+              bBody: 'Página de vendas, fluxo de carrinho e consulta de produto — auditados.',
+              bTag: 'funil · venda',
+              cTitle: 'Automação',
+              cBody: 'Atendimento, estoque e processos repetitivos de conferência.',
+              cTag: 'processo · estoque',
+            },
+            about: {
+              eyebrow: 'sobre',
+              title: 'Soluções em varejo, marcas e serviços.',
+              lead: 'A Abelha no Balcão organiza operações digitais que precisam vender, atender e escalar sem perder o cuidado com o produto.',
+              oneTitle: 'Varejo',
+              oneBody: 'Catálogo, estoque e atendimento no mesmo fluxo.',
+              twoTitle: 'Sites de marcas',
+              twoBody: 'Presença digital com a identidade e o ritmo de cada marca.',
+              threeTitle: 'Prestadores de serviço',
+              threeBody: 'Automação e presença para quem vende tempo e confiança.',
+            },
+            cta: {
+              title: 'Tem um problema de operação?',
+              body: 'Vamos organizar o próximo passo.',
+              button: '@abelhanobalcao',
+            },
+            footer: {
+              aria: 'Rodapé',
+              github: 'github ↗',
+            },
+          },
+es: {
+            metaTitle: 'case — Abelha no Balcão · newtenistore.com.br',
+            metaDescription:
+              'Caso de logística y operación digital para newtenistore.com.br: organización de productos, búsqueda con filtros y atención por voz.',
+            skip: 'Saltar al contenido',
+            brand: { aria: 'Abelha no Balcão — inicio' },
+            lang: { aria: 'Idioma' },
+            hero: {
+              title1: 'La tienda online',
+              title2: 'como parte de la operación.',
+              lead: 'Cómo Abelha no Balcão transformó la búsqueda manual de productos en una experiencia de consulta, filtro y venta más rápida.',
+              tagsAria: 'Temas',
+              tag1: 'retail',
+            },
+            dossier: {
+              aria: 'Resumen del proyecto',
+              label: 'ficha del proyecto',
+              status: 'entregado',
+              client: 'cliente',
+              role: 'rol',
+              roleValue: 'logística y operación',
+              type: 'tipo',
+              typeValue: 'automatización de atención',
+              stack: 'stack',
+            },
+            mock: {
+              title: 'consulta de producto',
+              online: 'online',
+              size: 'talla',
+              color: 'color',
+              colorValue: 'negro',
+              brand: 'marca',
+              model: 'modelo',
+              available: 'disponible en stock',
+              voice: 'consulta por voz',
+            },
+            signal: {
+              aria: 'Resumen del caso',
+              one: 'búsqueda manual de fotos',
+              two: 'búsqueda y filtros en el sitio',
+              three: 'atención por voz',
+              four: 'venta más ágil',
+            },
+            toc: {
+              aria: 'En esta página',
+              label: 'documentación',
+              case: 'producción',
+              problem: 'problema',
+              role: 'solución',
+              decisions: 'decisiones',
+              architecture: 'arquitectura',
+              voice: 'voz',
+              data: 'datos',
+              stack: 'stack',
+              conversion: 'conversión',
+              result: 'resultado',
+              scope: 'alcance',
+              compliance: 'cumplimiento',
+            },
+            case: {
+              beforeAria: 'Cómo era antes',
+              eyebrow: 'producción',
+              title: 'New Tenis Store',
+              leadBefore: '',
+              leadAfter:
+                ' necesitaba organizar la tienda online para atender mejor su modelo de negocio. La operación existía, pero la información de producto no estaba disponible en el momento de la venta.',
+              problemTitle: 'El problema',
+              problemBody:
+                'Para cada cliente atendido, había que buscar la foto del producto antes de responder. No existía un sitio que reuniera búsqueda y filtros de talla, color, marca y modelo. El catálogo estaba en la operación, pero no en manos de quien vendía.',
+              quote: 'Atender era buscar. Vender dependía de encontrar.',
+              beforeLabel: 'antes',
+              before1: 'el cliente pregunta',
+              before2: 'el equipo busca la foto',
+              before3: 'la información no está en el sitio',
+              before4: 'la venta pierde velocidad',
+            },
+            role: {
+              eyebrow: 'solución',
+              tagsAria: 'Actividades',
+              title: 'Organizar para atender.',
+              body: 'Presenté la solución de logística de la operación. El trabajo fue organizar los productos, dar claridad a la disponibilidad y mantener el cuidado por los artículos en cada etapa, desde el stock hasta la respuesta al cliente.',
+              tag1: 'organización de productos',
+              tag2: 'disponibilidad',
+              tag3: 'cuidado por los artículos',
+            },
+            decisions: {
+              eyebrow: 'decisiones',
+              title: 'Automatizar lo que frenaba la venta.',
+              lead: 'Con la demanda alta, el proceso manual hacía lento el servicio. La automatización entró como respuesta para el cliente, no como un fin en sí mismo.',
+              oneTitle: 'Automatización de la atención',
+              oneBody:
+                'El camino entre la pregunta del cliente y la respuesta con el producto disponible se hizo más corto. El equipo dejó de depender de la búsqueda manual para vender.',
+              twoTitle: 'Consulta en el sitio',
+              twoBody:
+                'La búsqueda y los filtros de talla, color, marca y modelo dieron autonomía al cliente. La tienda pudo responder sola, y el equipo ganó tiempo para atender mejor.',
+            },
+            arch: {
+              eyebrow: 'arquitectura',
+              title: 'Un front estático, Workers y D1 en el camino de la venta.',
+              lead: 'El catálogo es estático; el checkout y el token de voz pasan por Workers. D1 guarda los datos del backend, no el catálogo público.',
+              diagramLabel: 'flujo de la operación',
+              diagram: `cliente
+   │  HTML · CSS · JS
+   ▼
+front estático ── catálogo + carrito
+   │  POST /api/checkout
+   ▼
+Worker de checkout ──▶ D1 (pedidos)
+   │
+   ├──▶ Mercado Pago (pago)
+   └──▶ Mercado Libre (email)
+
+cliente ── voz ──▶ Worker de token ──▶ Gemini Live
+                                      │
+                                      └── function calling ──▶ catálogo`,
+              tableTitle: 'componentes',
+              colComponent: 'componente',
+              colRole: 'rol',
+              colTech: 'tecnología',
+              colWhere: 'dónde vive',
+              front: 'front estático',
+              frontRole: 'catálogo, búsqueda, carrito, voz y analytics',
+              frontTech: 'HTML · CSS · JavaScript · TypeScript',
+              frontWhere: 'navegador',
+              checkout: 'Worker de checkout',
+              checkoutRole: 'recibe el pedido y llama a la API de Mercado Pago',
+              checkoutTech: 'Cloudflare Workers',
+              checkoutWhere: 'edge',
+              token: 'Worker de token de voz',
+              tokenRole: 'emite un token efímero para la sesión de voz',
+              tokenTech: 'Cloudflare Workers',
+              tokenWhere: 'edge',
+              d1: 'D1',
+              d1Role: 'guarda pedidos y datos del backend',
+              d1Tech: 'Cloudflare D1',
+              d1Where: 'edge',
+              mp: 'Mercado Pago',
+              mpRole: 'procesa el pago online',
+              mpTech: 'API Mercado Pago',
+              mpWhere: 'Mercado Pago',
+              ml: 'Mercado Libre',
+              mlRole: 'envía el correo automático de confirmación',
+              mlTech: 'Mercado Libre',
+              mlWhere: 'Mercado Libre',
+              stock: 'Panel de inventario',
+              stockRole: 'registro, precios y sincronía con la tienda física',
+              stockTech: 'sistema interno',
+              stockWhere: 'equipo de operación',
+              gemini: 'Gemini Live',
+              geminiRole: 'conversa en tiempo real y llama herramientas del catálogo',
+              geminiTech: 'WebSocket · function calling',
+              geminiWhere: 'Google',
+              channels: 'WhatsApp e Instagram',
+              channelsRole: 'cierre, dudas y relación',
+              channelsTech: 'canales oficiales',
+              channelsWhere: 'equipo de operación',
+              flowTitle: 'una venta en cinco pasos',
+              flow1: 'el cliente encuentra la pieza en el catálogo o en la búsqueda',
+              flow2: 'elige la talla y la agrega al carrito',
+              flow3: 'el checkout envía el pedido al Worker',
+              flow4: 'el Worker registra en D1 y llama a la API de Mercado Pago',
+              flow5: 'Mercado Libre envía el correo de confirmación y WhatsApp sigue en la relación',
+              noteTitle: 'Node.js y D1',
+              noteBody:
+                'Node.js se ejecuta en el build y en las herramientas del catálogo, fuera del camino de la petición. D1 es la base del backend; el catálogo público es estático y está indexado en JSON-LD.',
+            },
+            voice: {
+              eyebrow: 'atención por voz',
+              title: 'Voz en tiempo real, con el catálogo como herramienta.',
+              lead: 'El sitio tiene un agente de voz que atiende en el celular. La conversación ocurre en tiempo real y el asistente consulta el catálogo antes de responder.',
+              howTitle: 'cómo funciona',
+              how1: 'el cliente toca “Hablar” y dice qué busca',
+              how2: 'el audio va a Gemini Live por WebSocket, con un token emitido por un Worker',
+              how3: 'el modelo responde en audio y llama herramientas para consultar el catálogo',
+              how4: 'el sitio muestra foto, color, precio, talla y enlace; la pieza puede ir al carrito',
+              toolsTitle: 'herramientas del asistente',
+              toolsBody:
+                'El asistente usa function calling para consultar el catálogo antes de hablar. Las herramientas son:',
+              toolShowBody: 'muestra hasta dos piezas con foto, color, precio, talla y enlace.',
+              toolCheapBody: 'lista las opciones más baratas, por categoría.',
+              limitsTitle: 'límites de la sesión',
+              limit1: '15 segundos de espera entre una conversación y otra',
+              limit2: 'sesión de hasta 5 minutos',
+              limit3: 'cierre después de unos 23 segundos sin habla',
+              limit4: 'reconexión cuando la sesión se cae',
+              whereTitle: 'dónde aparece',
+              whereBody:
+                'El botón de voz aparece solo en pantallas menores a 1025px. La experiencia fue diseñada para el celular, donde el cliente tiene el producto en la mano.',
+              benefitsTitle: 'qué gana la tienda',
+              benefit1Title: 'Autonomía del cliente',
+              benefit1Body: 'El cliente busca y escucha las opciones sin esperar al equipo.',
+              benefit2Title: 'Menos tiempo del equipo',
+              benefit2Body: 'La atención repetitiva sale del mostrador y se vuelve consulta.',
+              benefit3Title: 'Venta fuera del mostrador',
+              benefit3Body: 'La tienda atiende a quien está en el celular, a cualquier hora.',
+            },
+            data: {
+              eyebrow: 'datos y catálogo',
+              title: 'El catálogo nace del sistema interno de la tienda.',
+              lead: 'El catálogo se arma a partir de los archivos y del registro interno de la tienda. El sitio organiza estos datos para búsqueda, filtro y publicación.',
+              fact1Label: 'productos en el catálogo',
+              fact2Label: 'rango de tallas',
+              fact3Label: 'rango de precios',
+              fact4Label: 'tienda física',
+              sourceTitle: 'de dónde vienen los datos',
+              sourceBody:
+                'Los productos se registran en el sistema interno de la tienda. El sitio organiza los datos del catálogo a partir de los archivos de imagen y de un mapa de correcciones.',
+              systemTitle: 'qué entiende el sistema',
+              systemBody:
+                'Marcas, colores, modelos y categorías: tenis, sandalias, chanclas, botas, mocasines y bolsos.',
+              stockTitle: 'inventario y actualización',
+              stockBody:
+                'El panel de inventario centraliza el registro y los precios. La sincronía con la tienda física la hace un empleado de stock con acceso a los archivos internos.',
+              pageBody: 'El catálogo se pagina en 20 artículos y puede ordenarse por precio o nombre.',
+              seoBody:
+                'Para SEO, el catálogo también se publica como ItemList en JSON-LD, con productos y precios.',
+              tableTitle: 'datos y responsables',
+              colData: 'dato',
+              colFormat: 'formato actual',
+              colSource: 'fuente',
+              colOwner: 'quién actualiza',
+              row1Data: 'producto, marca, color, tallas y precio',
+              row1Format: 'nombre del archivo + mapa de correcciones',
+              row1Source: 'client-side',
+              row1Owner: 'server-side',
+              row2Data: 'categoría',
+              row2Format: 'derivada del nombre',
+              row2Source: 'client-side',
+              row2Owner: 'server-side',
+              row3Data: 'stock por talla',
+              row3Format: 'lista de tallas disponibles',
+              row3Source: 'client-side',
+              row3Owner: 'ventas',
+              row4Data: 'pedido',
+              row4Format: 'payload del checkout',
+              row4Source: 'D1',
+              row4Owner: 'Worker',
+              row5Data: 'analytics',
+              row5Format: 'eventos de cliente y servidor',
+              row5Source: 'Google Analytics',
+              row5Owner: 'Google',
+              noteTitle: 'lectura honesta',
+              noteBody:
+                'La implementación de este flujo de trabajo permite organizar mejor los productos que están registrados en el sistema interno para ser publicados en dominios públicos de direcciones web.',
+            },
+            stack: {
+              eyebrow: 'stack',
+              title: 'Las capas de la entrega.',
+              front: 'front-end',
+              back: 'back-end & edge',
+              data: 'datos',
+              integrations: 'integraciones',
+              tokenWorker: 'Worker de token',
+              stockPanel: 'panel de inventario',
+              functionCalling: 'function calling',
+              noteTitle: 'dónde entra cada pieza',
+              noteBody:
+                'Node.js se ejecuta en el build y en las herramientas del catálogo. El catálogo público es estático; D1 guarda pedidos y datos del backend.',
+              voiceNote:
+                'La atención por voz usa Gemini Live por WebSocket: un Worker emite el token de la sesión y el modelo consulta el catálogo por function calling.',
+            },
+            conversion: {
+              eyebrow: 'conversión',
+              title: 'Del catálogo al pedido, con checkout online.',
+              lead: 'El embudo tiene búsqueda, producto, carrito y checkout. El pago online lo procesa Mercado Pago; WhatsApp sigue como canal de relación.',
+              step1Title: 'búsqueda y filtros',
+              step1Body: 'el cliente encuentra la pieza por término, talla o categoría.',
+              step2Title: 'producto',
+              step2Body: 'la página muestra foto, color, precio, talla y enlace.',
+              step3Title: 'carrito',
+              step3Body: 'artículo, talla, cantidad y valor quedan en el navegador.',
+              step4Title: 'checkout',
+              step4Body: 'el pedido va al Worker, que llama a la API de Mercado Pago y registra en D1.',
+            },
+            result: {
+              eyebrow: 'resultado',
+              title: 'Venta más ágil. Cliente más autónomo.',
+              lead: 'Las ventas se hicieron más ágiles. El cliente puede consultar el sitio y usar la atención por voz para buscar un calzado disponible.',
+              oneTitle: 'Venta más rápida',
+              oneBody: 'Menos tiempo buscando información, más tiempo respondiendo y cerrando.',
+              twoTitle: 'Consulta autónoma',
+              twoBody: 'Talla, color, marca y modelo disponibles en el sitio, sin depender del equipo.',
+              threeTitle: 'Atención por voz',
+              threeBody: 'El cliente también busca el calzado disponible por voz.',
+              flow1: 'cliente',
+              flow2: 'sitio + filtros',
+              flow3: 'atención por voz',
+              flow4: 'producto disponible',
+              metricsTitle: 'métricas del proyecto',
+              colIndicator: 'indicador',
+              colBefore: 'antes',
+              colAfter: 'después',
+              colSource: 'fuente',
+              metric1: 'tiempo promedio de atención',
+              metric2: 'consultas en el sitio',
+              metric3: 'uso de la atención por voz',
+              metric4: 'conversión',
+              metric5: 'pedidos',
+              metric6: 'reducción de búsqueda manual',
+              m1Before: '1h',
+              m1After: '15 minutos',
+              m1Source: 'vendedor comunicando al repartidor el despacho',
+              m2Before: 'inexistente',
+              m2After: '500 visitas orgánicas',
+              m2Source: 'Google Analytics',
+              m3Before: 'inexistente',
+              m3After: '50 consultas',
+              m3Source: 'Gemini Live',
+              m4Before: 'baja',
+              m4After: 'alta',
+              m4Source: 'historial de mensajes de atención',
+              m5Before: 'pedido por Instagram',
+              m5After: 'pedido por el sitio',
+              m5Source: 'operación de la tienda',
+              m6Before: 'obligatorio',
+              m6After: 'opcional',
+              m6Source: 'vendedor interno',
+              metricsNote:
+                'Indicadores informados por la operación de la tienda y Google Analytics.',
+            },
+            scope: {
+              eyebrow: 'alcance',
+              title: 'Lo que Abelha no Balcão construyó, lo que ya existía.',
+              lead: 'La entrega separa lo que se construyó en el sitio de lo que ya formaba parte de la operación de la tienda.',
+              deliveredTitle: 'Entregado por Abelha no Balcão',
+              delivered1: 'organización del catálogo',
+              delivered2: 'sitio, búsqueda y filtros',
+              delivered3: 'carrito y checkout con Mercado Pago',
+              delivered4: 'atención por voz',
+              delivered5: 'Google Analytics y SEO',
+              existingTitle: 'Ya existía en la operación',
+              existing1: 'tienda física en Cafelândia/PR',
+              existing2: 'WhatsApp e Instagram oficiales',
+            },
+            compliance: {
+              eyebrow: 'cumplimiento y datos',
+              title: 'Qué recopila la voz y cómo lo trata la tienda.',
+              lead: 'La tienda tiene páginas legales y la voz envía audio a un modelo de terceros. La explicación debe ser simple.',
+              legalTitle: 'Páginas legales',
+              legalBody:
+                'Privacidad, cambios y devoluciones, términos de uso y política de cookies están publicados en el sitio.',
+              legalPrivacy: 'privacidad',
+              legalReturns: 'cambios y devoluciones',
+              legalTerms: 'términos de uso',
+              legalCookies: 'cookies',
+              voiceTitle: 'Datos de la voz',
+              voiceBody:
+                'Durante la conversación, el audio y la transcripción son procesados por Gemini Live para transcribir y responder en tiempo real. El sitio debe informarlo en la política de privacidad.',
+              lgpdTitle: 'LGPD',
+              lgpdBody:
+                'Los datos personales se tratan conforme a la LGPD. Las solicitudes de acceso o eliminación deben seguir los canales oficiales de la tienda.',
+              analyticsTitle: 'Cookies y analytics',
+              analyticsBody:
+                'El sitio usa consentimiento de cookies y analytics de cliente y servidor. También se carga Cloudflare Insights.',
+            },
+            deliverables: {
+              eyebrow: 'lo que entregamos',
+              title: 'Presencia, conversión y operación.',
+              lead: 'Una entrega pensada para que el retail funcione también fuera del mostrador.',
+              aTitle: 'Presencia digital',
+              aBody: 'Sitio comercial rápido, responsive y con lo básico de SEO resuelto.',
+              aTag: 'web · seo',
+              bTitle: 'Conversión',
+              bBody: 'Página de ventas, flujo de carrito y consulta de producto, auditados.',
+              bTag: 'embudo · ventas',
+              cTitle: 'Automatización',
+              cBody: 'Atención, inventario y procesos repetitivos de verificación.',
+              cTag: 'proceso · inventario',
+            },
+            about: {
+              eyebrow: 'acerca de',
+              title: 'Soluciones para retail, marcas y servicios.',
+              lead: 'Abelha no Balcão organiza operaciones digitales que necesitan vender, atender y escalar sin perder el cuidado por el producto.',
+              oneTitle: 'Retail',
+              oneBody: 'Catálogo, inventario y atención en el mismo flujo.',
+              twoTitle: 'Sitios de marcas',
+              twoBody: 'Presencia digital con la identidad y el ritmo de cada marca.',
+              threeTitle: 'Prestadores de servicios',
+              threeBody: 'Automatización y presencia para quienes venden tiempo y confianza.',
+            },
+            cta: {
+              title: '¿Tienes un problema de operación?',
+              body: 'Organicemos el próximo paso.',
+              button: '@abelhanobalcao',
+            },
+            footer: {
+              aria: 'Pie de página',
+              github: 'github ↗',
+            },
+          },
+        };
+
+        const read = (dictionary, key) =>
+          key.split('.').reduce((value, part) => (value && value[part] !== undefined ? value[part] : value), dictionary);
+
+        const readStored = () => {
+          try {
+            return window.localStorage.getItem('beeletronic-docs-lang');
+          } catch {
+            return null;
+          }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const requested = params.get('lang');
+        const stored = readStored();
+        let current =
+          requested === 'es' || requested === 'pt' ? requested : requested ? 'pt' : stored === 'es' ? 'es' : 'pt';
+
+        const metaDescription = document.querySelector('meta[name="description"]');
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        const ogLocale = document.querySelector('meta[property="og:locale"]');
+        const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+        const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+
+        const apply = (lang) => {
+          const dictionary = copy[lang];
+          if (!dictionary) return;
+
+          current = lang;
+          document.documentElement.lang = lang === 'es' ? 'es' : 'pt-BR';
+          document.title = dictionary.metaTitle;
+
+          const homeLink = document.querySelector('.brand');
+          if (homeLink) homeLink.setAttribute('href', lang === 'es' ? '/es/' : '/pt/');
+
+          if (metaDescription) metaDescription.setAttribute('content', dictionary.metaDescription);
+          if (ogTitle) ogTitle.setAttribute('content', dictionary.metaTitle);
+          if (ogDescription) ogDescription.setAttribute('content', dictionary.metaDescription);
+          if (ogLocale) ogLocale.setAttribute('content', lang === 'es' ? 'es_LA' : 'pt_BR');
+          if (twitterTitle) twitterTitle.setAttribute('content', dictionary.metaTitle);
+          if (twitterDescription) twitterDescription.setAttribute('content', dictionary.metaDescription);
+
+          document.querySelectorAll('[data-i18n]').forEach((node) => {
+            const value = read(dictionary, node.getAttribute('data-i18n'));
+            if (typeof value === 'string') node.textContent = value;
+          });
+
+          document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
+            const value = read(dictionary, node.getAttribute('data-i18n-aria'));
+            if (typeof value === 'string') node.setAttribute('aria-label', value);
+          });
+
+          document.querySelectorAll('[data-set-lang]').forEach((button) => {
+            const active = button.getAttribute('data-set-lang') === lang;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          try {
+            window.localStorage.setItem('beeletronic-docs-lang', lang);
+          } catch {
+            /* storage can be blocked; the switcher still works for this view */
+          }
+
+          const url = new URL(window.location.href);
+          if (lang === 'es') url.searchParams.set('lang', 'es');
+          else url.searchParams.delete('lang');
+          try {
+            window.history.replaceState(null, '', url);
+          } catch {
+            /* keep the current address if history is unavailable */
+          }
+        };
+
+        document.querySelectorAll('[data-set-lang]').forEach((button) => {
+          button.addEventListener('click', () => apply(button.getAttribute('data-set-lang')));
+        });
+
+        apply(current);
+
+        const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+        const sections = links
+          .map((link) => document.querySelector(link.getAttribute('href')))
+          .filter(Boolean);
+
+        if ('IntersectionObserver' in window && sections.length) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                links.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`);
+                });
+              });
+            },
+            { rootMargin: '-18% 0px -68% 0px', threshold: 0 },
+          );
+
+          sections.forEach((section) => observer.observe(section));
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+Disallow: /case
+Disallow: /case.html

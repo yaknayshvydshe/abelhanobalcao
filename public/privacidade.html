@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacidade — Abelha no Balcão</title>
+    <meta name="description" content="Como a Abelha no Balcão trata os dados de quem usa o site: o que guardamos, por quê, para onde vai o texto e como pedir exclusão." />
+    <meta name="robots" content="index,follow" />
+    <style>
+      :root {
+        --ink: #0e1217;
+        --stucco: #f2ede4;
+        --muted: rgba(242, 237, 228, 0.62);
+        --faint: rgba(242, 237, 228, 0.38);
+        --hair: rgba(255, 255, 255, 0.09);
+        --amber: #d8a94a;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--stucco);
+        font-family: var(--sans);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 72px 22px 96px; }
+      .top {
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--faint); margin-bottom: 56px;
+      }
+      .top a { color: var(--muted); text-decoration: none; }
+      .top a:hover { color: var(--stucco); }
+      .eyebrow {
+        font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.3em;
+        text-transform: uppercase; color: var(--amber); margin: 0 0 14px;
+      }
+      h1 {
+        font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 10px;
+      }
+      .lead { color: var(--muted); font-size: 15.5px; margin: 0 0 40px; }
+      h2 {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--faint);
+        margin: 38px 0 12px; padding-top: 22px; border-top: 1px solid var(--hair);
+      }
+      p, li { font-size: 15px; color: rgba(242, 237, 228, 0.9); }
+      ul { padding-left: 20px; margin: 10px 0; }
+      li { margin: 7px 0; }
+      strong { color: var(--stucco); font-weight: 600; }
+      .box {
+        border: 1px solid var(--hair); background: rgba(255, 255, 255, 0.03);
+        border-radius: 14px; padding: 18px 20px; margin: 22px 0;
+      }
+      .box p:last-child { margin-bottom: 0; }
+      a.mail { color: var(--amber); text-decoration: none; }
+      a.mail:hover { text-decoration: underline; }
+      .note { color: var(--faint); font-size: 13px; }
+      footer {
+        margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
+        font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+        text-transform: uppercase; color: rgba(242, 237, 228, 0.28);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <a href="/pt/">← Abelha no Balcão</a>
+        <span>privacidade</span>
+      </div>
+
+      <p class="eyebrow">documento público</p>
+      <h1>Privacidade</h1>
+      <p class="lead">
+        Como tratamos os dados de quem cria uma loja aqui. Escrito em português claro, sem
+        termo jurídico que esconda o que acontece com o seu conteúdo.
+      </p>
+
+      <div class="box">
+        <p>
+          <strong>Resumo em três linhas.</strong> Guardamos o mínimo para a loja existir:
+          sua conta, o vínculo com a loja e o consumo de mensagens. O texto que você escreve
+          é enviado ao Google para gerar a resposta e não é usado por nós para outra coisa.
+          Você pode pedir cópia, correção ou exclusão a qualquer momento.
+        </p>
+      </div>
+
+      <h2>O que guardamos</h2>
+      <ul>
+        <li><strong>Conta:</strong> identificador do provedor de login, e-mail verificado e, se você permitir, nome e foto de perfil.</li>
+        <li><strong>Loja:</strong> nome, segmento e o texto que você escreve sobre o negócio.</li>
+        <li><strong>Uso:</strong> data, quantidade de tokens e status de cada chamada — sem o conteúdo da mensagem.</li>
+        <li><strong>Cobrança:</strong> plano, status da assinatura e histórico de faturas, quando houver plano pago.</li>
+      </ul>
+
+      <h2>O que não guardamos</h2>
+      <ul>
+        <li>Senha — o login é feito pelo provedor, nunca vemos sua senha.</li>
+        <li>Contatos, e-mails ou repositórios da sua conta Google.</li>
+        <li>Dados de cartão — o pagamento é processado pelo meio de pagamento.</li>
+        <li>O texto das suas mensagens depois de gerada a resposta.</li>
+      </ul>
+
+      <h2>Para onde vai o seu texto</h2>
+      <p>
+        Para gerar descrições, títulos e respostas, o conteúdo que você escreve é enviado a
+        um provedor de modelo de linguagem — hoje, o <strong>Google (Gemini)</strong> — com a
+        única finalidade de produzir aquela resposta.
+      </p>
+      <p class="note">
+        O tratamento que o provedor faz do conteúdo enviado segue os termos dele. Não
+        afirmamos aqui que o seu texto não é usado para treino: essa garantia depende da
+        camada de contratação e será declarada com precisão quando a conta de faturamento
+        estiver fechada.
+      </p>
+
+      <h2>Base legal</h2>
+      <p>
+        Tratamos os dados para executar o contrato que você aceita ao criar a loja (LGPD,
+        art. 7º, V) e, no que diz respeito a melhoria do serviço, com interesse legítimo
+        documentado. Dado pessoal de terceiro não deve ser enviado no texto da loja.
+      </p>
+
+      <h2>Por quanto tempo</h2>
+      <ul>
+        <li><strong>Conta e loja:</strong> enquanto a conta existir.</li>
+        <li><strong>Registro de uso:</strong> [confirmar — prazo de retenção] .</li>
+        <li><strong>Faturas:</strong> pelo prazo fiscal aplicável.</li>
+      </ul>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir confirmação de tratamento, acesso, correção, portabilidade ou
+        exclusão dos seus dados, e revogar o consentimento a qualquer momento. Respondemos
+        em até 15 dias.
+      </p>
+      <p>
+        Canal único para qualquer pedido:
+        <a class="mail" href="https://instagram.com/abelhanobalcao">@abelhanobalcao</a>
+      </p>
+
+      <h2>Compartilhamento</h2>
+      <p>
+        Não vendemos dados. Compartilhamos apenas com quem é necessário para o serviço
+        funcionar: o provedor de modelo (para gerar a resposta), o provedor de hospedagem e,
+        quando houver plano pago, o meio de pagamento. Cada um recebe só o que precisa.
+      </p>
+
+      <h2>Mudanças neste documento</h2>
+      <p>
+        Quando algo mudar, a data abaixo muda junto. Mudança que amplie o uso do seu
+        conteúdo será avisada antes de valer.
+      </p>
+
+      <footer>
+        última atualização · 01/12/2026 · versão 1 (rascunho, revisão jurídica pendente)
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { VoiceConsent } from '@/components/VoiceConsent'
+import { useVoiceAgent } from '@/hooks/useVoiceAgent'
+import { sendAgentMessage, type AgentLocation, type AgentMessage } from '@/lib/agent'
+import { getCurrentLocation } from '@/lib/geolocation'
+import { looksLikeNearby } from '@/lib/nearby-intent'
+import { looksLikeSearch } from '@/lib/search-intent'
+import { playSearchSfx } from '@/lib/sfx'
+import { t } from '@/i18n'
+import '@/styles/agent.css'
+
+const Honeycomb = lazy(() =>
+  import('@/components/Honeycomb').then((module) => ({ default: module.Honeycomb })),
+)
+
+function VoiceIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" className="voz__icon">
+      <g fill="currentColor">
+        <rect x="1.3" y="8.5" width="3" height="7" rx="1.5" />
+        <rect x="5.9" y="4" width="3" height="16" rx="1.5" />
+        <rect x="10.5" y="6.5" width="3" height="11" rx="1.5" />
+        <rect x="15.1" y="4" width="3" height="16" rx="1.5" />
+        <rect x="19.7" y="8.5" width="3" height="7" rx="1.5" />
+      </g>
+    </svg>
+  )
+}
+
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function MessageText({ text, ascii }: { text: string; ascii?: boolean }) {
+  if (ascii) return <pre className="msg__ascii">{text}</pre>
+
+  const nodes: ReactNode[] = []
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+  let key = 0
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index))
+
+    if (match[1] && match[2]) {
+      nodes.push(
+        <a key={key} href={match[2]} target="_blank" rel="noreferrer">
+          {match[1]}
+        </a>,
+      )
+    } else if (match[3]) {
+      nodes.push(
+        <a key={key} href={match[3]} target="_blank" rel="noreferrer">
+          {match[3]}
+        </a>,
+      )
+    }
+
+    key += 1
+    lastIndex = pattern.lastIndex
+  }
+
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex))
+
+  return <p>{nodes}</p>
+}
+
+type ChatHomeProps = {
+  onOpenLegal: () => void
+}
+
+export function ChatHome({ onOpenLegal }: ChatHomeProps) {
+  const copy = t.site.chat
+  const [messages, setMessages] = useState<AgentMessage[]>([])
+  const [input, setInput] = useState('')
+  const [sending, setSending] = useState(false)
+  const [searching, setSearching] = useState(false)
+  const [locating, setLocating] = useState(false)
+  const [showVoiceConsent, setShowVoiceConsent] = useState(false)
+  const threadRef = useRef<HTMLDivElement>(null)
+  const voice = useVoiceAgent(t.locale)
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    threadRef.current?.scrollTo({
+      top: threadRef.current.scrollHeight,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    })
+  }, [messages, sending])
+
+  const sendText = async (raw: string) => {
+    const text = raw.trim()
+    if (!text || sending) return
+
+    const history = messages
+    const nearby = looksLikeNearby(text)
+    setMessages([...messages, { role: 'user', text }])
+    setInput('')
+    setSending(true)
+
+    let location: AgentLocation | undefined
+    if (nearby) {
+      playSearchSfx()
+      setLocating(true)
+      location = (await getCurrentLocation()) ?? undefined
+      setLocating(false)
+      setSearching(true)
+    } else {
+      const webSearch = looksLikeSearch(text)
+      setSearching(webSearch)
+      if (webSearch) playSearchSfx()
+    }
+
+    try {
+      const reply = await sendAgentMessage(text, history, t.locale, location)
+      setMessages((previous) => [
+        ...previous,
+        { role: 'assistant', text: reply.text, ascii: reply.ascii },
+      ])
+    } catch {
+      setMessages((previous) => [...previous, { role: 'assistant', text: copy.chatError }])
+    } finally {
+      setSending(false)
+      setSearching(false)
+      setLocating(false)
+    }
+  }
+
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    void sendText(input)
+  }
+
+  const status =
+    voice.status === 'connecting'
+      ? copy.voiceConnecting
+      : voice.status === 'locating'
+        ? copy.locating
+        : voice.status === 'searching'
+          ? copy.searching
+            : voice.status === 'speaking'
+              ? copy.voiceSpeaking
+            : voice.status === 'error'
+              ? copy.voiceError
+              : copy.voiceListening
+
+  const active = messages.length > 0 || sending
+
+  return (
+    <section className={`chat chat--agent${active ? ' is-active' : ''}`} aria-labelledby="chat-title">
+      <Suspense fallback={null}>
+        <Honeycomb className="chat__mesh" />
+      </Suspense>
+      <div className="chat__glow" aria-hidden="true" />
+
+      <div className={`chat__center${active ? ' chat__center--thread' : ''}`}>
+        {active ? (
+          <>
+            <h1 className="sr-only" id="chat-title">
+              {copy.title}
+            </h1>
+            <div
+              className="chat__thread"
+              ref={threadRef}
+              role="log"
+              aria-live="polite"
+              aria-busy={sending}
+            >
+              {messages.map((message, index) => (
+                <article key={`${message.role}-${index}`} className={`msg msg--${message.role}`}>
+                  {message.role === 'user' && <span className="msg__role">{copy.you}</span>}
+                  <MessageText text={message.text} ascii={message.ascii} />
+                </article>
+              ))}
+              {sending && (
+                <article
+                  className={`msg msg--assistant msg--typing${searching || locating ? ' msg--searching' : ''}`}
+                  aria-label={locating ? copy.locating : searching ? copy.searching : copy.chatLoading}
+                >
+                  {searching || locating ? (
+                    <p className="msg__searching" aria-hidden="true">
+                      <span className="msg__spinner" />
+                      {locating ? copy.locating : copy.searching}
+                    </p>
+                  ) : (
+                    <p> </p>
+                  )}
+                </article>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="chat__hero">
+            <h1 className="chat__title" id="chat-title">
+              {copy.title}
+            </h1>
+            <p className="chat__intro">{copy.intro}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="chat__footer">
+        <form className="composer" onSubmit={submit} aria-busy={sending}>
+          <input
+            className="composer__input"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder={copy.placeholder}
+            aria-label={copy.placeholder}
+            autoComplete="off"
+            autoCapitalize="sentences"
+            enterKeyHint="send"
+            inputMode="text"
+            maxLength={4000}
+          />
+          <div className="composer__bar">
+            <div className="composer__actions">
+              <button
+                type="button"
+                className="iconbtn composer__voice"
+                onClick={() => setShowVoiceConsent(true)}
+                aria-label={copy.voice}
+                title={copy.voice}
+              >
+                <VoiceIcon />
+              </button>
+              <button
+                type="submit"
+                className="iconbtn iconbtn--solid"
+                disabled={!input.trim() || sending}
+                aria-label={copy.send}
+              >
+                <SendIcon />
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <VoiceConsent
+        open={showVoiceConsent}
+        onCancel={() => setShowVoiceConsent(false)}
+        onContinue={() => {
+          setShowVoiceConsent(false)
+          void voice.start()
+        }}
+        onOpenLegal={onOpenLegal}
+      />
+
+      {voice.isOpen && (
+        <div className="voice" role="dialog" aria-modal="true" aria-label={copy.voiceTitle}>
+          <div className="voice__backdrop" onClick={voice.stop} aria-hidden="true" />
+          <div className="voice__sheet">
+            <div className="voice__head">
+              <span>{copy.voiceTitle}</span>
+              <button type="button" onClick={voice.stop} aria-label={copy.voiceStop}>
+                <CloseIcon />
+              </button>
+            </div>
+            <div className={`voice__orb voice__orb--${voice.status}`} aria-hidden="true">
+              <VoiceIcon />
+            </div>
+            <p className="voice__status">{status}</p>
+            {voice.status !== 'error' && <p className="voice__hint">{copy.voiceHint}</p>}
+            {voice.transcript.length > 0 && (
+              <div className="voice__transcript">
+                <span>{copy.voiceTranscript}</span>
+                {voice.transcript.map((line, index) => (
+                  <div className="voice__line" key={`${line.role}-${index}`}>
+                    {line.role === 'user' && <b>{copy.you}</b>}
+                    <span>{line.text}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="voice__actions">
+              <button type="button" className="btn btn--solid" onClick={voice.stop}>
+                {copy.voiceStop}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}

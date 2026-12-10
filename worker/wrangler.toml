@@ -1,0 +1,36 @@
+name = "abelhanobalcao-voice"
+main = "index.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+[vars]
+GEMINI_LIVE_MODEL = "models/gemini-3.8-live"
+GEMINI_TEXT_MODEL = "gemini-3.1-flash-lite"
+OPENCODE_TEXT_MODEL = "mimo-v2.6-flash"
+
+# 30 chamadas por minuto, por IP e por rota, para chat e voz.
+[[ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "20261209"
+
+[ratelimits.simple]
+limit = 30
+period = 60
+
+# Busca textual e Lens usam saldo Monid: limite mais baixo.
+[[ratelimits]]
+name = "SEARCH_RATE_LIMITER"
+namespace_id = "20261210"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+# Busca de lugares próximos: barata, mas ainda paga.
+[[ratelimits]]
+name = "NEARBY_RATE_LIMITER"
+namespace_id = "20261211"
+
+[ratelimits.simple]
+limit = 10
+period = 60

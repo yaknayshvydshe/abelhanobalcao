@@ -1,0 +1,21 @@
+﻿# Abelha no Balcão
+
+> Site e soluções digitais para varejo, marcas e prestadores de serviço.
+
+## Páginas
+
+- [Português](https://www.abelhanobalcao.com.br/pt/): versão principal, em pt-BR.
+- [Español](https://www.abelhanobalcao.com.br/es/): versión en español.
+
+## Trabalho
+
+- New Tenis Store: marketplace com checkout transparente, API em Cloudflare Workers, D1, Mercado Pago e Melhor Envio.
+- Mecânica Alvorada: site de serviços automotivos.
+- Through the Years: galeria pessoal com 1.176 mídias.
+- Vermelho Celestial: catálogo editorial em HTML e CSS puro (arquivado, domínio fora do ar).
+
+## Contato
+
+- Instagram: https://instagram.com/abelhanobalcao
+- Código-fonte: https://github.com/yaknayshvydshe/abelhanobalcao
+- Licença: GNU AGPL-3.0
