@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Site e soluções digitais para varejo, marcas e prestadores de serviço.",
+  "description": "Assistente de IA por texto e voz: pesquisa na web com fontes, compara preços e encontra lugares próximos.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",

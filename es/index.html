@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Abelha no Balcão</title>
+    <title>Abelha no Balcão | Asistente de IA con voz y búsqueda web</title>
     <meta
       name="description"
-      content="Conversación por texto y voz, búsqueda en la web y lugares cercanos con Abelha no Balcão."
+      content="Habla o escribe con Abelha no Balcão: una IA que busca en la web, cita fuentes, muestra lugares cercanos y compara precios. Empieza ahora."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="canonical" href="https://www.abelhanobalcao.com.br/es/" />
@@ -16,17 +20,32 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abelha no Balcão" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:url" content="https://www.abelhanobalcao.com.br/es/" />
-    <meta property="og:title" content="Abelha no Balcão" />
-    <meta property="og:description" content="Conversación por texto y voz, búsqueda en la web y lugares cercanos con Abelha no Balcão." />
+    <meta property="og:title" content="Abelha no Balcão | Asistente de IA con voz y búsqueda web" />
+    <meta
+      property="og:description"
+      content="Habla o escribe con Abelha no Balcão: una IA que busca en la web, cita fuentes, muestra lugares cercanos y compara precios. Empieza ahora."
+    />
     <meta property="og:image" content="https://www.abelhanobalcao.com.br/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Abelha no Balcão" />
+    <meta
+      property="og:image:alt"
+      content="Abelha no Balcão — asistente de IA por texto y voz, con búsqueda en la web y lugares cercanos"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abelha no Balcão" />
-    <meta name="twitter:description" content="Conversación por texto y voz, búsqueda en la web y lugares cercanos con Abelha no Balcão." />
+    <meta name="twitter:title" content="Abelha no Balcão | Asistente de IA con voz y búsqueda web" />
+    <meta
+      name="twitter:description"
+      content="Habla o escribe con Abelha no Balcão: una IA que busca en la web, cita fuentes, muestra lugares cercanos y compara precios. Empieza ahora."
+    />
     <meta name="twitter:image" content="https://www.abelhanobalcao.com.br/og.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Abelha no Balcão — asistente de IA por texto y voz, con búsqueda en la web y lugares cercanos"
+    />
     <link rel="icon" href="/abelha.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -115,12 +134,20 @@
         "url": "https://www.abelhanobalcao.com.br/es/",
         "logo": "https://www.abelhanobalcao.com.br/abelha.svg",
         "image": "https://www.abelhanobalcao.com.br/og.jpg",
-        "description": "Conversación por texto y voz, búsqueda en la web y lugares cercanos con Abelha no Balcão.",
+        "description": "Habla o escribe con Abelha no Balcão: una IA que busca en la web, cita fuentes, muestra lugares cercanos y compara precios.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "inLanguage": "es",
+        "featureList": [
+          "Conversación por texto",
+          "Conversación por voz",
+          "Búsqueda en la web con citación de fuentes",
+          "Comparación de precios por Buscapé",
+          "Mapa con ciudad aproximada (OpenStreetMap)"
+        ],
         "sameAs": [
           "https://github.com/yaknayshvydshe",
+          "https://github.com/yaknayshvydshe/abelhanobalcao",
           "https://instagram.com/abelhanobalcao"
         ]
       }
@@ -133,6 +160,14 @@
         <span class="splash__bar" aria-hidden="true"></span>
         <span class="sr-only">Cargando Abelha no Balcão</span>
       </div>
+      <main class="chat__hero">
+        <h1 class="chat__title">Abelha no Balcão: asistente de IA por texto y voz</h1>
+        <p class="chat__intro">Pregunta lo que quieras</p>
+        <p class="chat__about">
+          Asistente de IA que responde por texto y voz, busca en la web citando fuentes, compara
+          precios y muestra lugares cercanos en un mapa.
+        </p>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

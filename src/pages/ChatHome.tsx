@@ -259,6 +259,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
               {copy.title}
             </h1>
             <p className="chat__intro">{copy.intro}</p>
+            <p className="chat__about">{copy.about}</p>
           </div>
         )}
       </div>

@@ -2,8 +2,10 @@ import type { SiteCopy } from './types'
 
 export const siteEs: SiteCopy = {
   chat: {
-    title: 'Crea lo que quieras',
-    intro: 'Pregunta lo que quieras.',
+    title: 'Abelha no Balcão: asistente de IA por texto y voz',
+    intro: 'Pregunta lo que quieras',
+    about:
+      'Asistente de IA que responde por texto y voz, busca en la web citando fuentes, compara precios y muestra lugares cercanos en un mapa.',
     placeholder: 'Escribe tu pregunta…',
     send: 'Enviar',
     voice: 'Hablar',

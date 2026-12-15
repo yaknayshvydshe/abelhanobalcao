@@ -26,6 +26,14 @@
   text-wrap: pretty;
 }
 
+.chat__about {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 .chat__thread {
   display: grid;
   align-content: start;
