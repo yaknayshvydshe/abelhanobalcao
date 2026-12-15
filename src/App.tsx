@@ -1,4 +1,4 @@
-﻿import { Component, lazy, Suspense, useState, type ReactNode } from 'react'
+﻿import { Component, createRef, lazy, Suspense, useState, type ReactNode } from 'react'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { ChatHome } from '@/pages/ChatHome'
@@ -16,9 +16,30 @@ type LegalBoundaryProps = {
 
 class LegalBoundary extends Component<LegalBoundaryProps, { failed: boolean }> {
   state = { failed: false }
+  private closeRef = createRef<HTMLButtonElement>()
+  private previousFocus: Element | null = null
+  private previousOverflow = ''
+
+  private onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') this.props.onClose()
+  }
 
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+
+  componentDidMount() {
+    this.previousFocus = document.activeElement
+    this.previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', this.onKey)
+    this.closeRef.current?.focus()
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onKey)
+    document.body.style.overflow = this.previousOverflow
+    if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus()
   }
 
   render() {
@@ -37,6 +58,7 @@ class LegalBoundary extends Component<LegalBoundaryProps, { failed: boolean }> {
           <header className="legalmodal__head">
             <h2 id="legal-error-title">{es ? 'No se pudieron abrir los términos' : 'Não foi possível abrir os termos'}</h2>
             <button
+              ref={this.closeRef}
               type="button"
               className="legalmodal__close"
               onClick={this.props.onClose}
@@ -48,8 +70,8 @@ class LegalBoundary extends Component<LegalBoundaryProps, { failed: boolean }> {
           <div className="legalmodal__body">
             <p>
               {es
-                ? 'No se pudieron cargar los términos ahora. Inténtalo de nuevo o cierra este aviso.'
-                : 'Não foi possível carregar os termos agora. Tente novamente ou feche este aviso.'}
+                ? 'No se pudieron cargar los términos. Recarga la página e inténtalo de nuevo.'
+                : 'Não foi possível carregar os termos. Recarregue a página e tente novamente.'}
             </p>
             <button type="button" className="legalmodal__done" onClick={this.props.onClose}>
               {closeLabel}
