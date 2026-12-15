@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Abelha no Balcão</title>
+    <title>Abelha no Balcão | Assistente de IA com voz e busca na web</title>
     <meta
       name="description"
-      content="Conversa por texto e voz, busca na web e lugares próximos com a Abelha no Balcão."
+      content="Converse por texto ou voz com a Abelha no Balcão: IA que pesquisa na web, cita fontes, mostra lugares próximos e compara preços. Pergunte agora."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="canonical" href="https://www.abelhanobalcao.com.br/pt/" />
@@ -16,20 +20,112 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Abelha no Balcão" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:url" content="https://www.abelhanobalcao.com.br/pt/" />
-    <meta property="og:title" content="Abelha no Balcão" />
-    <meta property="og:description" content="Conversa por texto e voz, busca na web e lugares próximos com a Abelha no Balcão." />
+    <meta property="og:title" content="Abelha no Balcão | Assistente de IA com voz e busca na web" />
+    <meta
+      property="og:description"
+      content="Converse por texto ou voz com a Abelha no Balcão: IA que pesquisa na web, cita fontes, mostra lugares próximos e compara preços. Pergunte agora."
+    />
     <meta property="og:image" content="https://www.abelhanobalcao.com.br/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Abelha no Balcão" />
+    <meta
+      property="og:image:alt"
+      content="Abelha no Balcão — assistente de IA por texto e voz, com busca na web e lugares próximos"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abelha no Balcão" />
-    <meta name="twitter:description" content="Conversa por texto e voz, busca na web e lugares próximos com a Abelha no Balcão." />
+    <meta name="twitter:title" content="Abelha no Balcão | Assistente de IA com voz e busca na web" />
+    <meta
+      name="twitter:description"
+      content="Converse por texto ou voz com a Abelha no Balcão: IA que pesquisa na web, cita fontes, mostra lugares próximos e compara preços. Pergunte agora."
+    />
     <meta name="twitter:image" content="https://www.abelhanobalcao.com.br/og.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Abelha no Balcão — assistente de IA por texto e voz, com busca na web e lugares próximos"
+    />
     <link rel="icon" href="/abelha.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #08080a;
+      }
+      #root .splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1.4rem;
+        background: #08080a;
+      }
+      #root .splash__mark {
+        width: 56px;
+        height: auto;
+        animation: splash-pulse 1.6s ease-in-out infinite;
+      }
+      #root .splash__bar {
+        width: 120px;
+        height: 2px;
+        background: #26262a;
+        overflow: hidden;
+        position: relative;
+      }
+      #root .splash__bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: #fedd24;
+        animation: splash-slide 1.2s ease-in-out infinite;
+      }
+      #root .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      @keyframes splash-pulse {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(0.97);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes splash-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #root .splash__mark {
+          animation: none;
+          opacity: 1;
+        }
+        #root .splash__bar::after {
+          animation: none;
+          width: 100%;
+        }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,19 +134,41 @@
         "url": "https://www.abelhanobalcao.com.br/pt/",
         "logo": "https://www.abelhanobalcao.com.br/abelha.svg",
         "image": "https://www.abelhanobalcao.com.br/og.jpg",
-        "description": "Conversa por texto e voz, busca na web e lugares próximos com a Abelha no Balcão.",
+        "description": "Converse por texto ou voz com a Abelha no Balcão: IA que pesquisa na web, cita fontes, mostra lugares próximos e compara preços.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "inLanguage": "pt-BR",
+        "featureList": [
+          "Conversa por texto",
+          "Conversa por voz",
+          "Busca na web com citação de fontes",
+          "Comparação de preços pelo Buscapé",
+          "Mapa com cidade aproximada (OpenStreetMap)"
+        ],
         "sameAs": [
           "https://github.com/yaknayshvydshe",
+          "https://github.com/yaknayshvydshe/abelhanobalcao",
           "https://instagram.com/abelhanobalcao"
         ]
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash" role="status" aria-live="polite">
+        <img class="splash__mark" src="/abelha.svg" alt="" width="56" height="56" />
+        <span class="splash__bar" aria-hidden="true"></span>
+        <span class="sr-only">Carregando Abelha no Balcão</span>
+      </div>
+      <main class="chat__hero">
+        <h1 class="chat__title">Abelha no Balcão: assistente de IA por texto e voz</h1>
+        <p class="chat__intro">Pergunte o que quiser</p>
+        <p class="chat__about">
+          Assistente de IA que responde por texto e voz, pesquisa na web citando fontes, compara
+          preços e mostra lugares próximos em um mapa.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

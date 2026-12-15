@@ -46,9 +46,6 @@ export default defineConfig({
         pt: here('./pt/index.html'),
         es: here('./es/index.html'),
       },
-      output: {
-        manualChunks: { three: ['three'] },
-      },
     },
   },
 })

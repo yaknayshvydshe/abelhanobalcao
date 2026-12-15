@@ -4,6 +4,7 @@ export type SiteCopy = {
   readonly chat: {
     readonly title: string
     readonly intro: string
+    readonly about: string
     readonly placeholder: string
     readonly send: string
     readonly voice: string

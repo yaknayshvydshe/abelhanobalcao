@@ -4,6 +4,8 @@ const TIMEOUT_MS = 5000
 const MAX_QUERY_LENGTH = 200
 const DEFAULT_UA = 'abelhanobalcao/1.0 (+https://www.abelhanobalcao.com.br)'
 const NOMINATIM_INTERVAL_MS = 1100
+export const MAP_BUDGET_MS = 2500
+const CANDIDATE_BUDGET_MS = 1500
 
 const clean = (value, max) =>
   String(value ?? '')
@@ -16,9 +18,44 @@ const geocodeLang = (lang) => (lang === 'es' ? 'es' : 'pt-BR')
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-const fetchJson = async (url, env, headers = {}) => {
+const remaining = (deadline) => (deadline == null ? Infinity : deadline - Date.now())
+
+const withDeadline = (promise, deadline) => {
+  const budget = remaining(deadline)
+  if (budget === Infinity) return promise
+  if (budget <= 0) return Promise.resolve(null)
+
+  return new Promise((resolve) => {
+    let settled = false
+    const timer = setTimeout(() => {
+      if (settled) return
+      settled = true
+      resolve(null)
+    }, budget)
+
+    promise.then(
+      (value) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        resolve(value)
+      },
+      () => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        resolve(null)
+      },
+    )
+  })
+}
+
+const fetchJson = async (url, env, headers = {}, deadline = null) => {
+  const budget = Math.min(TIMEOUT_MS, remaining(deadline))
+  if (budget <= 0) return null
+
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), budget)
   try {
     const response = await fetch(url, {
       headers: {
@@ -39,10 +76,13 @@ const fetchJson = async (url, env, headers = {}) => {
 let nominatimChain = Promise.resolve()
 let lastNominatimAt = 0
 
-function scheduleNominatim(task) {
+function scheduleNominatim(task, deadline) {
   const run = nominatimChain.then(async () => {
+    // A fila pode ter esperado além do prazo total do mapa: não gasta requisição.
+    if (remaining(deadline) <= 0) return null
     const wait = Math.max(0, lastNominatimAt + NOMINATIM_INTERVAL_MS - Date.now())
     if (wait > 0) await sleep(wait)
+    if (remaining(deadline) <= 0) return null
     lastNominatimAt = Date.now()
     return task()
   })
@@ -61,8 +101,10 @@ function buildLabel(parts, fallback = '') {
   return clean(unique.length ? unique.join(', ') : fallback, 180)
 }
 
-const nominatim = (query, lang, env) =>
-  scheduleNominatim(async () => {
+const nominatim = (query, lang, env, deadline) => {
+  if (remaining(deadline) <= 0) return Promise.resolve(null)
+
+  const run = scheduleNominatim(async () => {
     const url = new URL('https://nominatim.openstreetmap.org/search')
     url.searchParams.set('q', query)
     url.searchParams.set('format', 'jsonv2')
@@ -70,9 +112,12 @@ const nominatim = (query, lang, env) =>
     url.searchParams.set('addressdetails', '1')
     url.searchParams.set('accept-language', geocodeLang(lang))
 
-    const data = await fetchJson(url.toString(), env, {
-      'Accept-Language': geocodeLang(lang),
-    }).catch(() => null)
+    const data = await fetchJson(
+      url.toString(),
+      env,
+      { 'Accept-Language': geocodeLang(lang) },
+      deadline,
+    ).catch(() => null)
     const item = Array.isArray(data) ? data[0] : null
     if (!item) return null
 
@@ -101,14 +146,19 @@ const nominatim = (query, lang, env) =>
       label,
       city: city || label.split(',')[0].trim(),
     }
-  })
+  }, deadline)
 
-async function photon(query, env) {
+  return withDeadline(run, deadline)
+}
+
+async function photon(query, env, deadline) {
+  if (remaining(deadline) <= 0) return null
+
   const url = new URL('https://photon.komoot.io/api/')
   url.searchParams.set('q', query)
   url.searchParams.set('limit', '1')
 
-  const data = await fetchJson(url.toString(), env)
+  const data = await fetchJson(url.toString(), env, {}, deadline)
   const feature = data?.features?.[0]
   const coordinates = feature?.geometry?.coordinates
   if (!Array.isArray(coordinates) || coordinates.length < 2) return null
@@ -135,29 +185,36 @@ async function photon(query, env) {
   }
 }
 
-export async function geocode(query, lang, env) {
+export async function geocode(query, lang, env, options = {}) {
   const text = clean(query, MAX_QUERY_LENGTH)
   if (!text) return null
 
-  const safeLang = lang === 'es' ? 'es' : 'pt'
-  return cached(
-    `geo:v1:${safeLang}:${text.toLowerCase()}`,
-    TTL_GEO,
-    async () => {
-      try {
-        const hit = await nominatim(text, safeLang, env)
-        if (hit) return hit
-      } catch {
-        // Tenta o fallback Photon.
-      }
+  const deadline = options.deadline ?? Date.now() + MAP_BUDGET_MS
+  if (remaining(deadline) <= 0) return null
 
-      try {
-        return await photon(text, env)
-      } catch {
-        return null
-      }
-    },
-    (value) => Boolean(value),
+  const safeLang = lang === 'es' ? 'es' : 'pt'
+  return withDeadline(
+    cached(
+      `geo:v1:${safeLang}:${text.toLowerCase()}`,
+      TTL_GEO,
+      async () => {
+        try {
+          const hit = await nominatim(text, safeLang, env, deadline)
+          if (hit) return hit
+        } catch {
+          // Tenta o fallback Photon.
+        }
+
+        if (remaining(deadline) <= 0) return null
+        try {
+          return await photon(text, env, deadline)
+        } catch {
+          return null
+        }
+      },
+      (value) => Boolean(value),
+    ),
+    deadline,
   )
 }
 
@@ -196,23 +253,27 @@ export function extractPlaceFromQuery(query) {
   return candidate.slice(0, 80)
 }
 
+const toMap = (hit) => (hit ? { lat: hit.lat, lon: hit.lon, label: hit.label } : null)
+
 export async function resolveMap(query, request, lang, env) {
   const text = clean(query, MAX_QUERY_LENGTH)
+  const deadline = Date.now() + MAP_BUDGET_MS
   const candidate = extractPlaceFromQuery(text)
 
+  // Só geocodifica o texto quando há um lugar explícito na pergunta.
   if (candidate) {
-    const hit = await geocode(candidate, lang, env).catch(() => null)
-    if (hit) return { lat: hit.lat, lon: hit.lon, label: hit.label }
+    const candidateDeadline = Math.min(deadline, Date.now() + CANDIDATE_BUDGET_MS)
+    const hit = await geocode(candidate, lang, env, { deadline: candidateDeadline }).catch(
+      () => null,
+    )
+    const resolved = toMap(hit)
+    if (resolved) return resolved
   }
 
-  if (text.length >= 2) {
-    const hit = await geocode(text, lang, env).catch(() => null)
-    if (hit) return { lat: hit.lat, lon: hit.lon, label: hit.label }
-  }
-
+  // Sem lugar explícito (ou se o candidato falhou), prioriza a cidade do IP.
   const city = cityFromRequest(request)
-  if (!city) return null
+  if (!city || remaining(deadline) <= 0) return null
 
-  const hit = await geocode(city, lang, env).catch(() => null)
-  return hit ? { lat: hit.lat, lon: hit.lon, label: hit.label } : null
+  const hit = await geocode(city, lang, env, { deadline }).catch(() => null)
+  return toMap(hit)
 }

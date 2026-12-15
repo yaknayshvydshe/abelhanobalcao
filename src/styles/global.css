@@ -699,6 +699,46 @@ dl {
   mask-image: radial-gradient(closest-side at 50% 42%, #000 15%, transparent 72%);
 }
 
+.honeycomb {
+  display: block;
+  color: #fedd24;
+}
+
+.honeycomb__grid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: honeycomb-drift 22s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.honeycomb.is-visible .honeycomb__grid {
+  animation-play-state: running;
+}
+
+.honeycomb__lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-opacity: 0.42;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes honeycomb-drift {
+  0% {
+    transform: translate3d(-1.2%, 0.6%, 0) rotate(-2deg) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(1.2%, -0.6%, 0) rotate(2deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honeycomb__grid {
+    animation: none;
+  }
+}
+
 .chat__glow {
   position: absolute;
   inset: -25% -10% auto;
@@ -1319,55 +1359,6 @@ dl {
   }
 }
 
-/* tela de apresentacao */
-.splash {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1.4rem;
-  background: #08080a;
-}
-
-.splash__mark {
-  width: 56px;
-  height: auto;
-  animation: splash-pulse 1.6s ease-in-out infinite;
-}
-
-.splash__bar {
-  width: 120px;
-  height: 2px;
-  background: var(--line);
-  overflow: hidden;
-  position: relative;
-}
-
-.splash__bar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: var(--accent);
-  animation: splash-slide 1.2s ease-in-out infinite;
-}
-
-@keyframes splash-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.97); }
-  50% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes splash-slide {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(350%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .splash__mark { animation: none; opacity: 1; }
-  .splash__bar::after { animation: none; width: 100%; }
-}
 /* pensando e resultados */
 .chat__thinking {
   display: inline-flex;
