@@ -8,6 +8,8 @@ const SESSION_SECONDS = 300
 const MAX_MESSAGE_LENGTH = 4000
 const MAX_SEARCH_QUERY_LENGTH = 200
 const OSM_ATTRIBUTION = '© OpenStreetMap contributors'
+const OPENCODE_TIMEOUT_MS = 10000
+const GEMINI_TIMEOUT_MS = 12000
 const SEARCH_INTENT =
   /(^|[^\p{L}])(pesquis(e|ar|em)|bus(c(a|ar|e|en)|qu(e|em))|procur(e|ar|em)|consult(a|e|ar|en)|investig(a|ar|ue|uen|o)|indag(a|ar|ue|uen|o)|quanto\s+(custa|est[aá]|sai|fica|vale)|qual\s+(é\s+)?o\s+pre[cç]o|pre[cç]o\s+(do|da|de)|valor\s+(do|da|de)|cu[aá]nto\s+(cuesta|sale|vale|est[aá])|precio\s+(del|de|la)|quem\s+(é|eh|foi|são|eram)|qui[eé]n\s+(es|fue|son|fueron)|(?:site|s[ií]tio|website|sitio\s+web)\s*(?:e|ou|y|o|,|\/|\+)?\s*(?:as\s+|las\s+)?(?:redes?\s+sociais?|redes\s+sociales)|(?:redes?\s+sociais?|redes\s+sociales)\s*(?:e|ou|y|o|,|\/|\+)?\s*(?:o\s+|el\s+)?(?:site|s[ií]tio|website|sitio\s+web)|search|look\s+up)(?=[^\p{L}]|$)/iu
 const PRICE_INTENT =
@@ -267,6 +269,7 @@ const opencodeChat = async (
         temperature: 0.45,
         max_tokens: 1200,
       }),
+      signal: AbortSignal.timeout(OPENCODE_TIMEOUT_MS),
     })
 
     if (!response.ok) {
@@ -306,6 +309,7 @@ const geminiChat = async (
           contents,
           generationConfig: { temperature: 0.45, maxOutputTokens: 600 },
         }),
+        signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       },
     )
 

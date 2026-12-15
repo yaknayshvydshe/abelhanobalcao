@@ -98,13 +98,13 @@ bunx wrangler secret put OPENCODE_API_KEY
 | `GET`/`POST` | `/nearby` | Devolve a cidade aproximada pelo IP (`request.cf`) com geocoding OSM (`city`, `lat`, `lon`, `label`, `attribution`) |
 
 > [!NOTE]
-> As buscas usam apenas snippets (sem baixar páginas) e cacheadas por 10 minutos no edge; o geocoding fica em cache por 30 minutos. O Nominatim público exige User-Agent identificável e é chamado no máximo uma vez por segundo por isolate.
+> As buscas usam apenas snippets (sem baixar páginas) e são cacheadas por 10 minutos (Cache API quando disponível e fallback em memória no isolate); o geocoding fica em cache por 30 minutos. O Nominatim público exige User-Agent identificável e é chamado no máximo uma vez por segundo por isolate.
 
 ## Estrutura
 
 ```text
 src/
-├── components/       # nav, footer, splash e consentimento
+├── components/       # nav, footer, modal legal e consentimento
 ├── hooks/            # sessão de voz
 ├── i18n/             # textos PT/ES
 ├── lib/              # cliente do Worker e helpers

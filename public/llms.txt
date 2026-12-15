@@ -18,4 +18,4 @@
 
 - Instagram: https://instagram.com/abelhanobalcao
 - Código-fonte: https://github.com/yaknayshvydshe/abelhanobalcao
-- Licença: GNU AGPL-3.0
+- Licença: MIT

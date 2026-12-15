@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Honeycomb } from '@/components/Honeycomb'
 import { VoiceConsent } from '@/components/VoiceConsent'
 import { useVoiceAgent } from '@/hooks/useVoiceAgent'
 import {
@@ -13,10 +14,6 @@ import { looksLikeSearch } from '@/lib/search-intent'
 import { playSearchSfx } from '@/lib/sfx'
 import { t } from '@/i18n'
 import '@/styles/agent.css'
-
-const Honeycomb = lazy(() =>
-  import('@/components/Honeycomb').then((module) => ({ default: module.Honeycomb })),
-)
 
 const MapOSM = lazy(() =>
   import('@/components/MapOSM').then((module) => ({ default: module.MapOSM })),
@@ -211,9 +208,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
 
   return (
     <section className={`chat chat--agent${active ? ' is-active' : ''}`} aria-labelledby="chat-title">
-      <Suspense fallback={null}>
-        <Honeycomb className="chat__mesh" />
-      </Suspense>
+      <Honeycomb className="chat__mesh" />
       <div className="chat__glow" aria-hidden="true" />
 
       <div className={`chat__center${active ? ' chat__center--thread' : ''}`}>

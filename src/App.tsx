@@ -1,10 +1,12 @@
-﻿import { useState } from 'react'
+﻿import { lazy, Suspense, useState } from 'react'
 import { Nav } from '@/components/Nav'
-import { Splash } from '@/components/Splash'
 import { Footer } from '@/components/Footer'
-import { LegalModal } from '@/components/LegalModal'
 import { ChatHome } from '@/pages/ChatHome'
 import { t } from '@/i18n'
+
+const LegalModal = lazy(() =>
+  import('@/components/LegalModal').then((module) => ({ default: module.LegalModal })),
+)
 
 export default function App() {
   const [legalOpen, setLegalOpen] = useState(false)
@@ -12,7 +14,6 @@ export default function App() {
 
   return (
     <>
-      <Splash />
       <a className="skip" href="#conteudo">
         {t.skip}
       </a>
@@ -24,7 +25,11 @@ export default function App() {
       </main>
 
       <Footer onOpenLegal={openLegal} />
-      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
+      {legalOpen && (
+        <Suspense fallback={null}>
+          <LegalModal open onClose={() => setLegalOpen(false)} />
+        </Suspense>
+      )}
     </>
   )
 }
