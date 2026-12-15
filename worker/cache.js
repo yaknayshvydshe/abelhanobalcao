@@ -27,9 +27,9 @@ const readMemory = (key) => {
   return entry.value
 }
 
-const writeMemory = (key, value, ttl) => {
+const writeMemory = (key, value, expiresAt) => {
   memory.delete(key)
-  memory.set(key, { value, expiresAt: Date.now() + ttl * 1000 })
+  memory.set(key, { value, expiresAt })
   while (memory.size > MEMORY_LIMIT) {
     const oldest = memory.keys().next().value
     if (oldest === undefined) break
@@ -54,7 +54,10 @@ export async function cached(key, ttl, fn, shouldCache = (value) => value != nul
         const hit = await cache.match(cacheKey)
         if (hit) {
           const value = await hit.json()
-          if (shouldCache(value)) writeMemory(key, value, ttl)
+          const expiresAt = Number(hit.headers.get('X-Cache-Expires'))
+          if (shouldCache(value) && Number.isFinite(expiresAt) && expiresAt > Date.now()) {
+            writeMemory(key, value, expiresAt)
+          }
           return value
         }
       } catch {
@@ -63,6 +66,7 @@ export async function cached(key, ttl, fn, shouldCache = (value) => value != nul
     }
 
     const value = await fn()
+    const expiresAt = Date.now() + ttl * 1000
 
     if (cache && cacheKey && shouldCache(value)) {
       try {
@@ -72,6 +76,7 @@ export async function cached(key, ttl, fn, shouldCache = (value) => value != nul
             headers: {
               'Content-Type': 'application/json',
               'Cache-Control': `max-age=${ttl}`,
+              'X-Cache-Expires': String(expiresAt),
             },
           }),
         )
@@ -80,7 +85,7 @@ export async function cached(key, ttl, fn, shouldCache = (value) => value != nul
       }
     }
 
-    if (shouldCache(value)) writeMemory(key, value, ttl)
+    if (shouldCache(value)) writeMemory(key, value, expiresAt)
 
     return value
   })()

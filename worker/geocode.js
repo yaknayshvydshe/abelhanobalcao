@@ -193,25 +193,28 @@ export async function geocode(query, lang, env, options = {}) {
   if (remaining(deadline) <= 0) return null
 
   const safeLang = lang === 'es' ? 'es' : 'pt'
-  return cached(
-    `geo:v1:${safeLang}:${text.toLowerCase()}`,
-    TTL_GEO,
-    async () => {
-      try {
-        const hit = await nominatim(text, safeLang, env, deadline)
-        if (hit) return hit
-      } catch {
-        // Tenta o fallback Photon.
-      }
+  return withDeadline(
+    cached(
+      `geo:v1:${safeLang}:${text.toLowerCase()}`,
+      TTL_GEO,
+      async () => {
+        try {
+          const hit = await nominatim(text, safeLang, env, deadline)
+          if (hit) return hit
+        } catch {
+          // Tenta o fallback Photon.
+        }
 
-      if (remaining(deadline) <= 0) return null
-      try {
-        return await photon(text, env, deadline)
-      } catch {
-        return null
-      }
-    },
-    (value) => Boolean(value),
+        if (remaining(deadline) <= 0) return null
+        try {
+          return await photon(text, env, deadline)
+        } catch {
+          return null
+        }
+      },
+      (value) => Boolean(value),
+    ),
+    deadline,
   )
 }
 
