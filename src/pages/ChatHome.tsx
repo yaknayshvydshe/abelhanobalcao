@@ -1,8 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { VoiceConsent } from '@/components/VoiceConsent'
 import { useVoiceAgent } from '@/hooks/useVoiceAgent'
-import { sendAgentMessage, type AgentLocation, type AgentMessage } from '@/lib/agent'
-import { getCurrentLocation } from '@/lib/geolocation'
+import {
+  safeHttpUrl,
+  sendAgentMessage,
+  type AgentMessage,
+  type GeoMap,
+  type WebResult,
+} from '@/lib/agent'
 import { looksLikeNearby } from '@/lib/nearby-intent'
 import { looksLikeSearch } from '@/lib/search-intent'
 import { playSearchSfx } from '@/lib/sfx'
@@ -11,6 +16,10 @@ import '@/styles/agent.css'
 
 const Honeycomb = lazy(() =>
   import('@/components/Honeycomb').then((module) => ({ default: module.Honeycomb })),
+)
+
+const MapOSM = lazy(() =>
+  import('@/components/MapOSM').then((module) => ({ default: module.MapOSM })),
 )
 
 function VoiceIcon() {
@@ -40,6 +49,45 @@ function CloseIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
     </svg>
+  )
+}
+
+function SourceList({ sources, label }: { sources: WebResult[]; label: string }) {
+  const items = sources
+    .map((item, index) => ({ ...item, index, href: safeHttpUrl(item.url) }))
+    .filter((item): item is WebResult & { index: number; href: string } => Boolean(item.href))
+
+  if (!items.length) return null
+
+  return (
+    <div className="msg__sources">
+      <span className="msg__sources-title">{label}</span>
+      {items.map((item) => (
+        <div className="msg__source" key={`${item.href}-${item.index}`}>
+          <a href={item.href} target="_blank" rel="noreferrer">
+            [{item.index + 1}] {item.title}
+          </a>
+          {item.snippet && <span className="msg__source-snippet">{item.snippet}</span>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function MapBlock({ map, openLabel }: { map: GeoMap; openLabel: string }) {
+  const url = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(map.lat)}&mlon=${encodeURIComponent(
+    map.lon,
+  )}#map=12/${map.lat}/${map.lon}`
+
+  return (
+    <div className="msg__map">
+      <Suspense fallback={<div className="msg__map-skeleton" aria-hidden="true" />}>
+        <MapOSM lat={map.lat} lon={map.lon} label={map.label} />
+      </Suspense>
+      <a className="msg__map-link" href={url} target="_blank" rel="noreferrer">
+        {openLabel}
+      </a>
+    </div>
   )
 }
 
@@ -111,13 +159,9 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
     setInput('')
     setSending(true)
 
-    let location: AgentLocation | undefined
     if (nearby) {
       playSearchSfx()
       setLocating(true)
-      location = (await getCurrentLocation()) ?? undefined
-      setLocating(false)
-      setSearching(true)
     } else {
       const webSearch = looksLikeSearch(text)
       setSearching(webSearch)
@@ -125,10 +169,16 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
     }
 
     try {
-      const reply = await sendAgentMessage(text, history, t.locale, location)
+      const reply = await sendAgentMessage(text, history, t.locale)
       setMessages((previous) => [
         ...previous,
-        { role: 'assistant', text: reply.text, ascii: reply.ascii },
+        {
+          role: 'assistant',
+          text: reply.text,
+          ascii: reply.ascii,
+          sources: reply.sources,
+          map: reply.map,
+        },
       ])
     } catch {
       setMessages((previous) => [...previous, { role: 'assistant', text: copy.chatError }])
@@ -183,6 +233,12 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
                 <article key={`${message.role}-${index}`} className={`msg msg--${message.role}`}>
                   {message.role === 'user' && <span className="msg__role">{copy.you}</span>}
                   <MessageText text={message.text} ascii={message.ascii} />
+                  {message.role === 'assistant' && message.sources && message.sources.length > 0 && (
+                    <SourceList sources={message.sources} label={copy.sources} />
+                  )}
+                  {message.role === 'assistant' && message.map && (
+                    <MapBlock map={message.map} openLabel={copy.openMap} />
+                  )}
                 </article>
               ))}
               {sending && (
@@ -286,6 +342,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
                 ))}
               </div>
             )}
+            {voice.map && <MapBlock map={voice.map} openLabel={copy.openMap} />}
             <div className="voice__actions">
               <button type="button" className="btn btn--solid" onClick={voice.stop}>
                 {copy.voiceStop}

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '@/i18n/types'
-import { getVoiceSession, nearbySearch, searchWeb } from '@/lib/agent'
-import { getCurrentLocation } from '@/lib/geolocation'
+import { getVoiceSession, nearbySearch, searchWeb, type GeoMap } from '@/lib/agent'
 import { playSearchSfx, playVoiceCloseSfx, playVoiceOpenSfx } from '@/lib/sfx'
 
 export type VoiceStatus =
@@ -63,6 +62,7 @@ const readMessage = async (data: unknown): Promise<string> => {
 export function useVoiceAgent(lang: Locale) {
   const [status, setStatus] = useState<VoiceStatus>('idle')
   const [transcript, setTranscript] = useState<VoiceLine[]>([])
+  const [map, setMap] = useState<GeoMap | null>(null)
   const [error, setError] = useState('')
 
   const wsRef = useRef<WebSocket | null>(null)
@@ -240,6 +240,7 @@ export function useVoiceAgent(lang: Locale) {
 
       playVoiceOpenSfx()
       setTranscript([])
+      setMap(null)
       setError('')
       setStatus('connecting')
       activeRef.current = true
@@ -315,16 +316,22 @@ export function useVoiceAgent(lang: Locale) {
               }
 
               setStatus('locating')
-              const location = await getCurrentLocation()
-              if (!location) {
-                responses.push({ id: call.id, name, response: { error: 'location_unavailable' } })
-                continue
-              }
-
-              setStatus('searching')
               try {
-                const data = await nearbySearch(query, location, lang)
-                responses.push({ id: call.id, name, response: { places: data.places } })
+                const data = await nearbySearch(lang)
+                if (data.lat != null && data.lon != null && data.label) {
+                  setMap({ lat: data.lat, lon: data.lon, label: data.label })
+                }
+                responses.push({
+                  id: call.id,
+                  name,
+                  response: {
+                    city: data.city,
+                    label: data.label,
+                    lat: data.lat,
+                    lon: data.lon,
+                    attribution: data.attribution,
+                  },
+                })
               } catch {
                 responses.push({ id: call.id, name, response: { error: 'nearby_unavailable' } })
               }
@@ -344,6 +351,7 @@ export function useVoiceAgent(lang: Locale) {
             setStatus('searching')
             try {
               const data = await searchWeb(query, lang)
+              if (data.map) setMap(data.map)
               responses.push({
                 id: call.id,
                 name,
@@ -422,6 +430,7 @@ export function useVoiceAgent(lang: Locale) {
   return {
     status,
     transcript,
+    map,
     error,
     start,
     stop,

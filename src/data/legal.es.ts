@@ -3,7 +3,7 @@ import type { LegalCopy } from '@/data/legal'
 
 export const legalEs: LegalCopy = {
   title: 'Licencia y términos',
-  updated: 'Última actualización: 10 de diciembre de 2026.',
+  updated: 'Última actualización: 14 de diciembre de 2026.',
   intro:
     'El sitio Abelha no Balcão es operado por la marca Abelha no Balcão. Al usar el asistente, aceptas estos Términos de Uso, la Política de Privacidad y la Licencia MIT que aparecen abajo. Si no estás de acuerdo, no uses el servicio.',
   sections: [
@@ -18,7 +18,7 @@ export const legalEs: LegalCopy = {
         'No intentes eludir medidas de seguridad, sobrecargar la infraestructura, enviar contenido malicioso ni violar derechos de terceros.',
         'Las respuestas son generadas por inteligencia artificial y pueden contener errores, omisiones o información desactualizada. Abelha no garantiza exactitud, resultados ni disponibilidad continua.',
         'El sitio, la marca, el código y los contenidos propios pertenecen a Abelha no Balcão o a sus licenciantes. El código del sitio se distribuye bajo la licencia MIT descrita abajo.',
-        'El servicio usa Google Gemini Live, Cloudflare, Vercel, Monid, DuckDuckGo, Buscapé, Google Maps e Instagram. El uso de esos servicios también está sujeto a los términos y políticas de sus proveedores.',
+        'El servicio usa Google Gemini Live, Cloudflare, Vercel, SearXNG, DuckDuckGo, Buscapé, OpenStreetMap, Nominatim, Photon e Instagram. El uso de esos servicios también está sujeto a los términos y políticas de sus proveedores.',
         'Podemos modificar, suspender o descontinuar funcionalidades en cualquier momento. Podemos actualizar estos términos; la versión vigente se publicará en esta página.',
         'En la medida permitida por la ley, Abelha no Balcão no responde por daños indirectos, lucro cesante, pérdida de datos ni decisiones tomadas a partir de las respuestas. Nada de esto excluye los derechos del consumidor previstos en la legislación aplicable.',
         'Estos términos se rigen por las leyes brasileñas. Las controversias se resolverán en el fuero del domicilio del usuario consumidor, cuando corresponda.',
@@ -31,10 +31,10 @@ export const legalEs: LegalCopy = {
         'Tratamos solo los datos necesarios para responder a las solicitudes y mantener el servicio seguro. Cuando usas la voz, el audio del micrófono se procesa en tiempo real por Gemini Live (Google) para generar la respuesta. Abelha no almacena grabaciones de audio.',
       ],
       list: [
-        'Datos tratados: mensajes de texto e historial de la conversación en la sesión; audio del micrófono cuando se activa la voz; transcripciones mostradas en la sesión; consultas de búsqueda; coordenadas aproximadas cuando pides lugares cercanos; datos técnicos de seguridad y operación, como dirección IP y user agent.',
-        'Finalidades: responder preguntas, ejecutar búsquedas, mostrar lugares cercanos, mantener la seguridad, prevenir abusos y cumplir obligaciones legales.',
-        'Bases legales: consentimiento para audio y ubicación; ejecución de la solicitud e interés legítimo para responder y mantener la seguridad; cumplimiento de obligación legal cuando corresponda.',
-        'Compartición: Google (Gemini Live/Gemini), Cloudflare, Vercel, Monid (DuckDuckGo, Buscapé y Google Maps) e Instagram. No vendemos datos personales.',
+        'Datos tratados: mensajes de texto e historial de la conversación en la sesión; audio del micrófono cuando se activa la voz; transcripciones mostradas en la sesión; consultas de búsqueda; ciudad aproximada obtenida por la consulta o por la IP cuando la búsqueda implica ubicación; datos técnicos de seguridad y operación, como dirección IP y user agent.',
+        'Finalidades: responder preguntas, ejecutar búsquedas, mostrar la ciudad aproximada en el mapa, mantener la seguridad, prevenir abusos y cumplir obligaciones legales.',
+        'Bases legales: consentimiento para audio; ejecución de la solicitud e interés legítimo para responder, estimar la ciudad aproximada y mantener la seguridad; cumplimiento de obligación legal cuando corresponda.',
+        'Compartición: Google (Gemini Live/Gemini), Cloudflare, Vercel, SearXNG/DuckDuckGo (búsquedas), OpenStreetMap/Nominatim/Photon (ubicación aproximada), Buscapé e Instagram. No vendemos datos personales.',
         'Transferencia internacional: algunos proveedores pueden procesar datos fuera de Brasil, con base en sus términos y salvaguardas contractuales.',
         'Retención: Abelha no almacena grabaciones de audio. Los mensajes y las transcripciones permanecen en la sesión del navegador y no se graban en una base de datos de Abelha. Los proveedores pueden conservar registros técnicos durante el período necesario para la seguridad y las obligaciones legales.',
         'Derechos del titular: confirmación, acceso, corrección, anonimización, portabilidad, eliminación, información sobre compartición y revocación del consentimiento, conforme a la LGPD.',

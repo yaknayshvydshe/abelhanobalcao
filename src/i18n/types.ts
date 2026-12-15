@@ -20,6 +20,8 @@ export type SiteCopy = {
     readonly chatLoading: string
     readonly searching: string
     readonly locating: string
+    readonly sources: string
+    readonly openMap: string
     readonly voiceConsentTitle: string
     readonly voiceConsentBody: string
     readonly voiceConsentNote: string

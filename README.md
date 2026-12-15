@@ -5,7 +5,7 @@
 <h1 align="center">Abelha no Balcão</h1>
 
 <p align="center">
-  Atendimento em PT-BR e ES com texto, voz, busca na web, Google Lens e TikTok.
+  Atendimento em PT-BR e ES com texto, voz, busca na web e mapa OpenStreetMap.
   <br />
   <a href="https://www.abelhanobalcao.com.br/pt/">Português</a>
   ·
@@ -18,22 +18,23 @@ A home da Abelha no Balcão é um agente de atendimento para quem quer construir
 
 - Chat por texto no desktop e conversa por voz no celular.
 - Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini.
-- Busca na web via DuckDuckGo integrada às respostas de texto e voz.
-- Preços com o menor valor encontrado no Buscapé e lugares próximos via Google Maps.
+- Busca na web via SearXNG (instâncias configuráveis) com fallback automático para DuckDuckGo HTML, integrada às respostas de texto e voz.
+- Respostas de busca citam as fontes (título, link e trecho) usando apenas snippets, sem baixar as páginas dos resultados.
+- Preços com o menor valor encontrado no Buscapé.
+- Cidade aproximada do usuário ou da consulta no mapa OpenStreetMap (Leaflet + tiles OSM), com geocoding via Nominatim e fallback Photon.
 - Indicadores “Pesquisando…” e “Localizando…” com efeitos sonoros discretos nas buscas e na abertura/fechamento da voz.
-- Busca por imagem via Google Lens com endpoint mantido, sem botão no layout no momento.
-- Endpoint de busca de vídeos públicos no TikTok via Monid.
 - Interface responsiva com superfícies de vidro, foco visível e alvos de toque de 44px.
 
 > [!NOTE]
-> A voz usa Gemini Live. As chaves de Gemini, OpenCode e Monid ficam apenas nos secrets do Cloudflare Worker.
+> A voz usa Gemini Live. As chaves de Gemini e OpenCode ficam apenas nos secrets do Cloudflare Worker.
 
 ## Stack
 
 - React 19 + TypeScript
 - Vite 6
 - Cloudflare Workers
-- Monid: DuckDuckGo, Google Lens, Google Maps e TikTok
+- SearXNG/DuckDuckGo para busca web e OpenStreetMap/Nominatim/Photon para localização aproximada
+- Leaflet para o mapa no front-end
 - Gemini Live para áudio em tempo real
 - Vercel para o site
 
@@ -63,17 +64,17 @@ cd worker
 bunx wrangler deploy
 ```
 
-Configure os secrets do Worker:
+Configure os secrets e variáveis do Worker:
 
 ```bash
 bunx wrangler secret put GEMINI_API_KEY
 bunx wrangler secret put OPENCODE_API_KEY
-bunx wrangler secret put MONID_API_KEY
 ```
 
 - `GEMINI_API_KEY`: voz e fallback do chat.
 - `OPENCODE_API_KEY`: chat por texto no MiMo.
-- `MONID_API_KEY`: DuckDuckGo, Google Lens e TikTok.
+- `SEARXNG_URLS` (opcional, variável): lista separada por vírgula de instâncias SearXNG com `format=json` habilitado. Se vazia ou se todas falharem, a busca usa o DuckDuckGo HTML.
+- `GEOCODE_UA` (variável): User-Agent identificável exigido pelo Nominatim (padrão no `wrangler.toml`).
 
 > [!IMPORTANT]
 > Nunca coloque essas chaves em variáveis `VITE_*` ou no bundle do cliente.
@@ -93,14 +94,11 @@ bunx wrangler secret put MONID_API_KEY
 | `GET` | `/health` | Status do serviço |
 | `POST` | `/chat` | Chat por texto |
 | `GET` | `/voice/token` | Token efêmero do Gemini Live |
-| `POST` | `/search` | Busca na web via DuckDuckGo |
-| `POST` | `/nearby` | Busca lugares próximos no Google Maps com as coordenadas do aparelho |
-| `POST` | `/lens` | Inicia busca por imagem no Google Lens |
-| `GET` | `/lens/status?runId=` | Consulta o resultado do Lens |
-| `POST` | `/tiktok` | Busca vídeos públicos no TikTok |
+| `GET`/`POST` | `/search` | Busca na web via SearXNG com fallback DuckDuckGo (`GET ?q=&lang=` ou `POST {query, lang}`); devolve resultados, mapa OSM e atribuição |
+| `GET`/`POST` | `/nearby` | Devolve a cidade aproximada pelo IP (`request.cf`) com geocoding OSM (`city`, `lat`, `lon`, `label`, `attribution`) |
 
 > [!NOTE]
-> As buscas consomem saldo Monid: DuckDuckGo custa cerca de US$ 0,015 por chamada, Google Maps cerca de US$ 0,00015 por busca de lugares e Google Lens cerca de US$ 0,01 por imagem. O endpoint de TikTok usa a camada gratuita.
+> As buscas usam apenas snippets (sem baixar páginas) e cacheadas por 10 minutos no edge; o geocoding fica em cache por 30 minutos. O Nominatim público exige User-Agent identificável e é chamado no máximo uma vez por segundo por isolate.
 
 ## Estrutura
 
@@ -115,7 +113,10 @@ src/
 ├── App.tsx
 └── main.tsx
 worker/
-├── index.js          # chat, voz, busca, Lens e TikTok
+├── index.js          # rotas, chat e voz
+├── search.js         # SearXNG + fallback DuckDuckGo
+├── geocode.js        # Nominatim + fallback Photon e cidade por IP
+├── cache.js          # cache curto (Cache API)
 └── wrangler.toml
 pt/                   # entrada PT
 es/                   # entrada ES
@@ -132,9 +133,9 @@ public/               # ícones, imagens e SEO
 ## Segurança
 
 - CORS restrito ao domínio de produção, previews da Vercel e localhost.
-- Rate limit de 30 requisições por minuto para chat, voz e status; 5 por minuto para as buscas pagas (`/search` e início do `/lens`); 10 por minuto para `/nearby`.
-- Limites de 4.000 caracteres por mensagem, 500 por busca textual, 200 por busca de lugares e 1,5 MB por imagem no Lens.
-- As coordenadas de GPS são usadas apenas para consultar lugares próximos e não são armazenadas.
+- Rate limit de 30 requisições por minuto para chat e voz; 5 por minuto para `/search`; 10 por minuto para `/nearby`.
+- Limites de 4.000 caracteres por mensagem e 200 por busca textual.
+- A localização é apenas a cidade aproximada (consulta ou IP) e não são armazenadas coordenadas de GPS.
 - Headers de segurança no Vercel: `nosniff`, referrer policy, frame options, COOP e permissions policy.
 - Nenhuma chave de API é enviada ao cliente.
 
