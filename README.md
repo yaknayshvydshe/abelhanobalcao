@@ -136,7 +136,7 @@ public/               # ícones, imagens e SEO
 - Rate limit de 30 requisições por minuto para chat e voz; 5 por minuto para `/search`; 10 por minuto para `/nearby`.
 - Limites de 4.000 caracteres por mensagem e 200 por busca textual.
 - A localização é apenas a cidade aproximada (consulta ou IP) e não são armazenadas coordenadas de GPS.
-- Headers de segurança no Vercel: `nosniff`, referrer policy, frame options, COOP e permissions policy.
+- Headers de segurança no Vercel: HSTS (`max-age=63072000; includeSubDomains`), `nosniff`, referrer policy, frame options, COOP e permissions policy.
 - Nenhuma chave de API é enviada ao cliente.
 
 ## Deploy
