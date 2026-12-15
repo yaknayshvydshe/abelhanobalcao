@@ -194,8 +194,10 @@
   justify-items: center;
   gap: 0.8rem;
   width: min(520px, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
   margin: 0.75rem;
   padding: 1.1rem;
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--panel);
@@ -600,4 +602,99 @@
   .nav {
     background-color: rgba(18, 18, 22, 0.96);
   }
+}
+
+/* Fontes, mapa OpenStreetMap e estados de busca */
+.msg__sources {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.msg__sources-title {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.msg__source {
+  display: grid;
+  gap: 0.12rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.msg__source a {
+  overflow-wrap: anywhere;
+}
+
+.msg__source-snippet {
+  color: var(--muted);
+  font-size: 0.74rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.msg__map {
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a0a0b;
+}
+
+.msg__map-skeleton {
+  height: 230px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.map-osm {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 230px;
+  background: #0a0a0b;
+}
+
+.map-osm .leaflet-container {
+  font: inherit;
+}
+
+.map-osm .leaflet-control-attribution {
+  font-size: 10px;
+}
+
+.msg__map-link {
+  display: block;
+  padding: 0.42rem 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.msg__map-link:hover {
+  color: var(--accent);
+}
+
+.voice__sheet .msg__map {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.voice__sheet .map-osm {
+  height: 170px;
+}
+
+.voice__sheet .msg__map-skeleton {
+  height: 170px;
 }

@@ -20,6 +20,8 @@ export const sitePt: SiteCopy = {
     chatLoading: 'Respondendo…',
     searching: 'Pesquisando…',
     locating: 'Localizando…',
+    sources: 'Fontes',
+    openMap: 'Abrir no OpenStreetMap',
     voiceConsentTitle: 'Antes de falar',
     voiceConsentBody:
       'Você está interagindo com uma IA. O áudio do microfone é processado em tempo real pelo Gemini Live (Google) para gerar a resposta. A Abelha não armazena gravações.',
