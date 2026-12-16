@@ -3,8 +3,10 @@ import type { SiteCopy } from './types'
 export const sitePt: SiteCopy = {
   chat: {
     upcycling: {
+      heroKicker: 'Abelha no Balcão',
       heroTitle: 'Upcycling de eletrônicos',
       heroTagline: 'Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
+      heroCta: 'Ver o que reaproveitamos',
       piecesTitle: 'Peças que reaproveitamos',
       pieces: ["Notebooks","iPhones","motores","microcontroladores","carcaças","controles remotos","sensores","impressoras antigas"],
       serviceTitle: 'Sobre o serviço',
@@ -51,7 +53,6 @@ export const sitePt: SiteCopy = {
       contactText: 'Tem dúvidas? Fale com a gente.',
       instagramLabel: 'Instagram',
       emailLabel: 'E-mail',
-      pendingLink: 'Endereço pendente',
     },
     placeholder: 'Escreva sua pergunta…',
     send: 'Enviar',

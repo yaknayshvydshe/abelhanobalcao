@@ -1,8 +1,5 @@
-// Endereços de contato da home.
-// TODO(usuario): preencher com os links definitivos antes de publicar. Enquanto
-// vazios, os botões de Instagram e e-mail ficam desabilitados e marcados como
-// pendentes na interface (data-pending-link), sem inventar endereços.
+// Contatos oficiais exibidos na seção Dúvidas? da home.
 export const contactLinks = {
-  instagram: '',
-  email: '',
+  instagram: 'https://instagram.com/abelhanobalcao',
+  email: 'abelhashopping@gmail.com',
 } as const
