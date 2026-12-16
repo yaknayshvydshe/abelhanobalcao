@@ -129,6 +129,7 @@ type ChatHomeProps = {
 
 export function ChatHome({ onOpenLegal }: ChatHomeProps) {
   const copy = t.site.chat
+  const upcycling = copy.upcycling
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -215,7 +216,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
         {active ? (
           <>
             <h1 className="sr-only" id="chat-title">
-              {copy.title}
+              {upcycling.title}
             </h1>
             <div
               className="chat__thread"
@@ -255,11 +256,33 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
           </>
         ) : (
           <div className="chat__hero">
-            <h1 className="chat__title" id="chat-title">
-              {copy.title}
-            </h1>
-            <p className="chat__intro">{copy.intro}</p>
-            <p className="chat__about">{copy.about}</p>
+            <section className="chat__upcycling" aria-labelledby="chat-title">
+              <h1 className="chat__upcycling-title" id="chat-title">
+                {upcycling.title}
+              </h1>
+              <div className="chat__upcycling-section">
+                <h2 className="chat__upcycling-subtitle">{upcycling.conceptTitle}</h2>
+                <p className="chat__upcycling-text">{upcycling.concept}</p>
+              </div>
+              <div className="chat__upcycling-grid">
+                <div className="chat__upcycling-section">
+                  <h2 className="chat__upcycling-subtitle">{upcycling.advantagesTitle}</h2>
+                  <ul className="chat__upcycling-list">
+                    {upcycling.advantages.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="chat__upcycling-section">
+                  <h2 className="chat__upcycling-subtitle">{upcycling.examplesTitle}</h2>
+                  <ul className="chat__upcycling-list">
+                    {upcycling.examples.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
           </div>
         )}
       </div>

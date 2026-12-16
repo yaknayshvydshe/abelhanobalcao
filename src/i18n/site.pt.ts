@@ -2,10 +2,25 @@ import type { SiteCopy } from './types'
 
 export const sitePt: SiteCopy = {
   chat: {
-    title: 'Abelha no Balcão: assistente de IA por texto e voz',
-    intro: 'Pergunte o que quiser',
-    about:
-      'Assistente de IA que responde por texto e voz, pesquisa na web citando fontes, compara preços e mostra lugares próximos em um mapa.',
+    upcycling: {
+      title: 'Upcycling de eletrônicos',
+      conceptTitle: 'Conceito',
+      concept:
+        'Upcycling é reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo. Na tecnologia, esse processo reduz o descarte global de resíduos como celulares e laptops.',
+      advantagesTitle: 'Vantagens',
+      advantages: [
+        'Contenção de gastos e desperdícios, evitando que equipamentos antigos ainda úteis sejam descartados.',
+        'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
+        'Redução de resíduos enviados a aterros.',
+        'Geração de renda e oportunidades, com itens em bom estado vendidos a preço acessível.',
+      ],
+      examplesTitle: 'Exemplos de reaproveitamento no Abelha no Balcão',
+      examples: [
+        'Notebooks antigos e parados, com foco em software, configuração e adaptação.',
+        'iPhones antigos, dando prioridade à marca Apple.',
+        'Reparos básicos de hardware, incluindo solda simples, quando possível.',
+      ],
+    },
     placeholder: 'Escreva sua pergunta…',
     send: 'Enviar',
     voice: 'Falar',

@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Assistente de IA por texto e voz: pesquisa na web com fontes, compara preços e encontra lugares próximos.",
+  "description": "Upcycling de eletrônicos: reaproveitamento de notebooks antigos, iPhones e reparos básicos.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",
