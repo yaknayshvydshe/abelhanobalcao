@@ -3,8 +3,8 @@ import type { SiteCopy } from './types'
 export const sitePt: SiteCopy = {
   chat: {
     upcycling: {
-      heroTitle: 'Abelha no Balcão',
-      heroTagline: 'Reaproveitamos sucata, lixo eletrônico e peças descartadas.',
+      heroTitle: 'Upcycling de eletrônicos',
+      heroTagline: 'Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
       piecesTitle: 'Peças que reaproveitamos',
       pieces: ["Notebooks","iPhones","motores","microcontroladores","carcaças","controles remotos","sensores","impressoras antigas"],
       serviceTitle: 'Sobre o serviço',
@@ -23,24 +23,28 @@ export const sitePt: SiteCopy = {
       faqTitle: 'Perguntas e respostas',
       faq: [
         {
-          question: 'O que a Abelha no Balcão reaproveita?',
-          answer: 'Reaproveitamos sucata, lixo eletrônico e peças descartadas, como motores, microcontroladores, carcaças, controles remotos, sensores e, em alguns casos, impressoras antigas.',
+          question: 'O que é upcycling de eletrônicos?',
+          answer: 'É reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo.',
         },
         {
-          question: 'Vocês fazem só reaproveitamento de notebooks e celulares?',
-          answer: 'Hoje o foco principal são notebooks e iPhones, mas também trabalhamos com outras peças e componentes que ainda podem ter uso.',
+          question: 'Vocês compram sucata eletrônica?',
+          answer: 'Sim. Compramos sucata eletrônica, lixo eletrônico e peças descartadas para reaproveitar.',
         },
         {
-          question: 'O que acontece com essas peças depois de recolhidas?',
+          question: 'Quais equipamentos vocês compram?',
+          answer: 'O foco principal hoje são notebooks e iPhones parados. Também compramos motores, microcontroladores, carcaças, controles remotos, sensores e, em alguns casos, impressoras antigas.',
+        },
+        {
+          question: 'Como vender meu equipamento ou minha peça parada?',
+          answer: 'Fale com a gente pelo Instagram ou por e-mail e conte qual equipamento ou peça você tem parado.',
+        },
+        {
+          question: 'O que acontece com a peça depois da compra?',
           answer: 'Elas são testadas, desmontadas quando necessário e transformadas em novos projetos, como sistemas de manufatura circular ou esculturas funcionais.',
         },
         {
           question: 'Qual o nível técnico dos projetos?',
           answer: 'Trabalhamos com software, configuração e adaptação, além de solda básica.',
-        },
-        {
-          question: 'Como posso contribuir?',
-          answer: 'Você pode nos enviar equipamentos ou peças parados, a partir de Cafelândia, no Paraná, ou acompanhar os projetos pelo site.',
         }
       ],
       contactTitle: 'Dúvidas?',

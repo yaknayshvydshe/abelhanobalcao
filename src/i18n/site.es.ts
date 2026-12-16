@@ -3,8 +3,8 @@ import type { SiteCopy } from './types'
 export const siteEs: SiteCopy = {
   chat: {
     upcycling: {
-      heroTitle: 'Abelha no Balcão',
-      heroTagline: 'Reutilizamos chatarra, residuos electrónicos y piezas desechadas.',
+      heroTitle: 'Upcycling de electrónicos',
+      heroTagline: 'Compramos chatarra electrónica, portátiles e iPhones parados para darles una nueva vida.',
       piecesTitle: 'Piezas que reutilizamos',
       pieces: ["Portátiles","iPhones","motores","microcontroladores","carcasas","controles remotos","sensores","impresoras antiguas"],
       serviceTitle: 'Sobre el servicio',
@@ -23,24 +23,28 @@ export const siteEs: SiteCopy = {
       faqTitle: 'Preguntas y respuestas',
       faq: [
         {
-          question: '¿Qué reutiliza Abelha no Balcão?',
-          answer: 'Reutilizamos chatarra, residuos electrónicos y piezas desechadas, como motores, microcontroladores, carcasas, controles remotos, sensores y, en algunos casos, impresoras antiguas.',
+          question: '¿Qué es el upcycling de electrónicos?',
+          answer: 'Es reutilizar equipos electrónicos desechados o sin uso, transformándolos en algo útil en lugar de enviarlos a la basura.',
         },
         {
-          question: '¿Hacen solo reutilización de portátiles y celulares?',
-          answer: 'Hoy el foco principal son los portátiles y los iPhones, pero también trabajamos con otras piezas y componentes que aún pueden tener uso.',
+          question: '¿Compran chatarra electrónica?',
+          answer: 'Sí. Compramos chatarra electrónica, residuos electrónicos y piezas desechadas para reutilizar.',
         },
         {
-          question: '¿Qué pasa con esas piezas después de recogerlas?',
+          question: '¿Qué equipos compran?',
+          answer: 'Hoy el foco principal son los portátiles y los iPhones parados. También compramos motores, microcontroladores, carcasas, controles remotos, sensores y, en algunos casos, impresoras antiguas.',
+        },
+        {
+          question: '¿Cómo vender mi equipo o mi pieza parada?',
+          answer: 'Habla con nosotros por Instagram o por correo y cuéntanos qué equipo o pieza tienes sin uso.',
+        },
+        {
+          question: '¿Qué pasa con la pieza después de la compra?',
           answer: 'Se prueban, se desmontan cuando es necesario y se transforman en nuevos proyectos, como sistemas de manufactura circular o esculturas funcionales.',
         },
         {
           question: '¿Cuál es el nivel técnico de los proyectos?',
           answer: 'Trabajamos con software, configuración y adaptación, además de soldadura básica.',
-        },
-        {
-          question: '¿Cómo puedo contribuir?',
-          answer: 'Puedes enviarnos equipos o piezas sin uso, desde Cafelândia, en Paraná, o seguir los proyectos en el sitio.',
         }
       ],
       contactTitle: '¿Dudas?',

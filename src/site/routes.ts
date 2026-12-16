@@ -7,12 +7,12 @@ export const pageMeta: { home: Record<Locale, PageMeta> } = {
     pt: {
       title: 'Abelha no Balcão | Upcycling de eletrônicos',
       description:
-        'Upcycling de eletrônicos no Abelha no Balcão: reaproveitamos sucata, lixo eletrônico e peças descartadas, como notebooks, iPhones, motores e sensores.',
+        'Upcycling de eletrônicos no Abelha no Balcão: compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
     },
     es: {
       title: 'Abelha no Balcão | Upcycling de electrónicos',
       description:
-        'Upcycling de electrónicos en Abelha no Balcão: reutilizamos chatarra, basura electrónica y piezas desechadas, como portátiles, iPhones, motores y sensores.',
+        'Upcycling de electrónicos en Abelha no Balcão: compramos chatarra electrónica, portátiles e iPhones parados para darles una nueva vida.',
     },
   },
 }
