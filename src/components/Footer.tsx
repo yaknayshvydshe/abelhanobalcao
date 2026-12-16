@@ -35,13 +35,12 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
             href={repositoryUrl}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="Abrir o projeto no GitHub"
+            aria-label={copy.repo}
             title="GitHub"
           >
-            <img src="/abelha.svg" alt="" width={32} height={30} />
+            <img src="/abelha.svg" alt="" width={72} height={67} />
           </a>
-          <p className="footer__brand-name">Abelha no Balcão</p>
-          <p className="footer__tagline">{upcycling.heroTagline}</p>
+          <p className="footer__tagline">{copy.tagline}</p>
         </div>
 
         <nav className="footer__nav" aria-label={copy.links}>

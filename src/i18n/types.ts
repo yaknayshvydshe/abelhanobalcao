@@ -1,20 +1,34 @@
 export type Locale = 'pt' | 'es'
 
+export type ImageCopy = {
+  readonly src: string
+  readonly alt: string
+  readonly width: number
+  readonly height: number
+}
+
+export type PieceCopy = ImageCopy & {
+  readonly label: string
+}
+
+export type AdvantageCopy = ImageCopy & {
+  readonly text: string
+}
+
 export type SiteCopy = {
   readonly chat: {
     readonly upcycling: {
-      readonly heroKicker: string
       readonly heroTitle: string
       readonly heroTagline: string
       readonly heroCta: string
       readonly piecesTitle: string
-      readonly pieces: readonly string[]
+      readonly pieces: readonly PieceCopy[]
       readonly serviceTitle: string
       readonly service: string
       readonly conceptTitle: string
       readonly concept: string
       readonly advantagesTitle: string
-      readonly advantages: readonly string[]
+      readonly advantages: readonly AdvantageCopy[]
       readonly faqTitle: string
       readonly faq: readonly { readonly question: string; readonly answer: string }[]
       readonly contactTitle: string
@@ -65,6 +79,8 @@ export type Dict = {
     readonly license: string
     readonly nav: string
     readonly contact: string
+    readonly tagline: string
+    readonly repo: string
   }
   readonly site: SiteCopy
 }

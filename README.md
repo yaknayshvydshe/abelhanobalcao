@@ -14,8 +14,9 @@
 
 ## Sobre
 
-A home da Abelha no Balcão é um agente de atendimento para quem quer construir sites, marketplaces e automações. A conversa começa pela pergunta do usuário, sem roteiro de vendas.
+A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares, com foco em reparo e reaproveitamento de peças em bom estado. A compra de equipamentos parados entra como apoio ao serviço, e robótica e eletrônica aparecem como conteúdo e experimentação.
 
+- Página em PT-BR e ES com seções de peças atendidas, serviço, conceito, vantagens, perguntas frequentes e contato.
 - Chat por texto no desktop e conversa por voz no celular.
 - Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini.
 - Busca na web via SearXNG (instâncias configuráveis) com fallback automático para DuckDuckGo HTML, integrada às respostas de texto e voz.
@@ -129,6 +130,25 @@ public/               # ícones, imagens e SEO
 - Termos de Uso, Privacidade/LGPD e licença ficam no modal **Termos de uso**, no rodapé.
 - A voz exige consentimento explícito a cada abertura e informa o processamento pelo Gemini Live.
 - Código-fonte: [github.com/yaknayshvydshe/abelhanobalcao](https://github.com/yaknayshvydshe/abelhanobalcao).
+
+### Imagens
+
+As fotos das seções de peças e vantagens vêm do Wikimedia Commons, foram convertidas para WebP e estão em domínio público ou sob CC0 (sem exigência de atribuição, creditadas abaixo por transparência).
+
+| Arquivo | Obra | Autor | Licença |
+| --- | --- | --- | --- |
+| `public/images/pecas/notebook.webp` | [Late 2010 MacBook Air](https://commons.wikimedia.org/wiki/File:Late_2010_MacBook_Air.jpg) | Alejandro Escamilla | CC0 |
+| `public/images/pecas/iphone.webp` | [IPhone 6s, iPhone 8 plus and iPhone X](https://commons.wikimedia.org/wiki/File:IPhone_6s,_iPhone_8_plus_and_iPhone_X.jpg) | freestocks.org | CC0 |
+| `public/images/pecas/mouse.webp` | [Hoco-gm29-wireless-1](https://commons.wikimedia.org/wiki/File:Hoco-gm29-wireless-1.jpg) | I13Robin | CC0 |
+| `public/images/pecas/microcontroller.webp` | [Arduino Uno board](https://commons.wikimedia.org/wiki/File:Arduino_Uno_board.jpg) | JrawX | CC0 |
+| `public/images/pecas/casing.webp` | [Nokia e71 apart front](https://commons.wikimedia.org/wiki/File:Nokia_e71_apart_front.JPG) | Joikka | Domínio público |
+| `public/images/pecas/remote-control.webp` | [Remote controllers](https://commons.wikimedia.org/wiki/File:Remote_controllers.jpg) | ProjectManhattan | CC0 |
+| `public/images/pecas/sensor.webp` | [GL5528 photoresistors 02](https://commons.wikimedia.org/wiki/File:GL5528_photoresistors_02.jpg) | Retired electrician | CC0 |
+| `public/images/pecas/printer.webp` | [Commodore Matrixdrucker MPS-803](https://commons.wikimedia.org/wiki/File:Commodore_Matrixdrucker_MPS-803.jpg) | RetroK | CC0 |
+| `public/images/vantagens/savings.webp` | [Graphic-1606688 1280](https://commons.wikimedia.org/wiki/File:Graphic-1606688_1280.png) | janjf93 | CC0 |
+| `public/images/vantagens/nature.webp` | [Blue Spruce shoots in cupped hands](https://commons.wikimedia.org/wiki/File:Blue_Spruce_shoots_in_cupped_hands,_Ukraine_(Unsplash).jpg) | Jean Lakosnyk | CC0 |
+| `public/images/vantagens/repair.webp` | [Sharp Optonica SA-2121H receiver on the bench 03](https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver_on_the_bench_03.jpg) | Retired electrician | CC0 |
+| `public/images/vantagens/donation.webp` | [Donation to a basic school](https://commons.wikimedia.org/wiki/File:Donation_to_a_basic_school.jpg) | Asamoah Daniel Kwame Oware | CC0 |
 
 ## Segurança
 

@@ -3,51 +3,138 @@ import type { SiteCopy } from './types'
 export const sitePt: SiteCopy = {
   chat: {
     upcycling: {
-      heroKicker: 'Abelha no Balcão',
-      heroTitle: 'Upcycling de eletrônicos',
-      heroTagline: 'Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
-      heroCta: 'Ver o que reaproveitamos',
-      piecesTitle: 'Peças que reaproveitamos',
-      pieces: ["Notebooks","iPhones","motores","microcontroladores","carcaças","controles remotos","sensores","impressoras antigas"],
+      heroTitle: 'Conserto de hardware e celulares',
+      heroTagline:
+        'Manutenção e reparo de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
+      heroCta: 'Ver o que consertamos',
+      piecesTitle: 'O que consertamos e reaproveitamos',
+      pieces: [
+        {
+          label: 'Notebook',
+          src: '/images/pecas/notebook.webp',
+          alt: 'Notebook prateado aberto sobre uma mesa de madeira',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'iPhone',
+          src: '/images/pecas/iphone.webp',
+          alt: 'Três iPhones alinhados sobre uma superfície branca',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Mouse',
+          src: '/images/pecas/mouse.webp',
+          alt: 'Mouse sem fio com carcaça transparente deixando os componentes à vista',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Microcontroladores',
+          src: '/images/pecas/microcontroller.webp',
+          alt: 'Placa Arduino Uno com microcontrolador e conectores',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Carcaças',
+          src: '/images/pecas/casing.webp',
+          alt: 'Peças desmontadas de um Nokia E71, com carcaça, tela e teclado',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Controles remotos',
+          src: '/images/pecas/remote-control.webp',
+          alt: 'Vários controles remotos de TV e outros aparelhos enfileirados',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Sensores',
+          src: '/images/pecas/sensor.webp',
+          alt: 'Fileira de fotorresistores, sensores de luz, em uma protoboard',
+          width: 720,
+          height: 540,
+        },
+        {
+          label: 'Impressoras antigas',
+          src: '/images/pecas/printer.webp',
+          alt: 'Impressora matricial antiga Commodore MPS-803',
+          width: 720,
+          height: 540,
+        },
+      ],
       serviceTitle: 'Sobre o serviço',
       service:
-        'Upcycling de eletrônicos: reaproveitar equipamentos descartados ou parados em vez de enviá-los ao lixo.',
+        'Manutenção e conserto de hardware e celulares: diagnosticamos, reparamos e reaproveitamos peças em bom estado.',
       conceptTitle: 'Conceito',
       concept:
-        'Upcycling é reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo. Na tecnologia, esse processo reduz o descarte global de resíduos como celulares e laptops.',
-      advantagesTitle: 'Vantagens',
+        'Conserto é o foco: estender a vida útil de notebooks, celulares e outros equipamentos, reaproveitando peças em bom estado. A compra de equipamentos parados entra como apoio, para recuperar componentes. Robótica e eletrônica aparecem como conteúdo e experimentação.',
+      advantagesTitle: 'Style',
       advantages: [
-        'Contenção de gastos e desperdícios, evitando que equipamentos antigos ainda úteis sejam descartados.',
-        'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
-        'Redução de resíduos enviados a aterros.',
-        'Geração de renda e oportunidades, com itens em bom estado vendidos a preço acessível.',
+        {
+          text: 'Contenção de gastos e desperdícios, evitando que equipamentos antigos ainda úteis sejam descartados.',
+          src: '/images/vantagens/savings.webp',
+          alt: 'Gráfico de linha com curva crescente sobre fundo colorido',
+          width: 960,
+          height: 640,
+        },
+        {
+          text: 'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
+          src: '/images/vantagens/nature.webp',
+          alt: 'Mãos em concha segurando mudas verdes de abeto',
+          width: 960,
+          height: 640,
+        },
+        {
+          text: 'Redução de resíduos: equipamentos reparados e peças reaproveitadas deixam de ir para aterros.',
+          src: '/images/vantagens/repair.webp',
+          alt: 'Receptor de áudio antigo aberto sobre a bancada para conserto',
+          width: 960,
+          height: 640,
+        },
+        {
+          text: 'Geração de renda e oportunidades, com itens em bom estado doados ou vendidos a preço acessível.',
+          src: '/images/vantagens/donation.webp',
+          alt: 'Pessoas sorrindo durante a entrega de uma doação a uma escola',
+          width: 960,
+          height: 640,
+        },
       ],
       faqTitle: 'Perguntas e respostas',
       faq: [
         {
-          question: 'O que é upcycling de eletrônicos?',
-          answer: 'É reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo.',
+          question: 'Qual é o foco da Abelha no Balcão?',
+          answer:
+            'O conserto e a manutenção de hardware e celulares: diagnóstico, reparo e reaproveitamento de peças em bom estado.',
         },
         {
-          question: 'Vocês compram sucata eletrônica?',
-          answer: 'Sim. Compramos sucata eletrônica, lixo eletrônico e peças descartadas para reaproveitar.',
+          question: 'O que vocês consertam?',
+          answer:
+            'Trabalhamos com notebooks, iPhones, celulares em geral, mouses, microcontroladores, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
         },
         {
-          question: 'Quais equipamentos vocês compram?',
-          answer: 'O foco principal hoje são notebooks e iPhones parados. Também compramos motores, microcontroladores, carcaças, controles remotos, sensores e, em alguns casos, impressoras antigas.',
+          question: 'Vocês compram equipamentos parados?',
+          answer:
+            'Sim, como apoio ao serviço. Compramos notebooks, celulares e outros equipamentos parados ou com defeito para recuperar peças em bom estado.',
         },
         {
-          question: 'Como vender meu equipamento ou minha peça parada?',
-          answer: 'Fale com a gente pelo Instagram ou por e-mail e conte qual equipamento ou peça você tem parado.',
+          question: 'Como pedir um orçamento ou falar sobre um conserto?',
+          answer:
+            'Fale com a gente pelo Instagram ou por e-mail e conte qual é o equipamento e qual problema ele apresenta.',
         },
         {
-          question: 'O que acontece com a peça depois da compra?',
-          answer: 'Elas são testadas, desmontadas quando necessário e transformadas em novos projetos, como sistemas de manufatura circular ou esculturas funcionais.',
+          question: 'O que acontece com as peças reaproveitadas?',
+          answer:
+            'Peças em bom estado são testadas e usadas em reparos e projetos. O que não tem mais uso é separado para descarte adequado.',
         },
         {
-          question: 'Qual o nível técnico dos projetos?',
-          answer: 'Trabalhamos com software, configuração e adaptação, além de solda básica.',
-        }
+          question: 'Vocês trabalham com robótica e eletrônica?',
+          answer:
+            'Sim, como conteúdo e experimentação, sempre como apoio ao conserto e à manutenção. Não é o foco principal do serviço.',
+        },
       ],
       contactTitle: 'Dúvidas?',
       contactText: 'Fale com a gente.',
