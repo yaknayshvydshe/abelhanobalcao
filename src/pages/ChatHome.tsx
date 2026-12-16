@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Honeycomb } from '@/components/Honeycomb'
 import { VoiceConsent } from '@/components/VoiceConsent'
 import { useVoiceAgent } from '@/hooks/useVoiceAgent'
@@ -44,7 +45,7 @@ function SendIcon() {
 
 function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
@@ -54,7 +55,7 @@ function InstagramIcon() {
 
 function MailIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
       <rect x="3" y="5" width="18" height="14" rx="2.5" />
       <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -186,12 +187,9 @@ function RevealSection({ id, labelledBy, className, children }: RevealSectionPro
   )
 }
 
-function SectionHeader({ index, id, title }: { index: string; id: string; title: string }) {
+function SectionHeader({ id, title }: { id: string; title: string }) {
   return (
     <header className="upcycling-section-head">
-      <span className="upcycling-index" aria-hidden="true">
-        {index}
-      </span>
       <h2 className="upcycling-section-title" id={id}>
         {title}
       </h2>
@@ -222,9 +220,11 @@ function LoopIcon() {
 
 type ChatHomeProps = {
   onOpenLegal: () => void
+  composerSlot: HTMLElement | null
+  onActiveChange: (active: boolean) => void
 }
 
-export function ChatHome({ onOpenLegal }: ChatHomeProps) {
+export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHomeProps) {
   const copy = t.site.chat
   const upcycling = copy.upcycling
   const instagramUrl = contactLinks.instagram.trim()
@@ -238,14 +238,23 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
   const [showVoiceConsent, setShowVoiceConsent] = useState(false)
   const threadRef = useRef<HTMLDivElement>(null)
   const voice = useVoiceAgent(t.locale)
+  const active = messages.length > 0 || sending
 
   useEffect(() => {
+    onActiveChange(active)
+  }, [active, onActiveChange])
+
+  useEffect(() => {
+    if (!active) return
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    threadRef.current?.scrollTo({
-      top: threadRef.current.scrollHeight,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    })
-  }, [messages, sending])
+    const thread = threadRef.current
+    const target = thread?.lastElementChild
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'end' })
+    } else {
+      thread?.scrollTo({ top: thread.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' })
+    }
+  }, [messages, sending, active])
 
   const sendText = async (raw: string) => {
     const text = raw.trim()
@@ -305,7 +314,45 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
               ? copy.voiceError
               : copy.voiceListening
 
-  const active = messages.length > 0 || sending
+  const composer = (
+    <div className={`chat__footer${active ? ' is-active' : ''}`}>
+      <form className="composer" onSubmit={submit} aria-busy={sending}>
+        <input
+          className="composer__input"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder={copy.placeholder}
+          aria-label={copy.placeholder}
+          autoComplete="off"
+          autoCapitalize="sentences"
+          enterKeyHint="send"
+          inputMode="text"
+          maxLength={4000}
+        />
+        <div className="composer__bar">
+          <div className="composer__actions">
+            <button
+              type="button"
+              className="iconbtn composer__voice"
+              onClick={() => setShowVoiceConsent(true)}
+              aria-label={copy.voice}
+              title={copy.voice}
+            >
+              <VoiceIcon />
+            </button>
+            <button
+              type="submit"
+              className="iconbtn iconbtn--solid"
+              disabled={!input.trim() || sending}
+              aria-label={copy.send}
+            >
+              <SendIcon />
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  )
 
   return (
     <section
@@ -377,7 +424,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             </section>
 
             <RevealSection id="pecas" labelledBy="pecas-title" className="upcycling-section--pieces">
-              <SectionHeader index="01" id="pecas-title" title={upcycling.piecesTitle} />
+              <SectionHeader id="pecas-title" title={upcycling.piecesTitle} />
               <ul className="upcycling-pieces">
                 {upcycling.pieces.map((item) => (
                   <li className="upcycling-piece" key={item}>
@@ -389,7 +436,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
 
             <RevealSection id="servico" labelledBy="servico-title" className="upcycling-section--service">
               <div className="upcycling-split">
-                <SectionHeader index="02" id="servico-title" title={upcycling.serviceTitle} />
+                <SectionHeader id="servico-title" title={upcycling.serviceTitle} />
                 <p className="upcycling-statement">{upcycling.service}</p>
               </div>
             </RevealSection>
@@ -397,7 +444,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             <RevealSection id="conceito" labelledBy="conceito-title" className="upcycling-section--concept">
               <div className="upcycling-concept">
                 <div className="upcycling-concept__body">
-                  <SectionHeader index="03" id="conceito-title" title={upcycling.conceptTitle} />
+                  <SectionHeader id="conceito-title" title={upcycling.conceptTitle} />
                   <p className="upcycling-body">{upcycling.concept}</p>
                 </div>
                 <div className="upcycling-loop" aria-hidden="true">
@@ -407,7 +454,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             </RevealSection>
 
             <RevealSection id="vantagens" labelledBy="vantagens-title" className="upcycling-section--advantages">
-              <SectionHeader index="04" id="vantagens-title" title={upcycling.advantagesTitle} />
+              <SectionHeader id="vantagens-title" title={upcycling.advantagesTitle} />
               <div className="upcycling-advantages">
                 {upcycling.advantages.map((item, index) => (
                   <article className="upcycling-advantage" key={item}>
@@ -421,7 +468,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             </RevealSection>
 
             <RevealSection id="perguntas" labelledBy="perguntas-title" className="upcycling-section--faq">
-              <SectionHeader index="05" id="perguntas-title" title={upcycling.faqTitle} />
+              <SectionHeader id="perguntas-title" title={upcycling.faqTitle} />
               <dl className="upcycling-faq">
                 {upcycling.faq.map((item, index) => (
                   <div className="upcycling-faq__item" key={item.question}>
@@ -438,7 +485,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             <RevealSection id="duvidas" labelledBy="duvidas-title" className="upcycling-section--contact">
               <div className="upcycling-contact">
                 <div className="upcycling-contact__copy">
-                  <SectionHeader index="06" id="duvidas-title" title={upcycling.contactTitle} />
+                  <SectionHeader id="duvidas-title" title={upcycling.contactTitle} />
                   <p className="upcycling-contact__text">{upcycling.contactText}</p>
                 </div>
                 <div className="upcycling-contact__actions">
@@ -447,13 +494,18 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
                     href={instagramUrl}
                     target="_blank"
                     rel="noreferrer noopener"
+                    aria-label={upcycling.instagramLabel}
+                    title={upcycling.instagramLabel}
                   >
                     <InstagramIcon />
-                    <span>{upcycling.instagramLabel}</span>
                   </a>
-                  <a className="upcycling-contact-btn" href={emailUrl}>
+                  <a
+                    className="upcycling-contact-btn"
+                    href={emailUrl}
+                    aria-label={upcycling.emailLabel}
+                    title={upcycling.emailLabel}
+                  >
                     <MailIcon />
-                    <span>{upcycling.emailLabel}</span>
                   </a>
                 </div>
               </div>
@@ -462,43 +514,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
         )}
       </div>
 
-      <div className="chat__footer">
-        <form className="composer" onSubmit={submit} aria-busy={sending}>
-          <input
-            className="composer__input"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            placeholder={copy.placeholder}
-            aria-label={copy.placeholder}
-            autoComplete="off"
-            autoCapitalize="sentences"
-            enterKeyHint="send"
-            inputMode="text"
-            maxLength={4000}
-          />
-          <div className="composer__bar">
-            <div className="composer__actions">
-              <button
-                type="button"
-                className="iconbtn composer__voice"
-                onClick={() => setShowVoiceConsent(true)}
-                aria-label={copy.voice}
-                title={copy.voice}
-              >
-                <VoiceIcon />
-              </button>
-              <button
-                type="submit"
-                className="iconbtn iconbtn--solid"
-                disabled={!input.trim() || sending}
-                aria-label={copy.send}
-              >
-                <SendIcon />
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
+      {composerSlot ? createPortal(composer, composerSlot) : null}
 
       <VoiceConsent
         open={showVoiceConsent}

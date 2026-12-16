@@ -18,6 +18,12 @@
 }
 
 .consent__panel {
+  --ink: #edeae4;
+  --muted: #a5a29d;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #fedd24;
+  --bg: #0a0a0b;
+  --panel: #121214;
   position: relative;
   display: grid;
   gap: 0.8rem;
@@ -25,6 +31,7 @@
   padding: 1.15rem;
   border: 1px solid var(--glass-border);
   border-radius: 20px;
+  color: var(--ink);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
     var(--glass-bg-strong);

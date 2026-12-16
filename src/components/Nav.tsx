@@ -34,7 +34,10 @@ export function Nav() {
       <header className={`nav${hidden ? ' is-hidden' : ''}`}>
         <div className="nav__inner">
           <a className="nav__brand" href={`/${t.locale}/`} aria-label={t.nav.home}>
-            <img className="nav__mark" src="/abelha.svg" alt="" />
+            <span className="nav__chip">
+              <img className="nav__mark" src="/abelha.svg" alt="" />
+            </span>
+            <span className="nav__name">Abelha no Balcão</span>
           </a>
 
           <div className="nav__bar">

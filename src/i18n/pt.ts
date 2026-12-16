@@ -15,6 +15,8 @@ export const pt: Dict = {
   footer: {
     links: 'Navegação do rodapé',
     license: 'Termos de uso',
+    nav: 'Navegação',
+    contact: 'Contato',
   },
   site: sitePt,
 }

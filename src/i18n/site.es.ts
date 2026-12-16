@@ -50,7 +50,7 @@ export const siteEs: SiteCopy = {
         }
       ],
       contactTitle: '¿Dudas?',
-      contactText: '¿Tienes dudas? Habla con nosotros.',
+      contactText: 'Habla con nosotros.',
       instagramLabel: 'Instagram',
       emailLabel: 'Correo',
     },

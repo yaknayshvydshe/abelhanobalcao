@@ -85,6 +85,8 @@ class LegalBoundary extends Component<LegalBoundaryProps, { failed: boolean }> {
 
 export default function App() {
   const [legalOpen, setLegalOpen] = useState(false)
+  const [composerSlot, setComposerSlot] = useState<HTMLDivElement | null>(null)
+  const [chatActive, setChatActive] = useState(false)
   const openLegal = () => setLegalOpen(true)
 
   return (
@@ -96,10 +98,18 @@ export default function App() {
       <Nav />
 
       <main id="conteudo">
-        <ChatHome onOpenLegal={openLegal} />
+        <ChatHome
+          onOpenLegal={openLegal}
+          composerSlot={composerSlot}
+          onActiveChange={setChatActive}
+        />
       </main>
 
-      <Footer onOpenLegal={openLegal} />
+      <Footer
+        onOpenLegal={openLegal}
+        chatSlotRef={setComposerSlot}
+        chatActive={chatActive}
+      />
       {legalOpen && (
         <LegalBoundary locale={t.locale} onClose={() => setLegalOpen(false)}>
           <Suspense fallback={null}>
