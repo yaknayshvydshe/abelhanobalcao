@@ -2,10 +2,57 @@ import type { SiteCopy } from './types'
 
 export const sitePt: SiteCopy = {
   chat: {
-    title: 'Abelha no Balcão: assistente de IA por texto e voz',
-    intro: 'Pergunte o que quiser',
-    about:
-      'Assistente de IA que responde por texto e voz, pesquisa na web citando fontes, compara preços e mostra lugares próximos em um mapa.',
+    upcycling: {
+      heroTitle: 'Upcycling de eletrônicos',
+      heroTagline: 'Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
+      piecesTitle: 'Peças que reaproveitamos',
+      pieces: ["Notebooks","iPhones","motores","microcontroladores","carcaças","controles remotos","sensores","impressoras antigas"],
+      serviceTitle: 'Sobre o serviço',
+      service:
+        'Upcycling de eletrônicos: reaproveitar equipamentos descartados ou parados em vez de enviá-los ao lixo.',
+      conceptTitle: 'Conceito',
+      concept:
+        'Upcycling é reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo. Na tecnologia, esse processo reduz o descarte global de resíduos como celulares e laptops.',
+      advantagesTitle: 'Vantagens',
+      advantages: [
+        'Contenção de gastos e desperdícios, evitando que equipamentos antigos ainda úteis sejam descartados.',
+        'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
+        'Redução de resíduos enviados a aterros.',
+        'Geração de renda e oportunidades, com itens em bom estado vendidos a preço acessível.',
+      ],
+      faqTitle: 'Perguntas e respostas',
+      faq: [
+        {
+          question: 'O que é upcycling de eletrônicos?',
+          answer: 'É reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo.',
+        },
+        {
+          question: 'Vocês compram sucata eletrônica?',
+          answer: 'Sim. Compramos sucata eletrônica, lixo eletrônico e peças descartadas para reaproveitar.',
+        },
+        {
+          question: 'Quais equipamentos vocês compram?',
+          answer: 'O foco principal hoje são notebooks e iPhones parados. Também compramos motores, microcontroladores, carcaças, controles remotos, sensores e, em alguns casos, impressoras antigas.',
+        },
+        {
+          question: 'Como vender meu equipamento ou minha peça parada?',
+          answer: 'Fale com a gente pelo Instagram ou por e-mail e conte qual equipamento ou peça você tem parado.',
+        },
+        {
+          question: 'O que acontece com a peça depois da compra?',
+          answer: 'Elas são testadas, desmontadas quando necessário e transformadas em novos projetos, como sistemas de manufatura circular ou esculturas funcionais.',
+        },
+        {
+          question: 'Qual o nível técnico dos projetos?',
+          answer: 'Trabalhamos com software, configuração e adaptação, além de solda básica.',
+        }
+      ],
+      contactTitle: 'Dúvidas?',
+      contactText: 'Tem dúvidas? Fale com a gente.',
+      instagramLabel: 'Instagram',
+      emailLabel: 'E-mail',
+      pendingLink: 'Endereço pendente',
+    },
     placeholder: 'Escreva sua pergunta…',
     send: 'Enviar',
     voice: 'Falar',

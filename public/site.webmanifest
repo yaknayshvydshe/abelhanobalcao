@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Assistente de IA por texto e voz: pesquisa na web com fontes, compara preços e encontra lugares próximos.",
+  "description": "Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",

@@ -5,14 +5,14 @@ type PageMeta = { title: string; description: string }
 export const pageMeta: { home: Record<Locale, PageMeta> } = {
   home: {
     pt: {
-      title: 'Abelha no Balcão | Assistente de IA com voz e busca na web',
+      title: 'Abelha no Balcão | Upcycling de eletrônicos',
       description:
-        'Converse por texto ou voz com a Abelha no Balcão: IA que pesquisa na web, cita fontes, mostra lugares próximos e compara preços. Pergunte agora.',
+        'Upcycling de eletrônicos no Abelha no Balcão: compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
     },
     es: {
-      title: 'Abelha no Balcão | Asistente de IA con voz y búsqueda web',
+      title: 'Abelha no Balcão | Upcycling de electrónicos',
       description:
-        'Habla o escribe con Abelha no Balcão: una IA que busca en la web, cita fuentes, muestra lugares cercanos y compara precios. Empieza ahora.',
+        'Upcycling de electrónicos en Abelha no Balcão: compramos chatarra electrónica, portátiles e iPhones parados para darles una nueva vida.',
     },
   },
 }

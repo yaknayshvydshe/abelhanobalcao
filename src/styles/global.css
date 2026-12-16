@@ -760,14 +760,6 @@ dl {
   padding-block: 2rem;
 }
 
-.chat__title {
-  font-size: clamp(1.9rem, 1.1rem + 3.2vw, 3.2rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  text-align: center;
-  text-wrap: balance;
-}
-
 .composer {
   width: min(820px, 100%);
   display: grid;
