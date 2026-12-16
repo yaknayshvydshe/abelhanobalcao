@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Upcycling de eletrônicos: reaproveitamento de notebooks antigos, iPhones e reparos básicos.",
+  "description": "Reaproveitamos sucata, lixo eletrônico e peças descartadas em upcycling de eletrônicos.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",

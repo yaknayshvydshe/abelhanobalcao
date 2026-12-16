@@ -3,7 +3,13 @@ import type { SiteCopy } from './types'
 export const sitePt: SiteCopy = {
   chat: {
     upcycling: {
-      title: 'Upcycling de eletrônicos',
+      heroTitle: 'Abelha no Balcão',
+      heroTagline: 'Reaproveitamos sucata, lixo eletrônico e peças descartadas.',
+      piecesTitle: 'Peças que reaproveitamos',
+      pieces: ["Notebooks","iPhones","motores","microcontroladores","carcaças","controles remotos","sensores","impressoras antigas"],
+      serviceTitle: 'Sobre o serviço',
+      service:
+        'Upcycling de eletrônicos: reaproveitar equipamentos descartados ou parados em vez de enviá-los ao lixo.',
       conceptTitle: 'Conceito',
       concept:
         'Upcycling é reaproveitar equipamentos eletrônicos descartados ou parados, transformando-os em algo útil em vez de enviá-los ao lixo. Na tecnologia, esse processo reduz o descarte global de resíduos como celulares e laptops.',
@@ -14,12 +20,34 @@ export const sitePt: SiteCopy = {
         'Redução de resíduos enviados a aterros.',
         'Geração de renda e oportunidades, com itens em bom estado vendidos a preço acessível.',
       ],
-      examplesTitle: 'Exemplos de reaproveitamento no Abelha no Balcão',
-      examples: [
-        'Notebooks antigos e parados, com foco em software, configuração e adaptação.',
-        'iPhones antigos, dando prioridade à marca Apple.',
-        'Reparos básicos de hardware, incluindo solda simples, quando possível.',
+      faqTitle: 'Perguntas e respostas',
+      faq: [
+        {
+          question: 'O que a Abelha no Balcão reaproveita?',
+          answer: 'Reaproveitamos sucata, lixo eletrônico e peças descartadas, como motores, microcontroladores, carcaças, controles remotos, sensores e, em alguns casos, impressoras antigas.',
+        },
+        {
+          question: 'Vocês fazem só reaproveitamento de notebooks e celulares?',
+          answer: 'Hoje o foco principal são notebooks e iPhones, mas também trabalhamos com outras peças e componentes que ainda podem ter uso.',
+        },
+        {
+          question: 'O que acontece com essas peças depois de recolhidas?',
+          answer: 'Elas são testadas, desmontadas quando necessário e transformadas em novos projetos, como sistemas de manufatura circular ou esculturas funcionais.',
+        },
+        {
+          question: 'Qual o nível técnico dos projetos?',
+          answer: 'Trabalhamos com software, configuração e adaptação, além de solda básica.',
+        },
+        {
+          question: 'Como posso contribuir?',
+          answer: 'Você pode nos enviar equipamentos ou peças parados, a partir de Cafelândia, no Paraná, ou acompanhar os projetos pelo site.',
+        }
       ],
+      contactTitle: 'Dúvidas?',
+      contactText: 'Tem dúvidas? Fale com a gente.',
+      instagramLabel: 'Instagram',
+      emailLabel: 'E-mail',
+      pendingLink: 'Endereço pendente',
     },
     placeholder: 'Escreva sua pergunta…',
     send: 'Enviar',

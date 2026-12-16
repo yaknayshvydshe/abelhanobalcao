@@ -11,6 +11,7 @@ import {
 } from '@/lib/agent'
 import { looksLikeNearby } from '@/lib/nearby-intent'
 import { looksLikeSearch } from '@/lib/search-intent'
+import { contactLinks } from '@/data/contact'
 import { playSearchSfx } from '@/lib/sfx'
 import { t } from '@/i18n'
 import '@/styles/agent.css'
@@ -37,6 +38,25 @@ function SendIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -130,6 +150,9 @@ type ChatHomeProps = {
 export function ChatHome({ onOpenLegal }: ChatHomeProps) {
   const copy = t.site.chat
   const upcycling = copy.upcycling
+  const instagramHref = contactLinks.instagram.trim()
+  const emailHref = contactLinks.email.trim()
+  const emailUrl = emailHref ? (emailHref.startsWith('mailto:') ? emailHref : `mailto:${emailHref}`) : ''
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -216,7 +239,7 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
         {active ? (
           <>
             <h1 className="sr-only" id="chat-title">
-              {upcycling.title}
+              {upcycling.heroTitle}
             </h1>
             <div
               className="chat__thread"
@@ -257,14 +280,31 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
         ) : (
           <div className="chat__hero">
             <section className="chat__upcycling" aria-labelledby="chat-title">
-              <h1 className="chat__upcycling-title" id="chat-title">
-                {upcycling.title}
-              </h1>
+              <header className="chat__upcycling-head">
+                <h1 className="chat__upcycling-title" id="chat-title">
+                  {upcycling.heroTitle}
+                </h1>
+                <p className="chat__upcycling-lead">{upcycling.heroTagline}</p>
+              </header>
               <div className="chat__upcycling-section">
-                <h2 className="chat__upcycling-subtitle">{upcycling.conceptTitle}</h2>
-                <p className="chat__upcycling-text">{upcycling.concept}</p>
+                <h2 className="chat__upcycling-subtitle">{upcycling.piecesTitle}</h2>
+                <ul className="chat__pieces">
+                  {upcycling.pieces.map((item) => (
+                    <li className="chat__piece" key={item}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="chat__upcycling-section">
+                <h2 className="chat__upcycling-subtitle">{upcycling.serviceTitle}</h2>
+                <p className="chat__upcycling-text">{upcycling.service}</p>
               </div>
               <div className="chat__upcycling-grid">
+                <div className="chat__upcycling-section">
+                  <h2 className="chat__upcycling-subtitle">{upcycling.conceptTitle}</h2>
+                  <p className="chat__upcycling-text">{upcycling.concept}</p>
+                </div>
                 <div className="chat__upcycling-section">
                   <h2 className="chat__upcycling-subtitle">{upcycling.advantagesTitle}</h2>
                   <ul className="chat__upcycling-list">
@@ -273,13 +313,58 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
                     ))}
                   </ul>
                 </div>
-                <div className="chat__upcycling-section">
-                  <h2 className="chat__upcycling-subtitle">{upcycling.examplesTitle}</h2>
-                  <ul className="chat__upcycling-list">
-                    {upcycling.examples.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+              </div>
+              <div className="chat__upcycling-section">
+                <h2 className="chat__upcycling-subtitle">{upcycling.faqTitle}</h2>
+                <dl className="chat__faq">
+                  {upcycling.faq.map((item) => (
+                    <div className="chat__faq-item" key={item.question}>
+                      <dt className="chat__faq-question">{item.question}</dt>
+                      <dd className="chat__faq-answer">{item.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="chat__upcycling-section chat__contact">
+                <h2 className="chat__upcycling-subtitle">{upcycling.contactTitle}</h2>
+                <p className="chat__upcycling-text">{upcycling.contactText}</p>
+                <div className="chat__contact-actions">
+                  {instagramHref ? (
+                    <a className="chat__contact-btn" href={instagramHref} target="_blank" rel="noreferrer noopener">
+                      <InstagramIcon />
+                      <span>{upcycling.instagramLabel}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className="chat__contact-btn"
+                      disabled
+                      data-pending-link="instagram"
+                      title={upcycling.pendingLink}
+                      aria-label={`${upcycling.instagramLabel} — ${upcycling.pendingLink}`}
+                    >
+                      <InstagramIcon />
+                      <span>{upcycling.instagramLabel}</span>
+                    </button>
+                  )}
+                  {emailUrl ? (
+                    <a className="chat__contact-btn" href={emailUrl}>
+                      <MailIcon />
+                      <span>{upcycling.emailLabel}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className="chat__contact-btn"
+                      disabled
+                      data-pending-link="email"
+                      title={upcycling.pendingLink}
+                      aria-label={`${upcycling.emailLabel} — ${upcycling.pendingLink}`}
+                    >
+                      <MailIcon />
+                      <span>{upcycling.emailLabel}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </section>

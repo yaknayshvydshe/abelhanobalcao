@@ -1,15 +1,25 @@
-﻿export type Locale = 'pt' | 'es'
+export type Locale = 'pt' | 'es'
 
 export type SiteCopy = {
   readonly chat: {
     readonly upcycling: {
-      readonly title: string
+      readonly heroTitle: string
+      readonly heroTagline: string
+      readonly piecesTitle: string
+      readonly pieces: readonly string[]
+      readonly serviceTitle: string
+      readonly service: string
       readonly conceptTitle: string
       readonly concept: string
       readonly advantagesTitle: string
       readonly advantages: readonly string[]
-      readonly examplesTitle: string
-      readonly examples: readonly string[]
+      readonly faqTitle: string
+      readonly faq: readonly { readonly question: string; readonly answer: string }[]
+      readonly contactTitle: string
+      readonly contactText: string
+      readonly instagramLabel: string
+      readonly emailLabel: string
+      readonly pendingLink: string
     }
     readonly placeholder: string
     readonly send: string
