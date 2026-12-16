@@ -143,6 +143,83 @@ function MessageText({ text, ascii }: { text: string; ascii?: boolean }) {
   return <p>{nodes}</p>
 }
 
+type RevealSectionProps = {
+  id: string
+  labelledBy: string
+  className?: string
+  children: ReactNode
+}
+
+function RevealSection({ id, labelledBy, className, children }: RevealSectionProps) {
+  const ref = useRef<HTMLElement>(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setVisible(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) setVisible(entry.isIntersecting)
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <section
+      ref={ref}
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`upcycling-section upcycling-reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
+    >
+      <div className="upcycling-container">{children}</div>
+    </section>
+  )
+}
+
+function SectionHeader({ index, id, title }: { index: string; id: string; title: string }) {
+  return (
+    <header className="upcycling-section-head">
+      <span className="upcycling-index" aria-hidden="true">
+        {index}
+      </span>
+      <h2 className="upcycling-section-title" id={id}>
+        {title}
+      </h2>
+    </header>
+  )
+}
+
+function LoopIcon() {
+  return (
+    <svg
+      className="upcycling-loop__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8" />
+      <path d="M20 3v5h-5" />
+      <path d="M20 12a8 8 0 0 1-13.66 5.66L4 16" />
+      <path d="M4 21v-5h5" />
+    </svg>
+  )
+}
+
 type ChatHomeProps = {
   onOpenLegal: () => void
 }
@@ -150,9 +227,9 @@ type ChatHomeProps = {
 export function ChatHome({ onOpenLegal }: ChatHomeProps) {
   const copy = t.site.chat
   const upcycling = copy.upcycling
-  const instagramHref = contactLinks.instagram.trim()
+  const instagramUrl = contactLinks.instagram.trim()
   const emailHref = contactLinks.email.trim()
-  const emailUrl = emailHref ? (emailHref.startsWith('mailto:') ? emailHref : `mailto:${emailHref}`) : ''
+  const emailUrl = emailHref.startsWith('mailto:') ? emailHref : `mailto:${emailHref}`
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -231,7 +308,10 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
   const active = messages.length > 0 || sending
 
   return (
-    <section className={`chat chat--agent${active ? ' is-active' : ''}`} aria-labelledby="chat-title">
+    <section
+      className={`chat chat--agent${active ? ' is-active' : ' chat--landing'}`}
+      aria-labelledby="chat-title"
+    >
       <Honeycomb className="chat__mesh" />
       <div className="chat__glow" aria-hidden="true" />
 
@@ -278,96 +358,106 @@ export function ChatHome({ onOpenLegal }: ChatHomeProps) {
             </div>
           </>
         ) : (
-          <div className="chat__hero">
-            <section className="chat__upcycling" aria-labelledby="chat-title">
-              <header className="chat__upcycling-head">
-                <h1 className="chat__upcycling-title" id="chat-title">
+          <div className="upcycling-page">
+            <section className="upcycling-hero" aria-labelledby="chat-title">
+              <div className="upcycling-container upcycling-hero__inner">
+                <p className="upcycling-kicker">
+                  <span className="upcycling-kicker-dot" aria-hidden="true" />
+                  {upcycling.heroKicker}
+                </p>
+                <h1 className="upcycling-hero__title" id="chat-title">
                   {upcycling.heroTitle}
                 </h1>
-                <p className="chat__upcycling-lead">{upcycling.heroTagline}</p>
-              </header>
-              <div className="chat__upcycling-section">
-                <h2 className="chat__upcycling-subtitle">{upcycling.piecesTitle}</h2>
-                <ul className="chat__pieces">
-                  {upcycling.pieces.map((item) => (
-                    <li className="chat__piece" key={item}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="chat__upcycling-section">
-                <h2 className="chat__upcycling-subtitle">{upcycling.serviceTitle}</h2>
-                <p className="chat__upcycling-text">{upcycling.service}</p>
-              </div>
-              <div className="chat__upcycling-grid">
-                <div className="chat__upcycling-section">
-                  <h2 className="chat__upcycling-subtitle">{upcycling.conceptTitle}</h2>
-                  <p className="chat__upcycling-text">{upcycling.concept}</p>
-                </div>
-                <div className="chat__upcycling-section">
-                  <h2 className="chat__upcycling-subtitle">{upcycling.advantagesTitle}</h2>
-                  <ul className="chat__upcycling-list">
-                    {upcycling.advantages.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="chat__upcycling-section">
-                <h2 className="chat__upcycling-subtitle">{upcycling.faqTitle}</h2>
-                <dl className="chat__faq">
-                  {upcycling.faq.map((item) => (
-                    <div className="chat__faq-item" key={item.question}>
-                      <dt className="chat__faq-question">{item.question}</dt>
-                      <dd className="chat__faq-answer">{item.answer}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="chat__upcycling-section chat__contact">
-                <h2 className="chat__upcycling-subtitle">{upcycling.contactTitle}</h2>
-                <p className="chat__upcycling-text">{upcycling.contactText}</p>
-                <div className="chat__contact-actions">
-                  {instagramHref ? (
-                    <a className="chat__contact-btn" href={instagramHref} target="_blank" rel="noreferrer noopener">
-                      <InstagramIcon />
-                      <span>{upcycling.instagramLabel}</span>
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      className="chat__contact-btn"
-                      disabled
-                      data-pending-link="instagram"
-                      title={upcycling.pendingLink}
-                      aria-label={`${upcycling.instagramLabel} — ${upcycling.pendingLink}`}
-                    >
-                      <InstagramIcon />
-                      <span>{upcycling.instagramLabel}</span>
-                    </button>
-                  )}
-                  {emailUrl ? (
-                    <a className="chat__contact-btn" href={emailUrl}>
-                      <MailIcon />
-                      <span>{upcycling.emailLabel}</span>
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      className="chat__contact-btn"
-                      disabled
-                      data-pending-link="email"
-                      title={upcycling.pendingLink}
-                      aria-label={`${upcycling.emailLabel} — ${upcycling.pendingLink}`}
-                    >
-                      <MailIcon />
-                      <span>{upcycling.emailLabel}</span>
-                    </button>
-                  )}
-                </div>
+                <p className="upcycling-hero__lead">{upcycling.heroTagline}</p>
+                <a className="upcycling-hero__cta" href="#pecas">
+                  <span>{upcycling.heroCta}</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </section>
+
+            <RevealSection id="pecas" labelledBy="pecas-title" className="upcycling-section--pieces">
+              <SectionHeader index="01" id="pecas-title" title={upcycling.piecesTitle} />
+              <ul className="upcycling-pieces">
+                {upcycling.pieces.map((item) => (
+                  <li className="upcycling-piece" key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </RevealSection>
+
+            <RevealSection id="servico" labelledBy="servico-title" className="upcycling-section--service">
+              <div className="upcycling-split">
+                <SectionHeader index="02" id="servico-title" title={upcycling.serviceTitle} />
+                <p className="upcycling-statement">{upcycling.service}</p>
+              </div>
+            </RevealSection>
+
+            <RevealSection id="conceito" labelledBy="conceito-title" className="upcycling-section--concept">
+              <div className="upcycling-concept">
+                <div className="upcycling-concept__body">
+                  <SectionHeader index="03" id="conceito-title" title={upcycling.conceptTitle} />
+                  <p className="upcycling-body">{upcycling.concept}</p>
+                </div>
+                <div className="upcycling-loop" aria-hidden="true">
+                  <LoopIcon />
+                </div>
+              </div>
+            </RevealSection>
+
+            <RevealSection id="vantagens" labelledBy="vantagens-title" className="upcycling-section--advantages">
+              <SectionHeader index="04" id="vantagens-title" title={upcycling.advantagesTitle} />
+              <div className="upcycling-advantages">
+                {upcycling.advantages.map((item, index) => (
+                  <article className="upcycling-advantage" key={item}>
+                    <span className="upcycling-advantage__number" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <p>{item}</p>
+                  </article>
+                ))}
+              </div>
+            </RevealSection>
+
+            <RevealSection id="perguntas" labelledBy="perguntas-title" className="upcycling-section--faq">
+              <SectionHeader index="05" id="perguntas-title" title={upcycling.faqTitle} />
+              <dl className="upcycling-faq">
+                {upcycling.faq.map((item, index) => (
+                  <div className="upcycling-faq__item" key={item.question}>
+                    <dt className="upcycling-faq__question">
+                      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}.</span>
+                      {item.question}
+                    </dt>
+                    <dd className="upcycling-faq__answer">{item.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </RevealSection>
+
+            <RevealSection id="duvidas" labelledBy="duvidas-title" className="upcycling-section--contact">
+              <div className="upcycling-contact">
+                <div className="upcycling-contact__copy">
+                  <SectionHeader index="06" id="duvidas-title" title={upcycling.contactTitle} />
+                  <p className="upcycling-contact__text">{upcycling.contactText}</p>
+                </div>
+                <div className="upcycling-contact__actions">
+                  <a
+                    className="upcycling-contact-btn upcycling-contact-btn--primary"
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <InstagramIcon />
+                    <span>{upcycling.instagramLabel}</span>
+                  </a>
+                  <a className="upcycling-contact-btn" href={emailUrl}>
+                    <MailIcon />
+                    <span>{upcycling.emailLabel}</span>
+                  </a>
+                </div>
+              </div>
+            </RevealSection>
           </div>
         )}
       </div>

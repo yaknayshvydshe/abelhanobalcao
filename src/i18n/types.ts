@@ -3,8 +3,10 @@ export type Locale = 'pt' | 'es'
 export type SiteCopy = {
   readonly chat: {
     readonly upcycling: {
+      readonly heroKicker: string
       readonly heroTitle: string
       readonly heroTagline: string
+      readonly heroCta: string
       readonly piecesTitle: string
       readonly pieces: readonly string[]
       readonly serviceTitle: string
@@ -19,7 +21,6 @@ export type SiteCopy = {
       readonly contactText: string
       readonly instagramLabel: string
       readonly emailLabel: string
-      readonly pendingLink: string
     }
     readonly placeholder: string
     readonly send: string
