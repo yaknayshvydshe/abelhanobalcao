@@ -5,14 +5,14 @@ type PageMeta = { title: string; description: string }
 export const pageMeta: { home: Record<Locale, PageMeta> } = {
   home: {
     pt: {
-      title: 'Abelha no Balcão | Upcycling de eletrônicos',
+      title: 'Abelha no Balcão | Conserto de hardware e celulares',
       description:
-        'Upcycling de eletrônicos no Abelha no Balcão: compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.',
+        'Conserto e manutenção de hardware e celulares: notebooks, iPhones, impressoras antigas e componentes, com reaproveitamento de peças em bom estado.',
     },
     es: {
-      title: 'Abelha no Balcão | Upcycling de electrónicos',
+      title: 'Abelha no Balcão | Reparación de hardware y celulares',
       description:
-        'Upcycling de electrónicos en Abelha no Balcão: compramos chatarra electrónica, portátiles e iPhones parados para darles una nueva vida.',
+        'Reparación y mantenimiento de hardware y celulares: portátiles, iPhones, impresoras antiguas y componentes, con reutilización de piezas en buen estado.',
     },
   },
 }

@@ -35,9 +35,8 @@ export function Nav() {
         <div className="nav__inner">
           <a className="nav__brand" href={`/${t.locale}/`} aria-label={t.nav.home}>
             <span className="nav__chip">
-              <img className="nav__mark" src="/abelha.svg" alt="" />
+              <img className="nav__mark" src="/abelha.svg" alt="" width={24} height={22} />
             </span>
-            <span className="nav__name">Abelha no Balcão</span>
           </a>
 
           <div className="nav__bar">

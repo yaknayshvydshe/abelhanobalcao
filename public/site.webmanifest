@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Compramos sucata eletrônica, notebooks e iPhones parados para dar a eles uma nova vida.",
+  "description": "Conserto e manutenção de hardware e celulares, com reaproveitamento de peças em bom estado.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",

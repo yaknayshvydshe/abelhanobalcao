@@ -408,10 +408,6 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
           <div className="upcycling-page">
             <section className="upcycling-hero" aria-labelledby="chat-title">
               <div className="upcycling-container upcycling-hero__inner">
-                <p className="upcycling-kicker">
-                  <span className="upcycling-kicker-dot" aria-hidden="true" />
-                  {upcycling.heroKicker}
-                </p>
                 <h1 className="upcycling-hero__title" id="chat-title">
                   {upcycling.heroTitle}
                 </h1>
@@ -427,8 +423,17 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
               <SectionHeader id="pecas-title" title={upcycling.piecesTitle} />
               <ul className="upcycling-pieces">
                 {upcycling.pieces.map((item) => (
-                  <li className="upcycling-piece" key={item}>
-                    {item}
+                  <li className="upcycling-piece" key={item.label}>
+                    <img
+                      className="upcycling-piece__img"
+                      src={item.src}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="upcycling-piece__label">{item.label}</span>
                   </li>
                 ))}
               </ul>
@@ -457,11 +462,22 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
               <SectionHeader id="vantagens-title" title={upcycling.advantagesTitle} />
               <div className="upcycling-advantages">
                 {upcycling.advantages.map((item, index) => (
-                  <article className="upcycling-advantage" key={item}>
-                    <span className="upcycling-advantage__number" aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <p>{item}</p>
+                  <article className="upcycling-advantage" key={item.text}>
+                    <img
+                      className="upcycling-advantage__img"
+                      src={item.src}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="upcycling-advantage__body">
+                      <span className="upcycling-advantage__number" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <p>{item.text}</p>
+                    </div>
                   </article>
                 ))}
               </div>

@@ -14,9 +14,11 @@ export const es: Dict = {
   },
   footer: {
     links: 'Navegación del pie',
-    license: 'Términos de uso',
+    license: 'Términos y licencia · última actualización: 14 de diciembre de 2026',
     nav: 'Navegación',
     contact: 'Contacto',
+    tagline: 'Reparar es cuidar del planeta.',
+    repo: 'Abrir el proyecto en GitHub',
   },
   site: siteEs,
 }

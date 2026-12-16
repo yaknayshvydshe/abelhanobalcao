@@ -14,9 +14,11 @@ export const pt: Dict = {
   },
   footer: {
     links: 'Navegação do rodapé',
-    license: 'Termos de uso',
+    license: 'Termos e licença · última atualização: 14 de dezembro de 2026',
     nav: 'Navegação',
     contact: 'Contato',
+    tagline: 'Consertar é cuidar do planeta.',
+    repo: 'Abrir o projeto no GitHub',
   },
   site: sitePt,
 }
