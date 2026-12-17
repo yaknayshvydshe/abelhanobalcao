@@ -61,8 +61,8 @@ export const sitePt: SiteCopy = {
           label: 'Carcaças',
           description: 'troca e recuperação de carcaça, tampa e chassi',
           image: {
-            src: '/images/pecas/casing.webp',
-            alt: 'Carcaça de iPhone 7 dourada aberta, com o interior à vista, sobre uma mesa de madeira',
+            src: '/images/pecas/bancada-carcaca.webp',
+            alt: 'Bancada de manutenção com carcaça de iPhone aberta e componentes organizados ao redor',
             width: 720,
             height: 540,
           },
@@ -168,14 +168,6 @@ export const sitePt: SiteCopy = {
             'Devolvo sem cobrar serviço, só o frete de volta. Se você preferir, descarto aqui e te mando o descarte por foto.',
         },
       ],
-    },
-    about: {
-      image: {
-        src: client.aboutPhoto.src,
-        alt: client.aboutPhoto.altPt,
-        width: client.aboutPhoto.width,
-        height: client.aboutPhoto.height,
-      },
     },
     contact: {
       title: 'Dúvidas?',

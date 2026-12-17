@@ -157,20 +157,8 @@ export function HomeLanding() {
         </div>
       </section>
 
-      <section className="home-section" id="quem-faz">
-        <div className="home-wrap about">
-          <figure className="about__figure" data-reveal="media">
-            <img
-              className="about__img"
-              src={copy.about.image.src}
-              alt={copy.about.image.alt}
-              width={copy.about.image.width}
-              height={copy.about.image.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
+      <div className="home-section" id="quem-faz">
+        <div className="home-wrap">
           <section className="duvidas" id="duvidas" aria-labelledby="duvidas-title" data-reveal="item">
             <div className="duvidas__copy">
               <h2 className="duvidas__title" id="duvidas-title">
@@ -202,7 +190,7 @@ export function HomeLanding() {
             </div>
           </section>
         </div>
-      </section>
+      </div>
     </div>
   )
 }
