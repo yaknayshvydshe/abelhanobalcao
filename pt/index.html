@@ -34,6 +34,7 @@
     <link rel="icon" href="/abelha.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       html,
       body {
@@ -143,13 +144,14 @@
       <main id="conteudo">
         <div class="home">
           <section class="home-hero" aria-labelledby="hero-title">
-            <div class="home-wrap hero__inner">
-              <h1 class="hero__title" id="hero-title">Notebook, celular, computador, placa.</h1>
-              <p class="hero__subtitle">Peça reaproveitada quando serve, peça nova quando precisa. Você recebe o orçamento antes de eu abrir.</p>
-              <div class="hero__actions">
-                <a class="hero__secondary" href="#servicos">Ver o que conserto ↓</a>
+            <svg class="honeycomb home-hero__mesh is-visible" viewBox="-9 -7 18 14" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="honeycomb__grid"><path class="honeycomb__lines" d="M-5.93 -4.50L-6.43 -3.63L-7.43 -3.63L-7.93 -4.50L-7.43 -5.37L-6.43 -5.37ZM-5.93 -3.00L-6.43 -2.13L-7.43 -2.13L-7.93 -3.00L-7.43 -3.87L-6.43 -3.87ZM-5.93 -1.50L-6.43 -0.63L-7.43 -0.63L-7.93 -1.50L-7.43 -2.37L-6.43 -2.37ZM-5.93 0.00L-6.43 0.87L-7.43 0.87L-7.93 0.00L-7.43 -0.87L-6.43 -0.87ZM-5.93 1.50L-6.43 2.37L-7.43 2.37L-7.93 1.50L-7.43 0.63L-6.43 0.63ZM-5.93 3.00L-6.43 3.87L-7.43 3.87L-7.93 3.00L-7.43 2.13L-6.43 2.13ZM-5.93 4.50L-6.43 5.37L-7.43 5.37L-7.93 4.50L-7.43 3.63L-6.43 3.63ZM-4.20 -3.75L-4.70 -2.88L-5.70 -2.88L-6.20 -3.75L-5.70 -4.62L-4.70 -4.62ZM-4.20 -2.25L-4.70 -1.38L-5.70 -1.38L-6.20 -2.25L-5.70 -3.12L-4.70 -3.12ZM-4.20 -0.75L-4.70 0.12L-5.70 0.12L-6.20 -0.75L-5.70 -1.62L-4.70 -1.62ZM-4.20 0.75L-4.70 1.62L-5.70 1.62L-6.20 0.75L-5.70 -0.12L-4.70 -0.12ZM-4.20 2.25L-4.70 3.12L-5.70 3.12L-6.20 2.25L-5.70 1.38L-4.70 1.38ZM-4.20 3.75L-4.70 4.62L-5.70 4.62L-6.20 3.75L-5.70 2.88L-4.70 2.88ZM-4.20 5.25L-4.70 6.12L-5.70 6.12L-6.20 5.25L-5.70 4.38L-4.70 4.38ZM-2.46 -4.50L-2.96 -3.63L-3.96 -3.63L-4.46 -4.50L-3.96 -5.37L-2.96 -5.37ZM-2.46 -3.00L-2.96 -2.13L-3.96 -2.13L-4.46 -3.00L-3.96 -3.87L-2.96 -3.87ZM-2.46 -1.50L-2.96 -0.63L-3.96 -0.63L-4.46 -1.50L-3.96 -2.37L-2.96 -2.37ZM-2.46 0.00L-2.96 0.87L-3.96 0.87L-4.46 0.00L-3.96 -0.87L-2.96 -0.87ZM-2.46 1.50L-2.96 2.37L-3.96 2.37L-4.46 1.50L-3.96 0.63L-2.96 0.63ZM-2.46 3.00L-2.96 3.87L-3.96 3.87L-4.46 3.00L-3.96 2.13L-2.96 2.13ZM-2.46 4.50L-2.96 5.37L-3.96 5.37L-4.46 4.50L-3.96 3.63L-2.96 3.63ZM-0.73 -3.75L-1.23 -2.88L-2.23 -2.88L-2.73 -3.75L-2.23 -4.62L-1.23 -4.62ZM-0.73 -2.25L-1.23 -1.38L-2.23 -1.38L-2.73 -2.25L-2.23 -3.12L-1.23 -3.12ZM-0.73 -0.75L-1.23 0.12L-2.23 0.12L-2.73 -0.75L-2.23 -1.62L-1.23 -1.62ZM-0.73 0.75L-1.23 1.62L-2.23 1.62L-2.73 0.75L-2.23 -0.12L-1.23 -0.12ZM-0.73 2.25L-1.23 3.12L-2.23 3.12L-2.73 2.25L-2.23 1.38L-1.23 1.38ZM-0.73 3.75L-1.23 4.62L-2.23 4.62L-2.73 3.75L-2.23 2.88L-1.23 2.88ZM-0.73 5.25L-1.23 6.12L-2.23 6.12L-2.73 5.25L-2.23 4.38L-1.23 4.38ZM1.00 -4.50L0.50 -3.63L-0.50 -3.63L-1.00 -4.50L-0.50 -5.37L0.50 -5.37ZM1.00 -3.00L0.50 -2.13L-0.50 -2.13L-1.00 -3.00L-0.50 -3.87L0.50 -3.87ZM1.00 -1.50L0.50 -0.63L-0.50 -0.63L-1.00 -1.50L-0.50 -2.37L0.50 -2.37ZM1.00 0.00L0.50 0.87L-0.50 0.87L-1.00 0.00L-0.50 -0.87L0.50 -0.87ZM1.00 1.50L0.50 2.37L-0.50 2.37L-1.00 1.50L-0.50 0.63L0.50 0.63ZM1.00 3.00L0.50 3.87L-0.50 3.87L-1.00 3.00L-0.50 2.13L0.50 2.13ZM1.00 4.50L0.50 5.37L-0.50 5.37L-1.00 4.50L-0.50 3.63L0.50 3.63ZM2.73 -3.75L2.23 -2.88L1.23 -2.88L0.73 -3.75L1.23 -4.62L2.23 -4.62ZM2.73 -2.25L2.23 -1.38L1.23 -1.38L0.73 -2.25L1.23 -3.12L2.23 -3.12ZM2.73 -0.75L2.23 0.12L1.23 0.12L0.73 -0.75L1.23 -1.62L2.23 -1.62ZM2.73 0.75L2.23 1.62L1.23 1.62L0.73 0.75L1.23 -0.12L2.23 -0.12ZM2.73 2.25L2.23 3.12L1.23 3.12L0.73 2.25L1.23 1.38L2.23 1.38ZM2.73 3.75L2.23 4.62L1.23 4.62L0.73 3.75L1.23 2.88L2.23 2.88ZM2.73 5.25L2.23 6.12L1.23 6.12L0.73 5.25L1.23 4.38L2.23 4.38ZM4.46 -4.50L3.96 -3.63L2.96 -3.63L2.46 -4.50L2.96 -5.37L3.96 -5.37ZM4.46 -3.00L3.96 -2.13L2.96 -2.13L2.46 -3.00L2.96 -3.87L3.96 -3.87ZM4.46 -1.50L3.96 -0.63L2.96 -0.63L2.46 -1.50L2.96 -2.37L3.96 -2.37ZM4.46 0.00L3.96 0.87L2.96 0.87L2.46 0.00L2.96 -0.87L3.96 -0.87ZM4.46 1.50L3.96 2.37L2.96 2.37L2.46 1.50L2.96 0.63L3.96 0.63ZM4.46 3.00L3.96 3.87L2.96 3.87L2.46 3.00L2.96 2.13L3.96 2.13ZM4.46 4.50L3.96 5.37L2.96 5.37L2.46 4.50L2.96 3.63L3.96 3.63ZM6.20 -3.75L5.70 -2.88L4.70 -2.88L4.20 -3.75L4.70 -4.62L5.70 -4.62ZM6.20 -2.25L5.70 -1.38L4.70 -1.38L4.20 -2.25L4.70 -3.12L5.70 -3.12ZM6.20 -0.75L5.70 0.12L4.70 0.12L4.20 -0.75L4.70 -1.62L5.70 -1.62ZM6.20 0.75L5.70 1.62L4.70 1.62L4.20 0.75L4.70 -0.12L5.70 -0.12ZM6.20 2.25L5.70 3.12L4.70 3.12L4.20 2.25L4.70 1.38L5.70 1.38ZM6.20 3.75L5.70 4.62L4.70 4.62L4.20 3.75L4.70 2.88L5.70 2.88ZM6.20 5.25L5.70 6.12L4.70 6.12L4.20 5.25L4.70 4.38L5.70 4.38ZM7.93 -4.50L7.43 -3.63L6.43 -3.63L5.93 -4.50L6.43 -5.37L7.43 -5.37ZM7.93 -3.00L7.43 -2.13L6.43 -2.13L5.93 -3.00L6.43 -3.87L7.43 -3.87ZM7.93 -1.50L7.43 -0.63L6.43 -0.63L5.93 -1.50L6.43 -2.37L7.43 -2.37ZM7.93 0.00L7.43 0.87L6.43 0.87L5.93 0.00L6.43 -0.87L7.43 -0.87ZM7.93 1.50L7.43 2.37L6.43 2.37L5.93 1.50L6.43 0.63L7.43 0.63ZM7.93 3.00L7.43 3.87L6.43 3.87L5.93 3.00L6.43 2.13L7.43 2.13ZM7.93 4.50L7.43 5.37L6.43 5.37L5.93 4.50L6.43 3.63L7.43 3.63Z"/></g></svg>
+            <div class="home-wrap home-hero__inner">
+              <h1 class="home-hero__title" id="hero-title">Notebook, celular, computador, placa.</h1>
+              <p class="home-hero__subtitle">Peça reaproveitada quando serve, peça nova quando precisa. Você recebe o orçamento antes de eu abrir.</p>
+              <div class="home-hero__actions">
+                <a class="home-hero__cta" href="#servicos">Ver o que conserto ↓</a>
               </div>
-              <p class="hero__support">Cafelândia - PR · envio por transportadora para todo o Brasil · garantia de 30 dias por escrito</p>
+              <p class="home-hero__support">Cafelândia - PR · envio por transportadora para todo o Brasil · garantia de 30 dias por escrito</p>
             </div>
           </section>
 
@@ -158,7 +160,7 @@
               <h2 class="home-section__title" id="services-title" data-reveal="title">O que conserto e o que reaproveito</h2>
               <ul class="service-grid">
             <li class="service-card" data-reveal="item" style="--reveal-delay:0ms">
-              <img class="service-card__img" src="/images/pecas/notebook.webp" alt="MacBook Air dourado aberto sobre uma superfície branca" width="720" height="540" loading="lazy" decoding="async" />
+              <img class="service-card__img" src="/images/pecas/notebook-mac.webp" alt="Notebook Mac visto por trás, com o logo da Apple iluminado" width="720" height="540" loading="lazy" decoding="async" />
               <div class="service-card__body">
                 <h3>Notebook</h3>
                 <p>tela, teclado, dobradiça, conector de carga, bateria</p>
@@ -172,7 +174,7 @@
               </div>
             </li>
             <li class="service-card" data-reveal="item" style="--reveal-delay:160ms">
-              <img class="service-card__img" src="/images/pecas/desktop.webp" alt="Mesa de escritório com computador de mesa, monitores, teclado, mouse e notebook" width="720" height="540" loading="lazy" decoding="async" />
+              <img class="service-card__img" src="/images/pecas/desktop-escritorio.webp" alt="Mesa simples de escritório em casa com computador, teclado e mouse" width="720" height="540" loading="lazy" decoding="async" />
               <div class="service-card__body">
                 <h3>Computador</h3>
                 <p>fonte, placa, memória, limpeza e troca de pasta térmica</p>
@@ -193,7 +195,7 @@
               </div>
             </li>
             <li class="service-card" data-reveal="item" style="--reveal-delay:160ms">
-              <img class="service-card__img" src="/images/pecas/router.webp" alt="Roteador Wi-Fi branco com duas antenas sobre uma mesa de madeira" width="720" height="540" loading="lazy" decoding="async" />
+              <img class="service-card__img" src="/images/pecas/router-starlink.webp" alt="Roteador Starlink branco sobre uma mesa" width="720" height="540" loading="lazy" decoding="async" />
               <div class="service-card__body">
                 <h3>Roteadores</h3>
                 <p>antena, fonte, porta de rede, conector de energia e solda</p>
@@ -321,18 +323,40 @@
               <figure class="about__figure" data-reveal="media">
                 <img class="about__img" src="/images/abel-bancada.webp" alt="Celular aberto com peças separadas sobre tapete azul de manutenção, com chaves, pinça e espátula ao lado" width="1200" height="800" loading="lazy" decoding="async" />
               </figure>
+              <section class="duvidas" id="duvidas" aria-labelledby="duvidas-title" data-reveal="item">
+                <div class="duvidas__copy">
+                  <h2 class="duvidas__title" id="duvidas-title">Dúvidas?</h2>
+                  <p class="duvidas__text">Fale com a gente.</p>
+                </div>
+                <div class="duvidas__actions">
+                  <a class="duvidas__btn" href="https://instagram.com/abelhanobalcao" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram @abelhanobalcao" title="Abrir o Instagram @abelhanobalcao"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+                  <a class="duvidas__btn" href="https://wa.me/5545998073797" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.199 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+                </div>
+              </section>
             </div>
           </section>
         </div>
       </main>
-      <footer class="footer site-footer">
-        <div class="site-footer__inner">
-          <div class="site-footer__chat"></div>
-          <p class="site-footer__title">Abelha no Balcão — conserto de hardware e celulares</p>
-          <p class="site-footer__line">Cafelândia - PR, 85415-000 · seg. a sex., 08h às 18h</p>
-          <p class="site-footer__line"><a href="https://wa.me/5545998073797" target="_blank" rel="noopener noreferrer">wa.me/5545998073797</a><span aria-hidden="true"> · </span><a href="mailto:abelhashopping@gmail.com">abelhashopping@gmail.com</a></p>
-          <p class="site-footer__line">CNPJ 42.942.063/0001-07</p>
-          <p class="site-footer__legal"><button type="button" class="site-footer__legal-link">Termos e licença</button></p>
+      <footer class="footer">
+        <div class="home-wrap footer__shell">
+          <div class="footer__chat"></div>
+          <div class="footer__brand">
+            <a class="footer__bee" href="/pt/" aria-label="Início"><img src="/abelha.svg" alt="" width="72" height="67" /></a>
+            <p class="footer__tagline">Consertar é cuidar do planeta.</p>
+          </div>
+          <nav class="footer__nav" aria-label="Contato">
+            <div class="footer__col">
+              <p class="footer__col-title">Contato</p>
+              <div class="footer__links">
+                <a href="https://instagram.com/abelhanobalcao" target="_blank" rel="noopener noreferrer">@abelhanobalcao <span aria-hidden="true">↗</span></a>
+                <a href="mailto:abelhashopping@gmail.com">abelhashopping@gmail.com</a>
+              </div>
+            </div>
+          </nav>
+          <div class="footer__bottom">
+            <span>© 2026 Abelha no Balcão</span>
+            <p class="footer__legal"><button type="button" class="footer__legal-link">Termos e licença <span class="footer__legal-sep" aria-hidden="true">·</span> <span class="footer__legal-updated">última atualização: 17 de dezembro de 2026</span></button></p>
+          </div>
         </div>
         <a class="wa-fab" href="https://wa.me/5545998073797" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.199 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
       </footer>

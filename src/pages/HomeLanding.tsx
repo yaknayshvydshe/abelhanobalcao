@@ -1,28 +1,67 @@
-import { useRef, type CSSProperties } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { Honeycomb } from '@/components/Honeycomb'
+import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { client } from '@/data/client'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { t } from '@/i18n'
 
 const revealDelay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties
+
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
 
 export function HomeLanding() {
   const copy = t.site.home
   const rootRef = useRef<HTMLDivElement>(null)
   useScrollReveal(rootRef)
 
+  // Corrige o destino de links profundos (#perguntas etc.) depois que o React
+  // assume o HTML pré-renderizado, sem herdar o scroll suave da carga inicial.
+  useLayoutEffect(() => {
+    const hash = window.location.hash
+    if (hash.length < 2) return
+    let id = hash.slice(1)
+    try {
+      id = decodeURIComponent(id)
+    } catch {
+      // mantém o hash original se não for um percent-encoding válido
+    }
+    const target = document.getElementById(id)
+    if (!target) return
+    target.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [])
+
   return (
     <div className="home" ref={rootRef}>
       <section className="home-hero" aria-labelledby="hero-title">
-        <div className="home-wrap hero__inner">
-          <h1 className="hero__title" id="hero-title">
+        <Honeycomb className="home-hero__mesh" />
+        <div className="home-wrap home-hero__inner">
+          <h1 className="home-hero__title" id="hero-title">
             {copy.hero.title}
           </h1>
-          <p className="hero__subtitle">{copy.hero.subtitle}</p>
-          <div className="hero__actions">
-            <a className="hero__secondary" href={`#${copy.services.id}`}>
+          <p className="home-hero__subtitle">{copy.hero.subtitle}</p>
+          <div className="home-hero__actions">
+            <a className="home-hero__cta" href={`#${copy.services.id}`}>
               {copy.hero.secondaryCta}
             </a>
           </div>
-          <p className="hero__support">{copy.hero.support}</p>
+          <p className="home-hero__support">{copy.hero.support}</p>
         </div>
       </section>
 
@@ -141,6 +180,37 @@ export function HomeLanding() {
               decoding="async"
             />
           </figure>
+
+          <section className="duvidas" id="duvidas" aria-labelledby="duvidas-title" data-reveal="item">
+            <div className="duvidas__copy">
+              <h2 className="duvidas__title" id="duvidas-title">
+                {copy.contact.title}
+              </h2>
+              <p className="duvidas__text">{copy.contact.text}</p>
+            </div>
+            <div className="duvidas__actions">
+              <a
+                className="duvidas__btn"
+                href={client.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={copy.contact.instagramLabel}
+                title={copy.contact.instagramLabel}
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                className="duvidas__btn"
+                href={client.whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={copy.contact.whatsappLabel}
+                title={copy.contact.whatsappLabel}
+              >
+                <WhatsAppIcon size={26} />
+              </a>
+            </div>
+          </section>
         </div>
       </section>
     </div>

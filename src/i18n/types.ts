@@ -61,12 +61,11 @@ export type HomeCopy = {
     readonly paragraphs: readonly string[]
     readonly image: ImageCopy
   }
-  readonly footer: {
+  readonly contact: {
     readonly title: string
-    readonly addressHours: string
-    readonly whatsappText: string
-    readonly emailText: string
-    readonly cnpj: string
+    readonly text: string
+    readonly instagramLabel: string
+    readonly whatsappLabel: string
   }
 }
 
@@ -115,6 +114,9 @@ export type Dict = {
   }
   readonly footer: {
     readonly license: string
+    readonly licenseUpdated: string
+    readonly contact: string
+    readonly tagline: string
   }
   readonly site: SiteCopy
 }

@@ -9,6 +9,15 @@
   color: #edeae4;
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.site-header--hidden {
+  transform: translateY(-100%);
+}
+
+.site-header--hidden:focus-within {
+  transform: translateY(0);
 }
 
 .site-header__inner {
@@ -48,10 +57,14 @@
   padding: 0.4rem 0.8rem;
 }
 
-.site-header :focus-visible,
-.home-hero :focus-visible {
+.site-header :focus-visible {
   outline: 2px solid var(--honey);
   outline-offset: 3px;
+}
+
+.home-hero :focus-visible {
+  outline: 2px solid #0a0a0b;
+  outline-offset: 4px;
 }
 
 .home {
@@ -79,81 +92,113 @@
   scroll-margin-top: 84px;
 }
 
-/* Hero */
+/* Hero — layout claro inspirado em hero.PNG (referência antiga), copy atual */
 
 .home-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3.5rem, 7vw, 5.5rem);
+  display: grid;
+  align-content: center;
+  min-height: clamp(560px, 84svh, 860px);
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(3.25rem, 6vw, 5.5rem);
   background:
-    radial-gradient(65% 90% at 88% 8%, rgba(254, 221, 36, 0.16) 0%, rgba(254, 221, 36, 0) 62%),
-    #0a0a0b;
-  color: #edeae4;
+    radial-gradient(46% 62% at 8% 6%, rgba(254, 221, 36, 0.3) 0%, rgba(254, 221, 36, 0) 70%),
+    radial-gradient(70% 70% at 55% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #dfe2df 0%, #f0f1ee 46%, #f6f5f2 100%);
+  color: #000;
 }
 
-.home-hero::before {
-  content: '';
+.home-hero__mesh {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
   z-index: -1;
-  background-image:
-    linear-gradient(rgba(237, 234, 228, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(237, 234, 228, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+  width: 100%;
+  height: min(100%, 760px);
+  color: #000;
+  opacity: 0.32;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 32%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse 60% 70% at 78% 32%, #000 0%, transparent 74%);
 }
 
-.hero__title {
-  max-width: 14ch;
-  color: #edeae4;
-  font-size: clamp(2.9rem, 1.75rem + 5.6vw, 5.6rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.15rem, 2.2vw, 1.6rem);
+}
+
+.home-hero__title {
+  max-width: 100%;
+  color: #000;
+  font-size: clamp(3rem, 1.3rem + 7.4vw, 8.5rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
   text-wrap: balance;
 }
 
-.hero__subtitle {
-  max-width: 40ch;
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-  color: #d6d2c9;
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
-  line-height: 1.45;
+.home-hero__subtitle {
+  max-width: 21.5em;
+  color: rgba(0, 0, 0, 0.78);
+  font-size: clamp(1.15rem, 0.85rem + 1.1vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  text-wrap: pretty;
 }
 
-.hero__actions {
+.home-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  margin-top: clamp(1.8rem, 3.5vw, 2.5rem);
+  margin-top: 0.5rem;
 }
 
-.hero__secondary {
+.home-hero__cta {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  color: #edeae4;
-  font-size: 1.125rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: rgba(237, 234, 228, 0.42);
-  text-underline-offset: 4px;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 1rem 1.6rem;
+  border-radius: 100px;
+  background: linear-gradient(180deg, #ffffff 0%, #ecebe9 100%);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  box-shadow:
+    0 2px 0 0 #ffffff inset,
+    0 1px 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 1px 0 rgba(0, 0, 0, 0.45),
+    0 2px 4px 0 rgba(0, 0, 0, 0.1),
+    0 14px 30px -12px rgba(0, 0, 0, 0.28);
   transition:
-    color 0.18s ease,
-    text-decoration-color 0.18s ease;
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.hero__secondary:hover {
-  color: var(--honey);
-  text-decoration-color: var(--honey);
+.home-hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 0 0 #ffffff inset,
+    0 1px 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 1px 0 rgba(0, 0, 0, 0.45),
+    0 3px 6px 0 rgba(0, 0, 0, 0.12),
+    0 20px 38px -14px rgba(0, 0, 0, 0.34);
 }
 
-.hero__support {
-  margin-top: 1.35rem;
-  color: #c2beb5;
+.home-hero__cta:active {
+  transform: translateY(1px);
+}
+
+.home-hero__support {
+  margin-top: 0.25rem;
+  color: rgba(0, 0, 0, 0.64);
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -169,39 +214,14 @@
 }
 
 .home-section__title {
-  position: relative;
   max-width: 22ch;
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
-  padding-top: 1.4rem;
   color: #000;
   font-size: clamp(2.15rem, 1.5rem + 2.8vw, 3.6rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.02;
   text-wrap: balance;
-}
-
-/* Ornamento de ponto e linha (referência: corticallabs.com/cl1) */
-.home-section__title::before {
-  content: '';
-  position: absolute;
-  top: 0.35rem;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--honey);
-  box-shadow: 0 0 0 1px #0a0a0b;
-}
-
-.home-section__title::after {
-  content: '';
-  position: absolute;
-  top: calc(0.35rem + 2.5px);
-  left: 14px;
-  width: 34px;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.32);
 }
 
 /* O que conserto */
@@ -384,7 +404,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem) clamp(2rem, 5vw, 4rem);
 }
 
 .about .home-section__title {
@@ -418,118 +438,119 @@
   object-fit: cover;
 }
 
-/* Rodapé */
+/* Dúvidas — cartão preto ao final de Quem faz */
 
-.site-footer {
-  background: radial-gradient(70% 60% at 50% 100%, #2a221b 0%, #0a0a0b 72%);
-  color: #edeae4;
-}
-
-.site-footer__inner {
-  max-width: 1120px;
-  margin-inline: auto;
-  padding: clamp(2.5rem, 5vw, 4rem) var(--pad) clamp(2rem, 4vw, 3rem);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.site-footer__chat {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
-  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
-  border-bottom: 1px solid rgba(237, 234, 228, 0.12);
-}
-
-.site-footer__chat .chat__footer {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 0;
-}
-
-.site-footer__title {
-  max-width: 28ch;
-  margin: 0 0 0.6rem;
-  color: #f3f0e9;
-  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.site-footer__line {
-  margin: 0;
-  color: rgba(237, 234, 228, 0.84);
-  font-size: 1rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-
-.site-footer__line a {
-  text-decoration: underline;
-  text-decoration-color: rgba(237, 234, 228, 0.35);
-  text-underline-offset: 3px;
-  transition:
-    color 0.18s ease,
-    text-decoration-color 0.18s ease;
-}
-
-.site-footer__line a:hover {
-  color: var(--honey);
-  text-decoration-color: var(--honey);
-}
-
-.site-footer__legal {
-  margin: 1rem 0 0;
-}
-
-.site-footer__legal-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: rgba(237, 234, 228, 0.9);
-  font: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition:
-    color 0.18s ease,
-    border-color 0.18s ease;
-}
-
-.site-footer__legal-link:hover {
+.duvidas {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: end;
+  padding: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(85% 130% at 85% 110%, #4e3e38 0%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(55% 90% at 0% 0%, rgba(255, 237, 175, 0.15), transparent 58%),
+    #000;
   color: #fff;
-  border-bottom-color: rgba(237, 234, 228, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 44px 90px -52px rgba(0, 0, 0, 0.55);
 }
 
-/* Composer fixo no rodapé quando a conversa está ativa */
-
-.site-footer--chat-active .site-footer__inner {
-  padding-bottom: clamp(8rem, 16vh, 10rem);
-}
-
-.site-footer__chat--active {
-  position: fixed;
-  left: 50%;
-  bottom: max(0.9rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  width: min(820px, calc(100% - 1.5rem));
-  margin: 0;
-  padding: 0;
-  border: 0;
-  transform: translateX(-50%);
+.duvidas::before {
+  content: '';
+  position: absolute;
+  right: clamp(-30px, 2vw, 30px);
+  bottom: -18%;
+  width: clamp(200px, 34vw, 360px);
+  aspect-ratio: 473 / 442;
+  background: url('/abelha.svg') center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: 0.09;
   pointer-events: none;
 }
 
-.site-footer__chat--active .chat__footer {
-  pointer-events: auto;
+.duvidas__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(0.75rem, 1.5vw, 1.15rem);
+}
+
+.duvidas__title {
+  color: #fff;
+  font-size: clamp(3rem, 2rem + 5vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.duvidas__text {
+  margin: 0;
+  color: var(--canary);
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.duvidas__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.duvidas__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: #000;
+  color: #fff;
+  box-shadow:
+    0 2px 3px 0 rgba(0, 0, 0, 0.15),
+    0 2px 0 0 rgba(255, 255, 255, 0.12) inset,
+    0 1px 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.24);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.duvidas__btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.duvidas__btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 2px 0 0 rgba(255, 255, 255, 0.16) inset,
+    0 1px 1px 0 rgba(255, 255, 255, 0.62) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+
+.duvidas__btn:active {
+  transform: translateY(0);
+}
+
+.duvidas :focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 3px;
 }
 
 /* Botão flutuante do WhatsApp (mobile) */
@@ -574,9 +595,33 @@
   .about__figure {
     order: -1;
   }
+
+  .duvidas {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.75rem;
+  }
+
+  .duvidas__actions {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 720px) {
+  .home-hero {
+    min-height: 0;
+    padding-block: 3.25rem 3rem;
+  }
+
+  .home-hero__title {
+    font-size: clamp(2.85rem, 1.65rem + 10vw, 4.4rem);
+  }
+
+  .home-hero__mesh {
+    height: 100%;
+    opacity: 0.24;
+  }
+
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -594,7 +639,7 @@
     line-height: 1.32;
   }
 
-  .site-footer__inner {
+  .footer__shell {
     padding-bottom: 6.5rem;
   }
 
@@ -640,14 +685,19 @@
     scroll-behavior: auto;
   }
 
-  .hero__secondary,
-  .site-footer__line a,
-  .site-footer__legal-link,
+  .site-header,
+  .home-hero__cta,
+  .duvidas__btn,
   .faq-item__q::after,
   .wa-fab,
   .service-card__img,
   .home.reveal-ready [data-reveal] {
     transition: none !important;
+  }
+
+  .home-hero__cta:hover,
+  .duvidas__btn:hover {
+    transform: none;
   }
 
   .home.reveal-ready [data-reveal],
