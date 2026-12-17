@@ -555,6 +555,11 @@
   display: none;
 }
 
+.wa-fab:focus-visible {
+  outline: 2px solid #0a0a0b;
+  outline-offset: 3px;
+}
+
 @media (min-width: 721px) {
   .site-header__wa {
     display: inline-flex;
@@ -608,6 +613,7 @@
     place-items: center;
     width: 56px;
     height: 56px;
+    border: 2px solid #0a0a0b;
     border-radius: 50%;
     background: var(--honey);
     color: #0a0a0b;
