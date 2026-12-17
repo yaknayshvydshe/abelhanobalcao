@@ -7,12 +7,7 @@ workers_dev = true
 GEMINI_LIVE_MODEL = "models/gemini-3.8-live"
 GEMINI_TEXT_MODEL = "gemini-3.1-flash-lite"
 OPENCODE_TEXT_MODEL = "mimo-v2.6-flash"
-GEOCODE_UA = "abelhanobalcao/1.0 (+https://www.abelhanobalcao.com.br)"
-# Opcional: lista separada por vírgula de instâncias SearXNG com JSON habilitado.
-# Se vazia, a busca usa o fallback DuckDuckGo HTML.
-# SEARXNG_URLS = "https://instancia1.exemplo,https://instancia2.exemplo"
 
-# 30 chamadas por minuto, por IP e por rota, para chat e voz.
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER"
 namespace_id = "20261209"
@@ -21,7 +16,6 @@ namespace_id = "20261209"
 limit = 30
 period = 60
 
-# Busca web (SearXNG + fallback DuckDuckGo): limite mais baixo.
 [[ratelimits]]
 name = "SEARCH_RATE_LIMITER"
 namespace_id = "20261210"
@@ -30,7 +24,6 @@ namespace_id = "20261210"
 limit = 5
 period = 60
 
-# Cidade aproximada (IP + geocoding OSM): limite próprio.
 [[ratelimits]]
 name = "NEARBY_RATE_LIMITER"
 namespace_id = "20261211"

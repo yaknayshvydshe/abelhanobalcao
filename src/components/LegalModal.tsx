@@ -109,9 +109,7 @@ export function LegalModal({ open, onClose }: LegalModalProps) {
           <section className="legalmodal__section legalmodal__contact">
             <h3>{copy.contactTitle}</h3>
             <p>{copy.contactBody}</p>
-            <a href={copy.contactUrl} target="_blank" rel="noreferrer noopener">
-              {copy.contactLabel} ↗
-            </a>
+            <a href={copy.contactUrl}>{copy.contactLabel}</a>
           </section>
 
           <button type="button" className="legalmodal__done" onClick={onClose}>

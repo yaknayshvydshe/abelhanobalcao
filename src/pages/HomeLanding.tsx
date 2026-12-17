@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { Honeycomb } from '@/components/Honeycomb'
-import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { client } from '@/data/client'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { t } from '@/i18n'
@@ -22,6 +21,26 @@ function InstagramIcon() {
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4.2" />
       <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function EmailIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
     </svg>
   )
 }
@@ -179,13 +198,11 @@ export function HomeLanding() {
               </a>
               <a
                 className="duvidas__btn"
-                href={client.whatsapp.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={copy.contact.whatsappLabel}
-                title={copy.contact.whatsappLabel}
+                href={`mailto:${client.email}`}
+                aria-label={copy.contact.emailLabel}
+                title={copy.contact.emailLabel}
               >
-                <WhatsAppIcon size={26} />
+                <EmailIcon />
               </a>
             </div>
           </section>

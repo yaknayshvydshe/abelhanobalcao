@@ -5,8 +5,6 @@ const MAX_QUERY_LENGTH = 200
 const MAX_RESULTS = 8
 const MAX_TITLE = 160
 const MAX_SNIPPET = 360
-const USER_AGENT =
-  'Mozilla/5.0 (compatible; abelhanobalcao-bot/1.0; +https://www.abelhanobalcao.com.br)'
 const DDG_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
@@ -54,47 +52,6 @@ const normalizeResults = (items) => {
   }
 
   return out
-}
-
-async function searxng(query, lang, env) {
-  const bases = String(env.SEARXNG_URLS ?? '')
-    .split(',')
-    .map((value) => value.trim().replace(/\/+$/, ''))
-    .filter(Boolean)
-
-  for (const base of bases) {
-    try {
-      const url = new URL('/search', `${base}/`)
-      url.searchParams.set('q', query)
-      url.searchParams.set('format', 'json')
-      url.searchParams.set('language', lang === 'es' ? 'es' : 'pt-BR')
-
-      const response = await fetchTimeout(url.toString(), {
-        headers: {
-          Accept: 'application/json',
-          'User-Agent': USER_AGENT,
-        },
-      })
-      if (!response.ok) continue
-
-      const data = await response.json().catch(() => null)
-      const rows = Array.isArray(data?.results) ? data.results : []
-      const results = normalizeResults(
-        rows.map((item) => ({
-          title: item?.title,
-          url: item?.url,
-          snippet: item?.content ?? item?.snippet,
-          source: 'searxng',
-        })),
-      )
-
-      if (results.length) return results
-    } catch {
-      // Tenta a próxima instância configurada.
-    }
-  }
-
-  return []
 }
 
 function decodeDdgLink(href) {
@@ -180,7 +137,7 @@ async function ddg(query, lang) {
   return normalizeResults(parsed)
 }
 
-export async function webSearch(query, lang, env) {
+export async function webSearch(query, lang) {
   const text = clean(query, MAX_QUERY_LENGTH)
   if (!text) return []
 
@@ -190,9 +147,6 @@ export async function webSearch(query, lang, env) {
     `search:v1:${safeLang}:${text.toLowerCase()}`,
     TTL_SEARCH,
     async () => {
-      const fromSearx = await searxng(text, safeLang, env)
-      if (fromSearx.length) return fromSearx
-
       try {
         return await ddg(text, safeLang)
       } catch {
