@@ -14,7 +14,7 @@
 
 ## Sobre
 
-A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares, com foco em reparo e reaproveitamento de peças em bom estado. A compra de equipamentos parados entra como apoio ao serviço, e robótica e eletrônica aparecem como conteúdo e experimentação.
+A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares, com foco em reparo e reaproveitamento de peças em bom estado. A compra de equipamentos parados entra como apoio ao serviço.
 
 - Página em PT-BR e ES com seções de peças atendidas, serviço, conceito, vantagens, perguntas frequentes e contato.
 - Chat por texto no desktop e conversa por voz no celular.
@@ -133,20 +133,20 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos das seções de peças e vantagens vêm do Wikimedia Commons, foram convertidas para WebP e estão em domínio público ou sob CC0 (sem exigência de atribuição, creditadas abaixo por transparência).
+As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr, foram convertidas para WebP e estão em domínio público, CC0, CC BY-SA ou CC BY (creditadas abaixo).
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
-| `public/images/pecas/notebook.webp` | [Late 2010 MacBook Air](https://commons.wikimedia.org/wiki/File:Late_2010_MacBook_Air.jpg) | Alejandro Escamilla | CC0 |
-| `public/images/pecas/iphone.webp` | [IPhone 6s, iPhone 8 plus and iPhone X](https://commons.wikimedia.org/wiki/File:IPhone_6s,_iPhone_8_plus_and_iPhone_X.jpg) | freestocks.org | CC0 |
-| `public/images/pecas/mouse.webp` | [Hoco-gm29-wireless-1](https://commons.wikimedia.org/wiki/File:Hoco-gm29-wireless-1.jpg) | I13Robin | CC0 |
-| `public/images/pecas/microcontroller.webp` | [Arduino Uno board](https://commons.wikimedia.org/wiki/File:Arduino_Uno_board.jpg) | JrawX | CC0 |
-| `public/images/pecas/casing.webp` | [Nokia e71 apart front](https://commons.wikimedia.org/wiki/File:Nokia_e71_apart_front.JPG) | Joikka | Domínio público |
+| `public/images/pecas/notebook.webp` | [MacBook Air](https://commons.wikimedia.org/wiki/File:Macbook_Air.jpeg) | 嘉傑 | CC BY-SA 4.0 |
+| `public/images/pecas/iphone.webp` | [iPhone 17 Pro (2025-12-28)](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg) | Olgierd Rudak | CC0 |
+| `public/images/pecas/desktop.webp` | [My Home Office (2020)](https://www.flickr.com/photos/49243838@N00/49517006647) | Ted Mielczarek | CC0 |
+| `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
+| `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
 | `public/images/pecas/remote-control.webp` | [Remote controllers](https://commons.wikimedia.org/wiki/File:Remote_controllers.jpg) | ProjectManhattan | CC0 |
 | `public/images/pecas/sensor.webp` | [GL5528 photoresistors 02](https://commons.wikimedia.org/wiki/File:GL5528_photoresistors_02.jpg) | Retired electrician | CC0 |
 | `public/images/pecas/printer.webp` | [Commodore Matrixdrucker MPS-803](https://commons.wikimedia.org/wiki/File:Commodore_Matrixdrucker_MPS-803.jpg) | RetroK | CC0 |
 | `public/images/vantagens/savings.webp` | [Graphic-1606688 1280](https://commons.wikimedia.org/wiki/File:Graphic-1606688_1280.png) | janjf93 | CC0 |
-| `public/images/vantagens/nature.webp` | [Hematite (GeoDIL number - 1301)](https://commons.wikimedia.org/wiki/File:Hematite_(GeoDIL_number_-_1301).jpg) | Darla Sondrol | CC0 |
+| `public/images/vantagens/nature.webp` | [Quartz crystal (11929669495)](https://commons.wikimedia.org/wiki/File:Quartz_crystal_(11929669495).jpg) + [LLDPE](https://commons.wikimedia.org/wiki/File:LLDPE.jpg) | James Petts (CC BY-SA 2.0) + Cjp24 (domínio público) | Composta, CC BY-SA 2.0 |
 | `public/images/vantagens/repair.webp` | [Sharp Optonica SA-2121H receiver on the bench 03](https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver_on_the_bench_03.jpg) | Retired electrician | CC0 |
 | `public/images/vantagens/donation.webp` | [Renewable energy park](https://commons.wikimedia.org/wiki/File:Renewable_energy_park.jpg) | hpgruesen | CC0 |
 

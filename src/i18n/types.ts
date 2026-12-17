@@ -76,7 +76,6 @@ export type Dict = {
   }
   readonly footer: {
     readonly license: string
-    readonly licenseUpdated: string
     readonly contact: string
     readonly tagline: string
     readonly repo: string

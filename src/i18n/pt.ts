@@ -14,7 +14,6 @@ export const pt: Dict = {
   },
   footer: {
     license: 'Termos e licença',
-    licenseUpdated: 'última atualização: 14 de dezembro de 2026',
     contact: 'Contato',
     tagline: 'Consertar é cuidar do planeta.',
     repo: 'Abrir o projeto no GitHub',
