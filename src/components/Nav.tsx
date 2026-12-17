@@ -1,6 +1,4 @@
 import { LangSwitch } from '@/components/LangSwitch'
-import { WhatsAppIcon } from '@/components/WhatsAppIcon'
-import { client } from '@/data/client'
 import { t } from '@/i18n'
 
 export function Nav() {
@@ -15,16 +13,6 @@ export function Nav() {
 
         <div className="site-header__actions">
           <LangSwitch />
-          <a
-            className="site-header__wa"
-            href={client.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={copy.whatsappLabel}
-          >
-            <WhatsAppIcon size={20} />
-            <span>WhatsApp</span>
-          </a>
         </div>
       </div>
     </header>

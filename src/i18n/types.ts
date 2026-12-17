@@ -36,7 +36,6 @@ export type HomeCopy = {
   readonly hero: {
     readonly title: string
     readonly subtitle: string
-    readonly primaryCta: string
     readonly secondaryCta: string
     readonly support: string
   }
@@ -44,7 +43,6 @@ export type HomeCopy = {
     readonly id: string
     readonly title: string
     readonly items: readonly ServiceCopy[]
-    readonly note: string
   }
   readonly steps: {
     readonly title: string

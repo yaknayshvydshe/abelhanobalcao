@@ -48,34 +48,16 @@
   padding: 0.4rem 0.8rem;
 }
 
-.site-header__wa {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.55rem 1.1rem;
-  border-radius: 999px;
-  background: var(--honey);
-  color: #0a0a0b;
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition: background-color 0.18s ease;
-}
-
-.site-header__wa:hover {
-  background: #ffe45f;
-}
-
 .site-header :focus-visible,
-.home-hero :focus-visible,
-.wa-fab:focus-visible {
+.home-hero :focus-visible {
   outline: 2px solid var(--honey);
   outline-offset: 3px;
 }
 
 .home {
+  --reveal-duration: 0.6s;
+  --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --reveal-distance: 18px;
   background: var(--bg);
   color: var(--ink);
   font-size: 1.125rem;
@@ -149,34 +131,6 @@
   margin-top: clamp(1.8rem, 3.5vw, 2.5rem);
 }
 
-.home-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 52px;
-  padding: 0.8rem 1.35rem;
-  border-radius: 999px;
-  background: var(--honey);
-  color: #0a0a0b;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.2;
-  box-shadow: 0 14px 34px -18px rgba(254, 221, 36, 0.7);
-  transition:
-    background-color 0.18s ease,
-    transform 0.18s ease;
-}
-
-.home-btn-primary:hover {
-  background: #ffe45f;
-  transform: translateY(-1px);
-}
-
-.home-btn-primary:active {
-  transform: none;
-}
-
 .hero__secondary {
   display: inline-flex;
   align-items: center;
@@ -215,14 +169,39 @@
 }
 
 .home-section__title {
+  position: relative;
   max-width: 22ch;
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  padding-top: 1.4rem;
   color: #000;
   font-size: clamp(2.15rem, 1.5rem + 2.8vw, 3.6rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.02;
   text-wrap: balance;
+}
+
+/* Ornamento de ponto e linha (referência: corticallabs.com/cl1) */
+.home-section__title::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--honey);
+  box-shadow: 0 0 0 1px #0a0a0b;
+}
+
+.home-section__title::after {
+  content: '';
+  position: absolute;
+  top: calc(0.35rem + 2.5px);
+  left: 14px;
+  width: 34px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.32);
 }
 
 /* O que conserto */
@@ -273,10 +252,14 @@
   line-height: 1.35;
 }
 
-.services-note {
-  margin-top: 1.75rem;
-  color: #2b2b2b;
-  font-size: 1.125rem;
+@media (hover: hover) and (pointer: fine) {
+  .service-card__img {
+    transition: transform 0.6s var(--reveal-ease);
+  }
+
+  .service-card:hover .service-card__img {
+    transform: scale(1.035);
+  }
 }
 
 /* Como funciona */
@@ -560,10 +543,21 @@
   outline-offset: 3px;
 }
 
-@media (min-width: 721px) {
-  .site-header__wa {
-    display: inline-flex;
-  }
+/* Revelação no scroll (referência: corticallabs.com/cl1) */
+
+.home.reveal-ready [data-reveal] {
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+
+.home.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+.home.reveal-ready [data-reveal='media']:not(.is-revealed) {
+  transform: translate3d(0, 24px, 0) scale(0.985);
 }
 
 @media (max-width: 900px) {
@@ -642,17 +636,35 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-btn-primary,
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero__secondary,
-  .site-header__wa,
   .site-footer__line a,
   .site-footer__legal-link,
   .faq-item__q::after,
-  .wa-fab {
-    transition: none;
+  .wa-fab,
+  .service-card__img,
+  .home.reveal-ready [data-reveal] {
+    transition: none !important;
   }
 
-  .home-btn-primary:hover {
+  .home.reveal-ready [data-reveal],
+  .home.reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1;
     transform: none;
+  }
+
+  .service-card:hover .service-card__img {
+    transform: none;
+  }
+}
+
+@media print {
+  .home.reveal-ready [data-reveal],
+  .home.reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

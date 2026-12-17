@@ -77,9 +77,10 @@ SOFTWARE.`,
   sourceLabel: 'Código-fonte no GitHub',
   imageCreditsTitle: '4. Imagens',
   imageCreditsText:
-    'As imagens dos cards de serviços vêm do Wikimedia Commons, do Flickr e do WordPress Photo Directory e foram recortadas, redimensionadas e convertidas para WebP. O notebook (MacBook Air, 嘉傑) usa CC BY-SA 4.0; as demais estão em domínio público ou CC0. A imagem atual da seção "Quem faz" é uma ilustração neutra temporária. Créditos completos no README do projeto.',
+    'Os cards de serviços e a seção "Quem faz" usam fotos do Wikimedia Commons, do Flickr, do WordPress Photo Directory e do Pexels, recortadas, redimensionadas e convertidas para WebP. O notebook (MacBook Air, 嘉傑) usa CC BY-SA 4.0; o roteador (Pascal) e a bancada (Fotografia Lui Vlad) usam a Licença Pexels; as demais estão em domínio público ou CC0. Créditos completos no README do projeto.',
   imageCreditsLinks: [
     { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    { label: 'Licença Pexels', url: 'https://www.pexels.com/license/' },
     { label: 'Créditos das imagens no GitHub', url: `${repositoryUrl}#imagens` },
   ],
   contactTitle: 'Contato',

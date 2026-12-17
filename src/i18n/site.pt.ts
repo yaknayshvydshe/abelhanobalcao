@@ -11,7 +11,6 @@ export const sitePt: SiteCopy = {
       title: 'Notebook, celular, computador, placa.',
       subtitle:
         'Peça reaproveitada quando serve, peça nova quando precisa. Você recebe o orçamento antes de eu abrir.',
-      primaryCta: 'Manda foto do que quebrou',
       secondaryCta: 'Ver o que conserto ↓',
       support: `${client.address.cityState} · envio por transportadora para todo o Brasil · garantia de 30 dias por escrito`,
     },
@@ -70,17 +69,16 @@ export const sitePt: SiteCopy = {
           },
         },
         {
-          label: 'Controles remotos',
-          description: 'contato de membrana, borracha, solda de botão',
+          label: 'Roteadores',
+          description: 'antena, fonte, porta de rede, conector de energia e solda',
           image: {
-            src: '/images/pecas/remote-control.webp',
-            alt: 'Vários controles remotos de TV e outros aparelhos enfileirados',
+            src: '/images/pecas/router.webp',
+            alt: 'Roteador Wi-Fi branco com duas antenas sobre uma mesa de madeira',
             width: 720,
             height: 540,
           },
         },
       ],
-      note: 'Não achou o seu caso? Manda a foto. Se não der, eu digo.',
     },
     steps: {
       title: 'Como funciona',

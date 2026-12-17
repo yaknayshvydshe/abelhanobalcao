@@ -17,13 +17,14 @@
 A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares do Abel, em Cafelândia - PR, com orçamento antes de abrir, garantia de 30 dias por escrito e envio por transportadora para todo o Brasil. O contato principal é por WhatsApp (`https://wa.me/5545998073797`) e e-mail (`abelhashopping@gmail.com`).
 
 - Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, Quem faz e Contato/rodapé.
-- Botão de WhatsApp no header (desktop) e flutuante fixo (mobile), visível durante toda a rolagem; CTA principal no hero.
+- Botão flutuante de WhatsApp no mobile e link de WhatsApp no rodapé; o header traz só a marca e o seletor de idioma, e o hero tem o link âncora para os serviços.
+- Revelação progressiva das seções no scroll (IntersectionObserver + CSS): o conteúdo permanece visível sem JavaScript e com `prefers-reduced-motion`.
 - FAQ em `<details>/<summary>` nativo, funcionando sem JavaScript.
 - Chat por texto e conversa por voz com consentimento; o agente informa WhatsApp e e-mail quando pedem contato.
 - Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini; busca via SearXNG/DuckDuckGo e mapa OpenStreetMap quando aplicável.
 - SEO com HTML pré-renderizado em PT/ES, `LocalBusiness` e `FAQPage` em JSON-LD, sitemap, `llms.txt` e manifest atualizados.
 - Interface responsiva, foco visível e alvos de toque de 48px nos botões principais.
-- A seção "Quem faz" usa uma ilustração neutra temporária (`public/images/abel-bancada-placeholder.svg`) até o envio da foto real do Abel na bancada.
+- A seção "Quem faz" usa uma foto de bancada de manutenção de celular (`public/images/abel-bancada.webp`).
 
 > [!NOTE]
 > A voz usa Gemini Live. As chaves de Gemini e OpenCode ficam apenas nos secrets do Cloudflare Worker.
@@ -132,7 +133,7 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos dos cards de serviços vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
+As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Commons, do WordPress Photo Directory, do Flickr e do Pexels. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0, CC BY-SA ou sob a Licença Pexels, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
@@ -141,9 +142,8 @@ As fotos dos cards de serviços vêm do Wikimedia Commons, do WordPress Photo Di
 | `public/images/pecas/desktop.webp` | [My Home Office (2020)](https://www.flickr.com/photos/49243838@N00/49517006647) | Ted Mielczarek | CC0 |
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
 | `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
-| `public/images/pecas/remote-control.webp` | [Remote controllers](https://commons.wikimedia.org/wiki/File:Remote_controllers.jpg) | ProjectManhattan | CC0 |
-
-`public/images/abel-bancada-placeholder.svg` é uma ilustração neutra própria, temporária até o envio da foto do Abel na bancada.
+| `public/images/pecas/router.webp` | [Modern WiFi 6 Router on Wooden Desk](https://www.pexels.com/photo/modern-wifi-6-router-on-wooden-desk-32698507/) | Pascal | [Licença Pexels](https://www.pexels.com/license/) |
+| `public/images/abel-bancada.webp` | [Smartphone Repair Tools on a Workbench](https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/) | Fotografia Lui Vlad | [Licença Pexels](https://www.pexels.com/license/) |
 
 ## Segurança
 
