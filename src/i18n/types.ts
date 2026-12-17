@@ -59,7 +59,7 @@ export type HomeCopy = {
     readonly title: string
     readonly text: string
     readonly instagramLabel: string
-    readonly whatsappLabel: string
+    readonly emailLabel: string
   }
 }
 

@@ -1,5 +1,4 @@
 export const TTL_SEARCH = 10 * 60
-export const TTL_GEO = 30 * 60
 
 // caches.default não funciona em *.workers.dev; o cache em memória cobre o
 // isolate como fallback e também acelera hits do Cache API quando disponível.

@@ -11,7 +11,7 @@ export const siteEs: SiteCopy = {
       subtitle:
         'Pieza reutilizada cuando sirve, pieza nueva cuando hace falta. Te paso el presupuesto antes de abrir.',
       secondaryCta: 'Ver lo que arreglo ↓',
-      support: `${client.address.cityState} · envío por transportadora a todo Brasil · garantía de 30 días por escrito`,
+      support: `${client.address.cityState} · envío por transportadora a todo Brasil · Garantía de 30 días.`,
     },
     services: {
       id: 'servicos',
@@ -19,7 +19,7 @@ export const siteEs: SiteCopy = {
       items: [
         {
           label: 'Notebook',
-          description: 'pantalla, teclado, bisagra, conector de carga, batería',
+          description: 'pantalla, teclado, trackpad, batería',
           image: {
             src: '/images/pecas/notebook-mac.webp',
             alt: 'Portátil Mac visto desde atrás, con el logo de Apple iluminado',
@@ -29,7 +29,7 @@ export const siteEs: SiteCopy = {
         },
         {
           label: 'iPhone',
-          description: 'pantalla, batería, conector, cámara',
+          description: 'pantalla, batería, conector de carga, cámara, micrófono y Taptic Engine',
           image: {
             src: '/images/pecas/iphone.webp',
             alt: 'iPhone 17 Pro plateado con tres cámaras traseras sobre una mesa de madera',
@@ -39,7 +39,7 @@ export const siteEs: SiteCopy = {
         },
         {
           label: 'Computadora',
-          description: 'fuente, placa, memoria, limpieza y cambio de pasta térmica',
+          description: 'fuente, placa, memoria',
           image: {
             src: '/images/pecas/desktop-escritorio.webp',
             alt: 'Mesa sencilla de oficina en casa con computadora, teclado y mouse',
@@ -49,10 +49,10 @@ export const siteEs: SiteCopy = {
         },
         {
           label: 'Placas',
-          description: 'reparación a nivel de componente, sin adivinar',
+          description: 'reparación a nivel de componente',
           image: {
-            src: '/images/pecas/motherboard.webp',
-            alt: 'Placa madre de portátil con procesador, chips y conectores sobre fondo blanco',
+            src: '/images/pecas/placas.webp',
+            alt: 'Pilas de placas madre de computadora sobre una mesa, en una tienda de electrónicos',
             width: 720,
             height: 540,
           },
@@ -84,11 +84,11 @@ export const siteEs: SiteCopy = {
       items: [
         {
           title: 'Mandás una foto o traés el aparato',
-          text: `Con una foto por WhatsApp se resuelve en la mayoría de los casos. Si estás cerca, es ${client.address.display}. Si estás lejos, seguí con el paso 2.`,
+          text: `Con una foto por correo se resuelve la mayoría de los casos. Si estás cerca, es ${client.address.display}. Si estás lejos, seguí con el paso 2.`,
         },
         {
           title: 'Envío por transportadora',
-          text: 'Embalaje rígido con el aparato inmovilizado y protección en las esquinas. El flete de ida corre por tu cuenta. Mandá el código de rastreo por WhatsApp.',
+          text: 'Embalaje rígido con el aparato inmovilizado y protección en las esquinas. El flete de ida corre por tu cuenta. Mandá el código de rastreo por correo.',
         },
         {
           title: 'Lo abro, lo pruebo y te digo qué es',
@@ -173,7 +173,7 @@ export const siteEs: SiteCopy = {
       title: '¿Dudas?',
       text: 'Hablá con nosotros.',
       instagramLabel: 'Abrir el Instagram @abelhanobalcao',
-      whatsappLabel: client.whatsapp.ariaEs,
+      emailLabel: 'Enviar correo',
     },
   },
   chat: {
