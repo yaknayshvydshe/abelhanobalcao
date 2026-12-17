@@ -5,42 +5,42 @@ export const sitePt: SiteCopy = {
     upcycling: {
       heroTitle: 'Conserto de hardware e celulares',
       heroTagline:
-        'Manutenção e reparo de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
+        'Manutenção e conserto de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
       heroCta: 'Ver o que consertamos',
       piecesTitle: 'O que consertamos e reaproveitamos',
       pieces: [
         {
           label: 'Notebook',
           src: '/images/pecas/notebook.webp',
-          alt: 'Notebook prateado aberto sobre uma mesa de madeira',
+          alt: 'MacBook Air dourado aberto sobre uma superfície branca',
           width: 720,
           height: 540,
         },
         {
           label: 'iPhone',
           src: '/images/pecas/iphone.webp',
-          alt: 'Três iPhones alinhados sobre uma superfície branca',
+          alt: 'iPhone 17 Pro prateado com três câmeras traseiras sobre uma mesa de madeira',
           width: 720,
           height: 540,
         },
         {
-          label: 'Mouse',
-          src: '/images/pecas/mouse.webp',
-          alt: 'Mouse sem fio com carcaça transparente deixando os componentes à vista',
+          label: 'Computador',
+          src: '/images/pecas/desktop.webp',
+          alt: 'Mesa de escritório com computador de mesa, monitores, teclado, mouse e notebook',
           width: 720,
           height: 540,
         },
         {
-          label: 'Microcontroladores',
-          src: '/images/pecas/microcontroller.webp',
-          alt: 'Placa Arduino Uno com microcontrolador e conectores',
+          label: 'Placas',
+          src: '/images/pecas/motherboard.webp',
+          alt: 'Placa-mãe de notebook com processador, chips e conectores sobre fundo branco',
           width: 720,
           height: 540,
         },
         {
           label: 'Carcaças',
           src: '/images/pecas/casing.webp',
-          alt: 'Peças desmontadas de um Nokia E71, com carcaça, tela e teclado',
+          alt: 'Carcaça de iPhone 7 dourada aberta, com o interior à vista, sobre uma mesa de madeira',
           width: 720,
           height: 540,
         },
@@ -68,10 +68,10 @@ export const sitePt: SiteCopy = {
       ],
       serviceTitle: 'Sobre o serviço',
       service:
-        'Manutenção e conserto de hardware e celulares: diagnosticamos, reparamos e reaproveitamos peças em bom estado.',
-      conceptTitle: 'Conceito',
+        'Fazemos conserto e manutenção de hardware e celulares. Diagnosticamos o problema e reaproveitamos peças em bom estado.',
+      conceptTitle: 'Como trabalhamos',
       concept:
-        'Conserto é o foco: estender a vida útil de notebooks, celulares e outros equipamentos, reaproveitando peças em bom estado. A compra de equipamentos parados entra como apoio, para recuperar componentes. Robótica e eletrônica aparecem como conteúdo e experimentação.',
+        'O conserto é o foco. Ao reaproveitar peças em bom estado, estendemos a vida útil de notebooks, celulares e outros equipamentos. A compra de equipamentos parados entra como apoio, para recuperar componentes.',
       advantagesTitle: 'Style',
       advantages: [
         {
@@ -84,7 +84,7 @@ export const sitePt: SiteCopy = {
         {
           text: 'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
           src: '/images/vantagens/nature.webp',
-          alt: 'Amostra de hematita, minério de ferro, cinza-escura sobre fundo branco',
+          alt: 'Cristal de quartzo e grânulos de polietileno, derivado do petróleo, lado a lado',
           width: 960,
           height: 640,
         },
@@ -113,7 +113,7 @@ export const sitePt: SiteCopy = {
         {
           question: 'O que vocês consertam?',
           answer:
-            'Trabalhamos com notebooks, iPhones, celulares em geral, mouses, microcontroladores, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
+            'Trabalhamos com notebooks, iPhones, celulares em geral, computadores, placas, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
         },
         {
           question: 'Vocês compram equipamentos parados?',
@@ -129,6 +129,11 @@ export const sitePt: SiteCopy = {
           question: 'O que acontece com as peças reaproveitadas?',
           answer:
             'Peças em bom estado são testadas e usadas em reparos e projetos. O que não tem mais uso é separado para descarte adequado.',
+        },
+        {
+          question: 'Como funciona o conserto?',
+          answer:
+            'Primeiro, diagnosticamos o equipamento. Depois, fazemos o conserto com peças em bom estado.',
         },
       ],
       contactTitle: 'Dúvidas?',

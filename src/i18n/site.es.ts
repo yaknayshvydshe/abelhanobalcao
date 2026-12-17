@@ -12,35 +12,35 @@ export const siteEs: SiteCopy = {
         {
           label: 'Portátil',
           src: '/images/pecas/notebook.webp',
-          alt: 'Portátil plateado abierto sobre una mesa de madera',
+          alt: 'MacBook Air dorado abierto sobre una superficie blanca',
           width: 720,
           height: 540,
         },
         {
           label: 'iPhone',
           src: '/images/pecas/iphone.webp',
-          alt: 'Tres iPhones alineados sobre una superficie blanca',
+          alt: 'iPhone 17 Pro plateado con tres cámaras traseras sobre una mesa de madera',
           width: 720,
           height: 540,
         },
         {
-          label: 'Mouse',
-          src: '/images/pecas/mouse.webp',
-          alt: 'Mouse inalámbrico con carcasa transparente que deja ver los componentes',
+          label: 'Computadora',
+          src: '/images/pecas/desktop.webp',
+          alt: 'Mesa de oficina con computadora de escritorio, monitores, teclado, mouse y portátil',
           width: 720,
           height: 540,
         },
         {
-          label: 'Microcontroladores',
-          src: '/images/pecas/microcontroller.webp',
-          alt: 'Placa Arduino Uno con microcontrolador y conectores',
+          label: 'Placas',
+          src: '/images/pecas/motherboard.webp',
+          alt: 'Placa madre de portátil con procesador, chips y conectores sobre fondo blanco',
           width: 720,
           height: 540,
         },
         {
           label: 'Carcasas',
           src: '/images/pecas/casing.webp',
-          alt: 'Piezas desmontadas de un Nokia E71, con carcasa, pantalla y teclado',
+          alt: 'Carcasa de iPhone 7 dorada abierta, con el interior a la vista, sobre una mesa de madera',
           width: 720,
           height: 540,
         },
@@ -68,10 +68,10 @@ export const siteEs: SiteCopy = {
       ],
       serviceTitle: 'Sobre el servicio',
       service:
-        'Mantenimiento y reparación de hardware y celulares: diagnosticamos, reparamos y reutilizamos piezas en buen estado.',
-      conceptTitle: 'Concepto',
+        'Reparamos y damos mantenimiento a hardware y celulares. Diagnosticamos el problema y reutilizamos piezas en buen estado.',
+      conceptTitle: 'Cómo trabajamos',
       concept:
-        'La reparación es el foco: extender la vida útil de portátiles, celulares y otros equipos, reutilizando piezas en buen estado. La compra de equipos parados entra como apoyo, para recuperar componentes. La robótica y la electrónica aparecen como contenido y experimentación.',
+        'La reparación es el foco. Al reutilizar piezas en buen estado, extendemos la vida útil de portátiles, celulares y otros equipos. La compra de equipos parados entra como apoyo, para recuperar componentes.',
       advantagesTitle: 'Style',
       advantages: [
         {
@@ -84,7 +84,7 @@ export const siteEs: SiteCopy = {
         {
           text: 'Ahorro de recursos naturales, ya que reutilizar componentes reduce la necesidad de materia prima nueva.',
           src: '/images/vantagens/nature.webp',
-          alt: 'Muestra de hematita, mineral de hierro, gris oscura sobre fondo blanco',
+          alt: 'Cristal de cuarzo y gránulos de polietileno, derivado del petróleo, uno al lado del otro',
           width: 960,
           height: 640,
         },
@@ -113,7 +113,7 @@ export const siteEs: SiteCopy = {
         {
           question: '¿Qué reparan?',
           answer:
-            'Trabajamos con portátiles, iPhones, celulares en general, mouses, microcontroladores, carcasas, controles remotos, sensores e impresoras antiguas, entre otros artículos de hardware.',
+            'Trabajamos con portátiles, iPhones, celulares en general, computadoras, placas, carcasas, controles remotos, sensores e impresoras antiguas, entre otros artículos de hardware.',
         },
         {
           question: '¿Compran equipos parados?',
@@ -129,6 +129,11 @@ export const siteEs: SiteCopy = {
           question: '¿Qué pasa con las piezas reutilizadas?',
           answer:
             'Las piezas en buen estado se prueban y se usan en reparaciones y proyectos. Lo que ya no tiene uso se separa para su disposición adecuada.',
+        },
+        {
+          question: '¿Cómo funciona la reparación?',
+          answer:
+            'Primero, diagnosticamos el equipo. Después, lo reparamos con piezas en buen estado.',
         },
       ],
       contactTitle: '¿Dudas?',

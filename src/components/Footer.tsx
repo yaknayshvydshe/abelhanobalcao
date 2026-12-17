@@ -52,7 +52,6 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
             <p className="footer__legal">
               <button type="button" className="footer__legal-link" onClick={onOpenLegal}>
                 {copy.license}
-                <span className="footer__legal-updated"> · {copy.licenseUpdated}</span>
               </button>
             </p>
           )}

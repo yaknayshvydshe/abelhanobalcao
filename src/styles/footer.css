@@ -407,10 +407,6 @@
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .footer__legal-updated {
-    display: none;
-  }
-
   .footer__legal-link {
     display: inline-flex;
     align-items: center;

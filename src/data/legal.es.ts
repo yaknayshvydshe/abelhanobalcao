@@ -3,7 +3,7 @@ import type { LegalCopy } from '@/data/legal'
 
 export const legalEs: LegalCopy = {
   title: 'Licencia y términos',
-  updated: 'Última actualización: 14 de diciembre de 2026.',
+  updated: 'Última actualización: 17 de diciembre de 2026.',
   intro:
     'El sitio Abelha no Balcão es operado por la marca Abelha no Balcão. Al usar el asistente, aceptas estos Términos de Uso, la Política de Privacidad y la Licencia MIT que aparecen abajo. Si no estás de acuerdo, no uses el servicio.',
   sections: [
@@ -74,6 +74,14 @@ SOFTWARE.`,
   licenseUrlLabel: 'Texto completo de la licencia MIT',
   sourceUrl: repositoryUrl,
   sourceLabel: 'Código fuente en GitHub',
+  imageCreditsTitle: '4. Imágenes',
+  imageCreditsText:
+    'Algunas imágenes de la home provienen de Wikimedia Commons, de Flickr y de WordPress Photo Directory y fueron recortadas, redimensionadas y convertidas a WebP. El portátil (MacBook Air, 嘉傑) usa CC BY-SA 4.0; la imagen de ahorro de recursos naturales, compuesta por un cristal de cuarzo (James Petts) y gránulos de polietileno (Cjp24), usa CC BY-SA 2.0. Las demás están en dominio público o CC0. Créditos completos en el README del proyecto.',
+  imageCreditsLinks: [
+    { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    { label: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+    { label: 'Créditos de las imágenes en GitHub', url: `${repositoryUrl}#imagens` },
+  ],
   contactTitle: 'Contacto',
   contactBody: 'Para privacidad, derechos LGPD o dudas sobre estos términos:',
   contactLabel: '@abelhanobalcao en Instagram',
