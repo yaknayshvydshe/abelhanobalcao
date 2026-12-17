@@ -68,10 +68,10 @@ export const siteEs: SiteCopy = {
       ],
       serviceTitle: 'Sobre el servicio',
       service:
-        'Mantenimiento y reparación de hardware y celulares: diagnosticamos, reparamos y reutilizamos piezas en buen estado.',
-      conceptTitle: 'Concepto',
+        'Reparamos y damos mantenimiento a hardware y celulares. Diagnosticamos el problema y reutilizamos piezas en buen estado.',
+      conceptTitle: 'Cómo trabajamos',
       concept:
-        'La reparación es el foco: extender la vida útil de portátiles, celulares y otros equipos, reutilizando piezas en buen estado. La compra de equipos parados entra como apoyo, para recuperar componentes.',
+        'La reparación es el foco. Al reutilizar piezas en buen estado, extendemos la vida útil de portátiles, celulares y otros equipos. La compra de equipos parados entra como apoyo, para recuperar componentes.',
       advantagesTitle: 'Style',
       advantages: [
         {
@@ -113,7 +113,7 @@ export const siteEs: SiteCopy = {
         {
           question: '¿Qué reparan?',
           answer:
-            'Trabajamos con portátiles, iPhones, celulares en general, mouses, placas, carcasas, controles remotos, sensores e impresoras antiguas, entre otros artículos de hardware.',
+            'Trabajamos con portátiles, iPhones, celulares en general, computadoras, placas, carcasas, controles remotos, sensores e impresoras antiguas, entre otros artículos de hardware.',
         },
         {
           question: '¿Compran equipos parados?',
@@ -129,6 +129,11 @@ export const siteEs: SiteCopy = {
           question: '¿Qué pasa con las piezas reutilizadas?',
           answer:
             'Las piezas en buen estado se prueban y se usan en reparaciones y proyectos. Lo que ya no tiene uso se separa para su disposición adecuada.',
+        },
+        {
+          question: '¿Cómo funciona la reparación?',
+          answer:
+            'Primero, diagnosticamos el equipo. Después, lo reparamos con piezas en buen estado.',
         },
       ],
       contactTitle: '¿Dudas?',

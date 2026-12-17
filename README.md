@@ -133,11 +133,11 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr, foram convertidas para WebP e estão em domínio público, CC0, CC BY-SA ou CC BY (creditadas abaixo).
+As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP, com recortes e, em `nature.webp`, composição de duas imagens; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo.
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
-| `public/images/pecas/notebook.webp` | [MacBook Air](https://commons.wikimedia.org/wiki/File:Macbook_Air.jpeg) | 嘉傑 | CC BY-SA 4.0 |
+| `public/images/pecas/notebook.webp` | [MacBook Air](https://commons.wikimedia.org/wiki/File:Macbook_Air.jpeg) | 嘉傑 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `public/images/pecas/iphone.webp` | [iPhone 17 Pro (2025-12-28)](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg) | Olgierd Rudak | CC0 |
 | `public/images/pecas/desktop.webp` | [My Home Office (2020)](https://www.flickr.com/photos/49243838@N00/49517006647) | Ted Mielczarek | CC0 |
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
@@ -146,7 +146,7 @@ As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPr
 | `public/images/pecas/sensor.webp` | [GL5528 photoresistors 02](https://commons.wikimedia.org/wiki/File:GL5528_photoresistors_02.jpg) | Retired electrician | CC0 |
 | `public/images/pecas/printer.webp` | [Commodore Matrixdrucker MPS-803](https://commons.wikimedia.org/wiki/File:Commodore_Matrixdrucker_MPS-803.jpg) | RetroK | CC0 |
 | `public/images/vantagens/savings.webp` | [Graphic-1606688 1280](https://commons.wikimedia.org/wiki/File:Graphic-1606688_1280.png) | janjf93 | CC0 |
-| `public/images/vantagens/nature.webp` | [Quartz crystal (11929669495)](https://commons.wikimedia.org/wiki/File:Quartz_crystal_(11929669495).jpg) + [LLDPE](https://commons.wikimedia.org/wiki/File:LLDPE.jpg) | James Petts (CC BY-SA 2.0) + Cjp24 (domínio público) | Composta, CC BY-SA 2.0 |
+| `public/images/vantagens/nature.webp` | [Quartz crystal (11929669495)](https://commons.wikimedia.org/wiki/File:Quartz_crystal_(11929669495).jpg) + [LLDPE](https://commons.wikimedia.org/wiki/File:LLDPE.jpg) | James Petts (CC BY-SA 2.0) + Cjp24 (domínio público) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) (composta) |
 | `public/images/vantagens/repair.webp` | [Sharp Optonica SA-2121H receiver on the bench 03](https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver_on_the_bench_03.jpg) | Retired electrician | CC0 |
 | `public/images/vantagens/donation.webp` | [Renewable energy park](https://commons.wikimedia.org/wiki/File:Renewable_energy_park.jpg) | hpgruesen | CC0 |
 

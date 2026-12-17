@@ -5,7 +5,7 @@ export const sitePt: SiteCopy = {
     upcycling: {
       heroTitle: 'Conserto de hardware e celulares',
       heroTagline:
-        'Manutenção e reparo de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
+        'Manutenção e conserto de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
       heroCta: 'Ver o que consertamos',
       piecesTitle: 'O que consertamos e reaproveitamos',
       pieces: [
@@ -68,10 +68,10 @@ export const sitePt: SiteCopy = {
       ],
       serviceTitle: 'Sobre o serviço',
       service:
-        'Manutenção e conserto de hardware e celulares: diagnosticamos, reparamos e reaproveitamos peças em bom estado.',
-      conceptTitle: 'Conceito',
+        'Fazemos conserto e manutenção de hardware e celulares. Diagnosticamos o problema e reaproveitamos peças em bom estado.',
+      conceptTitle: 'Como trabalhamos',
       concept:
-        'Conserto é o foco: estender a vida útil de notebooks, celulares e outros equipamentos, reaproveitando peças em bom estado. A compra de equipamentos parados entra como apoio, para recuperar componentes.',
+        'O conserto é o foco. Ao reaproveitar peças em bom estado, estendemos a vida útil de notebooks, celulares e outros equipamentos. A compra de equipamentos parados entra como apoio, para recuperar componentes.',
       advantagesTitle: 'Style',
       advantages: [
         {
@@ -113,7 +113,7 @@ export const sitePt: SiteCopy = {
         {
           question: 'O que vocês consertam?',
           answer:
-            'Trabalhamos com notebooks, iPhones, celulares em geral, mouses, placas, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
+            'Trabalhamos com notebooks, iPhones, celulares em geral, computadores, placas, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
         },
         {
           question: 'Vocês compram equipamentos parados?',
@@ -129,6 +129,11 @@ export const sitePt: SiteCopy = {
           question: 'O que acontece com as peças reaproveitadas?',
           answer:
             'Peças em bom estado são testadas e usadas em reparos e projetos. O que não tem mais uso é separado para descarte adequado.',
+        },
+        {
+          question: 'Como funciona o conserto?',
+          answer:
+            'Primeiro, diagnosticamos o equipamento. Depois, fazemos o conserto com peças em bom estado.',
         },
       ],
       contactTitle: 'Dúvidas?',
