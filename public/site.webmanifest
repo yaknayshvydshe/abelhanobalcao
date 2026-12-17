@@ -1,7 +1,7 @@
 ﻿{
   "name": "Abelha no Balcão",
   "short_name": "Abelha",
-  "description": "Conserto e manutenção de hardware e celulares, com reaproveitamento de peças em bom estado.",
+  "description": "Conserto de notebook, celular, computador e placa. Orçamento antes de abrir, garantia de 30 dias por escrito.",
   "start_url": "/pt/",
   "scope": "/",
   "display": "standalone",

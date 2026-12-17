@@ -1,21 +1,18 @@
 ﻿# Abelha no Balcão
 
-> Conserto e manutenção de hardware e celulares, com reaproveitamento de peças em bom estado.
+> Conserto e manutenção de hardware e celulares em Cafelândia - PR. Notebook, celular, computador e placa. Orçamento antes de abrir; garantia de 30 dias por escrito.
 
 ## Páginas
 
 - [Português](https://www.abelhanobalcao.com.br/pt/): versão principal, em pt-BR.
 - [Español](https://www.abelhanobalcao.com.br/es/): versión en español.
 
-## Trabalho
-
-- New Tenis Store: marketplace com checkout transparente, API em Cloudflare Workers, D1, Mercado Pago e Melhor Envio.
-- Mecânica Alvorada: site de serviços automotivos.
-- Through the Years: galeria pessoal com 1.176 mídias.
-- Vermelho Celestial: catálogo editorial em HTML e CSS puro (arquivado, domínio fora do ar).
-
 ## Contato
 
-- Instagram: https://instagram.com/abelhanobalcao
+- WhatsApp: https://wa.me/5545998073797
+- E-mail: abelhashopping@gmail.com
+- Endereço: Cafelândia - PR, 85415-000
+- Horário: seg. a sex., 08h às 18h
+- CNPJ: 42.942.063/0001-07
 - Código-fonte: https://github.com/yaknayshvydshe/abelhanobalcao
-- Licença: MIT
+- Licença do código: MIT

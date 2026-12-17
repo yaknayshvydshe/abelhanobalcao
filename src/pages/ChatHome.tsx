@@ -12,9 +12,9 @@ import {
 } from '@/lib/agent'
 import { looksLikeNearby } from '@/lib/nearby-intent'
 import { looksLikeSearch } from '@/lib/search-intent'
-import { contactLinks } from '@/data/contact'
 import { playSearchSfx } from '@/lib/sfx'
 import { t } from '@/i18n'
+import { HomeLanding } from '@/pages/HomeLanding'
 import '@/styles/agent.css'
 
 const MapOSM = lazy(() =>
@@ -39,25 +39,6 @@ function SendIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -144,80 +125,6 @@ function MessageText({ text, ascii }: { text: string; ascii?: boolean }) {
   return <p>{nodes}</p>
 }
 
-type RevealSectionProps = {
-  id: string
-  labelledBy: string
-  className?: string
-  children: ReactNode
-}
-
-function RevealSection({ id, labelledBy, className, children }: RevealSectionProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setVisible(true)
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) setVisible(entry.isIntersecting)
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section
-      ref={ref}
-      id={id}
-      aria-labelledby={labelledBy}
-      className={`upcycling-section upcycling-reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
-    >
-      <div className="upcycling-container">{children}</div>
-    </section>
-  )
-}
-
-function SectionHeader({ id, title }: { id: string; title: string }) {
-  return (
-    <header className="upcycling-section-head">
-      <h2 className="upcycling-section-title" id={id}>
-        {title}
-      </h2>
-    </header>
-  )
-}
-
-function LoopIcon() {
-  return (
-    <svg
-      className="upcycling-loop__icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8" />
-      <path d="M20 3v5h-5" />
-      <path d="M20 12a8 8 0 0 1-13.66 5.66L4 16" />
-      <path d="M4 21v-5h5" />
-    </svg>
-  )
-}
-
 type ChatHomeProps = {
   onOpenLegal: () => void
   composerSlot: HTMLElement | null
@@ -226,10 +133,7 @@ type ChatHomeProps = {
 
 export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHomeProps) {
   const copy = t.site.chat
-  const upcycling = copy.upcycling
-  const instagramUrl = contactLinks.instagram.trim()
-  const emailHref = contactLinks.email.trim()
-  const emailUrl = emailHref.startsWith('mailto:') ? emailHref : `mailto:${emailHref}`
+  const home = t.site.home
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -355,18 +259,14 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
   )
 
   return (
-    <section
-      className={`chat chat--agent${active ? ' is-active' : ' chat--landing'}`}
-      aria-labelledby="chat-title"
-    >
-      <Honeycomb className="chat__mesh" />
-      <div className="chat__glow" aria-hidden="true" />
-
-      <div className={`chat__center${active ? ' chat__center--thread' : ''}`}>
-        {active ? (
-          <>
+    <>
+      {active ? (
+        <section className="chat chat--agent is-active" aria-labelledby="chat-title">
+          <Honeycomb className="chat__mesh" />
+          <div className="chat__glow" aria-hidden="true" />
+          <div className="chat__center chat__center--thread">
             <h1 className="sr-only" id="chat-title">
-              {upcycling.heroTitle}
+              {home.hero.title}
             </h1>
             <div
               className="chat__thread"
@@ -403,132 +303,11 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
                 </article>
               )}
             </div>
-          </>
-        ) : (
-          <div className="upcycling-page">
-            <section className="upcycling-hero" aria-labelledby="chat-title">
-              <div className="upcycling-container upcycling-hero__inner">
-                <h1 className="upcycling-hero__title" id="chat-title">
-                  {upcycling.heroTitle}
-                </h1>
-                <p className="upcycling-hero__lead">{upcycling.heroTagline}</p>
-                <a className="upcycling-hero__cta" href="#pecas">
-                  <span>{upcycling.heroCta}</span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </section>
-
-            <RevealSection id="pecas" labelledBy="pecas-title" className="upcycling-section--pieces">
-              <SectionHeader id="pecas-title" title={upcycling.piecesTitle} />
-              <ul className="upcycling-pieces">
-                {upcycling.pieces.map((item) => (
-                  <li className="upcycling-piece" key={item.label}>
-                    <img
-                      className="upcycling-piece__img"
-                      src={item.src}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="upcycling-piece__label">{item.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </RevealSection>
-
-            <RevealSection id="servico" labelledBy="servico-title" className="upcycling-section--service">
-              <div className="upcycling-split">
-                <SectionHeader id="servico-title" title={upcycling.serviceTitle} />
-                <p className="upcycling-statement">{upcycling.service}</p>
-              </div>
-            </RevealSection>
-
-            <RevealSection id="conceito" labelledBy="conceito-title" className="upcycling-section--concept">
-              <div className="upcycling-concept">
-                <div className="upcycling-concept__body">
-                  <SectionHeader id="conceito-title" title={upcycling.conceptTitle} />
-                  <p className="upcycling-body">{upcycling.concept}</p>
-                </div>
-                <div className="upcycling-loop" aria-hidden="true">
-                  <LoopIcon />
-                </div>
-              </div>
-            </RevealSection>
-
-            <RevealSection id="vantagens" labelledBy="vantagens-title" className="upcycling-section--advantages">
-              <SectionHeader id="vantagens-title" title={upcycling.advantagesTitle} />
-              <div className="upcycling-advantages">
-                {upcycling.advantages.map((item, index) => (
-                  <article className="upcycling-advantage" key={item.text}>
-                    <img
-                      className="upcycling-advantage__img"
-                      src={item.src}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="upcycling-advantage__body">
-                      <span className="upcycling-advantage__number" aria-hidden="true">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <p>{item.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </RevealSection>
-
-            <RevealSection id="perguntas" labelledBy="perguntas-title" className="upcycling-section--faq">
-              <SectionHeader id="perguntas-title" title={upcycling.faqTitle} />
-              <dl className="upcycling-faq">
-                {upcycling.faq.map((item, index) => (
-                  <div className="upcycling-faq__item" key={item.question}>
-                    <dt className="upcycling-faq__question">
-                      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}.</span>
-                      {item.question}
-                    </dt>
-                    <dd className="upcycling-faq__answer">{item.answer}</dd>
-                  </div>
-                ))}
-              </dl>
-            </RevealSection>
-
-            <RevealSection id="duvidas" labelledBy="duvidas-title" className="upcycling-section--contact">
-              <div className="upcycling-contact">
-                <div className="upcycling-contact__copy">
-                  <SectionHeader id="duvidas-title" title={upcycling.contactTitle} />
-                  <p className="upcycling-contact__text">{upcycling.contactText}</p>
-                </div>
-                <div className="upcycling-contact__actions">
-                  <a
-                    className="upcycling-contact-btn"
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={upcycling.instagramLabel}
-                    title={upcycling.instagramLabel}
-                  >
-                    <InstagramIcon />
-                  </a>
-                  <a
-                    className="upcycling-contact-btn"
-                    href={emailUrl}
-                    aria-label={upcycling.emailLabel}
-                    title={upcycling.emailLabel}
-                  >
-                    <MailIcon />
-                  </a>
-                </div>
-              </div>
-            </RevealSection>
           </div>
-        )}
-      </div>
+        </section>
+      ) : (
+        <HomeLanding />
+      )}
 
       {composerSlot ? createPortal(composer, composerSlot) : null}
 
@@ -577,6 +356,6 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
           </div>
         </div>
       )}
-    </section>
+    </>
   )
 }

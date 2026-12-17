@@ -1,49 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
 import { LangSwitch } from '@/components/LangSwitch'
+import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { client } from '@/data/client'
 import { t } from '@/i18n'
 
 export function Nav() {
-  const [hidden, setHidden] = useState(false)
-  const sentinelRef = useRef<HTMLSpanElement>(null)
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    const update = () => setHidden(window.scrollY > 0)
-
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-
-    let observer: IntersectionObserver | null = null
-    if (sentinel && typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        ([entry]) => setHidden(!entry?.isIntersecting),
-        { threshold: 1 },
-      )
-      observer.observe(sentinel)
-    }
-
-    return () => {
-      window.removeEventListener('scroll', update)
-      observer?.disconnect()
-    }
-  }, [])
+  const copy = t.site.home.header
 
   return (
-    <>
-      <span ref={sentinelRef} className="nav__sentinel" aria-hidden="true" />
-      <header className={`nav${hidden ? ' is-hidden' : ''}`}>
-        <div className="nav__inner">
-          <a className="nav__brand" href={`/${t.locale}/`} aria-label={t.nav.home}>
-            <span className="nav__chip">
-              <img className="nav__mark" src="/abelha.svg" alt="" width={24} height={22} />
-            </span>
-          </a>
+    <header className="site-header">
+      <div className="site-header__inner">
+        <a className="site-header__brand" href={`/${t.locale}/`} aria-label={copy.logoLabel}>
+          <img className="site-header__mark" src="/abelha.svg" alt="" width={32} height={30} />
+        </a>
 
-          <div className="nav__bar">
-            <LangSwitch />
-          </div>
+        <div className="site-header__actions">
+          <LangSwitch />
+          <a
+            className="site-header__wa"
+            href={client.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.whatsappLabel}
+          >
+            <WhatsAppIcon size={20} />
+            <span>WhatsApp</span>
+          </a>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   )
 }

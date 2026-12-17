@@ -9,14 +9,11 @@ export const es: Dict = {
     home: 'Inicio',
   },
   lang: {
-    pt: 'Portugués (Brasil)',
+    pt: 'Português (Brasil)',
     es: 'Español',
   },
   footer: {
     license: 'Términos y licencia',
-    contact: 'Contacto',
-    tagline: 'Reparar es cuidar del planeta.',
-    repo: 'Abrir el proyecto en GitHub',
   },
   site: siteEs,
 }

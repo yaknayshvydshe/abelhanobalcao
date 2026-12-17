@@ -1,146 +1,200 @@
+import { client } from '@/data/client'
 import type { SiteCopy } from './types'
 
 export const sitePt: SiteCopy = {
-  chat: {
-    upcycling: {
-      heroTitle: 'Conserto de hardware e celulares',
-      heroTagline:
-        'Manutenção e conserto de notebooks, celulares e hardware em geral, com reaproveitamento de peças em bom estado.',
-      heroCta: 'Ver o que consertamos',
-      piecesTitle: 'O que consertamos e reaproveitamos',
-      pieces: [
+  home: {
+    header: {
+      whatsappLabel: client.whatsapp.ariaPt,
+      logoLabel: 'Início',
+    },
+    hero: {
+      title: 'Notebook, celular, computador, placa.',
+      subtitle:
+        'Peça reaproveitada quando serve, peça nova quando precisa. Você recebe o orçamento antes de eu abrir.',
+      primaryCta: 'Manda foto do que quebrou',
+      secondaryCta: 'Ver o que conserto ↓',
+      support: `${client.address.cityState} · envio por transportadora para todo o Brasil · garantia de 30 dias por escrito`,
+    },
+    services: {
+      id: 'servicos',
+      title: 'O que conserto e o que reaproveito',
+      items: [
         {
           label: 'Notebook',
-          src: '/images/pecas/notebook.webp',
-          alt: 'MacBook Air dourado aberto sobre uma superfície branca',
-          width: 720,
-          height: 540,
+          description: 'tela, teclado, dobradiça, conector de carga, bateria',
+          image: {
+            src: '/images/pecas/notebook.webp',
+            alt: 'MacBook Air dourado aberto sobre uma superfície branca',
+            width: 720,
+            height: 540,
+          },
         },
         {
           label: 'iPhone',
-          src: '/images/pecas/iphone.webp',
-          alt: 'iPhone 17 Pro prateado com três câmeras traseiras sobre uma mesa de madeira',
-          width: 720,
-          height: 540,
+          description: 'tela, bateria, conector, câmera',
+          image: {
+            src: '/images/pecas/iphone.webp',
+            alt: 'iPhone 17 Pro prateado com três câmeras traseiras sobre uma mesa de madeira',
+            width: 720,
+            height: 540,
+          },
         },
         {
           label: 'Computador',
-          src: '/images/pecas/desktop.webp',
-          alt: 'Mesa de escritório com computador de mesa, monitores, teclado, mouse e notebook',
-          width: 720,
-          height: 540,
+          description: 'fonte, placa, memória, limpeza e troca de pasta térmica',
+          image: {
+            src: '/images/pecas/desktop.webp',
+            alt: 'Mesa de escritório com computador de mesa, monitores, teclado, mouse e notebook',
+            width: 720,
+            height: 540,
+          },
         },
         {
           label: 'Placas',
-          src: '/images/pecas/motherboard.webp',
-          alt: 'Placa-mãe de notebook com processador, chips e conectores sobre fundo branco',
-          width: 720,
-          height: 540,
+          description: 'reparo em nível de componente, não troca no escuro',
+          image: {
+            src: '/images/pecas/motherboard.webp',
+            alt: 'Placa-mãe de notebook com processador, chips e conectores sobre fundo branco',
+            width: 720,
+            height: 540,
+          },
         },
         {
           label: 'Carcaças',
-          src: '/images/pecas/casing.webp',
-          alt: 'Carcaça de iPhone 7 dourada aberta, com o interior à vista, sobre uma mesa de madeira',
-          width: 720,
-          height: 540,
+          description: 'troca e recuperação de carcaça, tampa e chassi',
+          image: {
+            src: '/images/pecas/casing.webp',
+            alt: 'Carcaça de iPhone 7 dourada aberta, com o interior à vista, sobre uma mesa de madeira',
+            width: 720,
+            height: 540,
+          },
         },
         {
           label: 'Controles remotos',
-          src: '/images/pecas/remote-control.webp',
-          alt: 'Vários controles remotos de TV e outros aparelhos enfileirados',
-          width: 720,
-          height: 540,
-        },
-        {
-          label: 'Sensores',
-          src: '/images/pecas/sensor.webp',
-          alt: 'Fileira de fotorresistores, sensores de luz, em uma protoboard',
-          width: 720,
-          height: 540,
-        },
-        {
-          label: 'Impressoras antigas',
-          src: '/images/pecas/printer.webp',
-          alt: 'Impressora matricial antiga Commodore MPS-803',
-          width: 720,
-          height: 540,
+          description: 'contato de membrana, borracha, solda de botão',
+          image: {
+            src: '/images/pecas/remote-control.webp',
+            alt: 'Vários controles remotos de TV e outros aparelhos enfileirados',
+            width: 720,
+            height: 540,
+          },
         },
       ],
-      serviceTitle: 'Sobre o serviço',
-      service:
-        'Fazemos conserto e manutenção de hardware e celulares. Diagnosticamos o problema e reaproveitamos peças em bom estado.',
-      conceptTitle: 'Como trabalhamos',
-      concept:
-        'O conserto é o foco. Ao reaproveitar peças em bom estado, estendemos a vida útil de notebooks, celulares e outros equipamentos. A compra de equipamentos parados entra como apoio, para recuperar componentes.',
-      advantagesTitle: 'Style',
-      advantages: [
-        {
-          text: 'Contenção de gastos e desperdícios, evitando que equipamentos antigos ainda úteis sejam descartados.',
-          src: '/images/vantagens/savings.webp',
-          alt: 'Gráfico de linha com curva crescente sobre fundo colorido',
-          width: 960,
-          height: 640,
-        },
-        {
-          text: 'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
-          src: '/images/vantagens/nature.webp',
-          alt: 'Cristal de quartzo e grânulos de polietileno, derivado do petróleo, lado a lado',
-          width: 960,
-          height: 640,
-        },
-        {
-          text: 'Redução de resíduos: equipamentos reparados e peças reaproveitadas deixam de ir para aterros.',
-          src: '/images/vantagens/repair.webp',
-          alt: 'Receptor de áudio antigo aberto sobre a bancada para conserto',
-          width: 960,
-          height: 640,
-        },
-        {
-          text: 'Geração de renda e oportunidades, com itens em bom estado doados ou vendidos a preço acessível.',
-          src: '/images/vantagens/donation.webp',
-          alt: 'Painéis solares e turbinas eólicas em um parque de energia renovável',
-          width: 960,
-          height: 640,
-        },
-      ],
-      faqTitle: 'Perguntas e respostas',
-      faq: [
-        {
-          question: 'Qual é o foco da Abelha no Balcão?',
-          answer:
-            'O conserto e a manutenção de hardware e celulares: diagnóstico, reparo e reaproveitamento de peças em bom estado.',
-        },
-        {
-          question: 'O que vocês consertam?',
-          answer:
-            'Trabalhamos com notebooks, iPhones, celulares em geral, computadores, placas, carcaças, controles remotos, sensores e impressoras antigas, entre outros itens de hardware.',
-        },
-        {
-          question: 'Vocês compram equipamentos parados?',
-          answer:
-            'Sim, como apoio ao serviço. Compramos notebooks, celulares e outros equipamentos parados ou com defeito para recuperar peças em bom estado.',
-        },
-        {
-          question: 'Como pedir um orçamento ou falar sobre um conserto?',
-          answer:
-            'Fale com a gente pelo Instagram ou por e-mail e conte qual é o equipamento e qual problema ele apresenta.',
-        },
-        {
-          question: 'O que acontece com as peças reaproveitadas?',
-          answer:
-            'Peças em bom estado são testadas e usadas em reparos e projetos. O que não tem mais uso é separado para descarte adequado.',
-        },
-        {
-          question: 'Como funciona o conserto?',
-          answer:
-            'Primeiro, diagnosticamos o equipamento. Depois, fazemos o conserto com peças em bom estado.',
-        },
-      ],
-      contactTitle: 'Dúvidas?',
-      contactText: 'Fale com a gente.',
-      instagramLabel: 'Instagram',
-      emailLabel: 'E-mail',
+      note: 'Não achou o seu caso? Manda a foto. Se não der, eu digo.',
     },
+    steps: {
+      title: 'Como funciona',
+      items: [
+        {
+          title: 'Você manda foto ou traz o aparelho',
+          text: `WhatsApp com foto resolve na maioria dos casos. Se estiver perto, é ${client.address.display}. Se estiver longe, siga para o passo 2.`,
+        },
+        {
+          title: 'Envio por transportadora',
+          text: 'Embalagem rígida com o aparelho travado e proteção nos cantos. Frete de ida por sua conta. Manda o código de rastreio no WhatsApp.',
+        },
+        {
+          title: 'Eu abro, testo e digo o que é',
+          text: 'Diagnóstico primeiro. Sem abrir não tem orçamento honesto.',
+        },
+        {
+          title: 'Você recebe o valor e o prazo',
+          text: `${client.diagnosisTime.pt} para responder. Aprovado, começa. Recusado, devolvo montado e cobro só o frete de volta.`,
+        },
+        {
+          title: 'Conserto e devolução',
+          text: 'Peça reaproveitada quando serve, peça nova quando precisa — sempre avisando qual é o caso. Garantia de 30 dias no serviço e na peça, por escrito.',
+        },
+        {
+          title: 'Devolução por transportadora',
+          text: 'Mesma embalagem rígida, com rastreio mandado para você no mesmo dia da postagem.',
+        },
+      ],
+    },
+    reasons: {
+      title: 'Por que consertar',
+      items: [
+        {
+          strong: 'Peça reaproveitada custa menos que aparelho novo.',
+          rest: ' E dura o mesmo.',
+        },
+        {
+          strong: 'Cada placa que volta a rodar é minério que não sai do chão.',
+          rest: ' A conta fecha no bolso antes de fechar no discurso.',
+        },
+        {
+          strong: 'Máquina morta aqui vira estoque de peça.',
+          rest: ' Desmonto, guardo o que presta, separo o resto por material. Nada sai inteiro pro lixo.',
+        },
+      ],
+    },
+    faq: {
+      title: 'Perguntas diretas',
+      items: [
+        {
+          question: 'Quanto custa?',
+          answer:
+            'Depende do modelo e do defeito. Manda a foto que eu respondo com valor. Sem "a partir de".',
+        },
+        {
+          question: 'Quanto tempo fica?',
+          answer: `Diagnóstico em ${client.diagnosisTime.pt}, conserto em ${client.repairTime.pt} depois da aprovação. Prazo maior que isso, você é avisado antes.`,
+        },
+        {
+          question: 'A peça é nova ou usada?',
+          answer:
+            'Reaproveitada quando o estado permite, nova quando não. Você escolhe sabendo qual é qual — nunca troco sem dizer.',
+        },
+        {
+          question: 'Tem garantia?',
+          answer:
+            '30 dias no serviço e na peça, por escrito na ordem de serviço. Cobre o defeito reparado. Perde se outra oficina mexer, se o lacre estiver violado ou se o aparelho levar queda ou molho.',
+        },
+        {
+          question: `Você atende fora de ${client.address.city}?`,
+          answer:
+            'Atendo. Recebo por transportadora de qualquer estado. O aparelho vai e volta pelo mesmo caminho, com rastreio nos dois sentidos.',
+        },
+        {
+          question: 'Quem paga o frete?',
+          answer:
+            'Ida por sua conta. Volta por minha conta quando o defeito é o que foi combinado; se aparecer outro problema que você recusar, a volta é sua.',
+        },
+        {
+          question: 'Como embalo?',
+          answer:
+            'Caixa rígida, aparelho travado, proteção nos quatro cantos, nada solto dentro. Se chegar com avaria de transporte, eu fotografo antes de abrir.',
+        },
+        {
+          question: 'E se não tiver conserto?',
+          answer:
+            'Devolvo sem cobrar serviço, só o frete de volta. Se você preferir, descarto aqui e te mando o descarte por foto.',
+        },
+      ],
+    },
+    about: {
+      title: 'Quem faz',
+      paragraphs: [
+        `Abel. Conserto hardware há ${client.experience.pt} e assino cada serviço que sai daqui. O nome é trocadilho, a bancada é séria.`,
+        'Recebo de fora do estado por transportadora. O processo é o mesmo, o rastreio é seu.',
+        'Se quiser falar comigo antes de mandar qualquer coisa, o WhatsApp é o mesmo do botão.',
+      ],
+      image: {
+        src: client.aboutPhoto.src,
+        alt: client.aboutPhoto.altPt,
+        width: client.aboutPhoto.width,
+        height: client.aboutPhoto.height,
+      },
+    },
+    footer: {
+      title: 'Abelha no Balcão — conserto de hardware e celulares',
+      addressHours: `${client.address.display} · ${client.hours.pt}`,
+      whatsappText: client.whatsapp.display,
+      emailText: client.email,
+      cnpj: `CNPJ ${client.cnpj}`,
+    },
+  },
+  chat: {
     placeholder: 'Escreva sua pergunta…',
     send: 'Enviar',
     voice: 'Falar',

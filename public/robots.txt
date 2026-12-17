@@ -2,3 +2,5 @@
 Allow: /
 Disallow: /case
 Disallow: /case.html
+
+Sitemap: https://www.abelhanobalcao.com.br/sitemap.xml
