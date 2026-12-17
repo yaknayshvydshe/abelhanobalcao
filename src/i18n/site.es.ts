@@ -61,8 +61,8 @@ export const siteEs: SiteCopy = {
           label: 'Carcasas',
           description: 'cambio y recuperación de carcasa, tapa y chasis',
           image: {
-            src: '/images/pecas/casing.webp',
-            alt: 'Carcasa de iPhone 7 dorada abierta, con el interior a la vista, sobre una mesa de madera',
+            src: '/images/pecas/bancada-carcaca.webp',
+            alt: 'Mesa de reparación con carcasa de iPhone abierta y componentes organizados alrededor',
             width: 720,
             height: 540,
           },
@@ -168,14 +168,6 @@ export const siteEs: SiteCopy = {
             'Te lo devuelvo sin cobrarte el servicio, solo el flete de vuelta. Si preferís, lo descarto acá y te mando una foto del descarte.',
         },
       ],
-    },
-    about: {
-      image: {
-        src: client.aboutPhoto.src,
-        alt: client.aboutPhoto.altEs,
-        width: client.aboutPhoto.width,
-        height: client.aboutPhoto.height,
-      },
     },
     contact: {
       title: '¿Dudas?',

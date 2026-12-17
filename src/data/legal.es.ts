@@ -78,10 +78,11 @@ SOFTWARE.`,
   sourceLabel: 'Código fuente en GitHub',
   imageCreditsTitle: '4. Imágenes',
   imageCreditsText:
-    'Los cards de servicios y la sección de dudas usan fotos de Wikimedia Commons, WordPress Photo Directory, NegativeSpace y Pexels, recortadas, redimensionadas y convertidas a WebP. La foto del card Carcasas (Jamie Blomerus, CC0) también aparece en la sección de dudas. El router Starlink (Xynorath) usa CC BY-SA 3.0; la computadora (Cup of Couple) usa la Licencia Pexels; el portátil (NegativeSpace) y las demás imágenes están en dominio público o CC0. Créditos completos en el README del proyecto.',
+    'Los cards de servicios usan fotos de Wikimedia Commons, NegativeSpace, Pexels y Unsplash, recortadas, redimensionadas y convertidas a WebP. La foto del card Carcasas es de Fotografía Lui Vlad (Licencia Unsplash). El router Starlink (Xynorath) usa CC BY-SA 3.0; la computadora (Cup of Couple) usa la Licencia Pexels; el portátil (NegativeSpace) y las demás imágenes están en dominio público o CC0. Créditos completos en el README del proyecto.',
   imageCreditsLinks: [
     { label: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
     { label: 'Licencia Pexels', url: 'https://www.pexels.com/license/' },
+    { label: 'Licencia Unsplash', url: 'https://unsplash.com/license' },
     { label: 'Créditos de las imágenes en GitHub', url: `${repositoryUrl}#imagens` },
   ],
   contactTitle: 'Contacto',

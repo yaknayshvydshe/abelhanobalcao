@@ -55,9 +55,6 @@ export type HomeCopy = {
     readonly title: string
     readonly items: readonly FaqCopy[]
   }
-  readonly about: {
-    readonly image: ImageCopy
-  }
   readonly contact: {
     readonly title: string
     readonly text: string

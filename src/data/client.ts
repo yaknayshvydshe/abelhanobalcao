@@ -30,13 +30,6 @@ export const client = {
   repairTime: { pt: '3 dias', es: '3 días' },
   experience: { pt: '2 anos', es: '2 años' },
   cnpj: '42.942.063/0001-07',
-  aboutPhoto: {
-    src: '/images/pecas/casing.webp',
-    width: 720,
-    height: 540,
-    altPt: 'Carcaça de iPhone 7 dourada aberta, com o interior à vista, sobre uma mesa de madeira',
-    altEs: 'Carcasa de iPhone 7 dorada abierta, con el interior a la vista, sobre una mesa de madera',
-  },
 } as const
 
 export type ClientData = typeof client
