@@ -506,7 +506,7 @@ export function ChatHome({ onOpenLegal, composerSlot, onActiveChange }: ChatHome
                 </div>
                 <div className="upcycling-contact__actions">
                   <a
-                    className="upcycling-contact-btn upcycling-contact-btn--primary"
+                    className="upcycling-contact-btn"
                     href={instagramUrl}
                     target="_blank"
                     rel="noreferrer noopener"

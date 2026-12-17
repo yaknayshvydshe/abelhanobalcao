@@ -146,9 +146,9 @@ As fotos das seções de peças e vantagens vêm do Wikimedia Commons, foram con
 | `public/images/pecas/sensor.webp` | [GL5528 photoresistors 02](https://commons.wikimedia.org/wiki/File:GL5528_photoresistors_02.jpg) | Retired electrician | CC0 |
 | `public/images/pecas/printer.webp` | [Commodore Matrixdrucker MPS-803](https://commons.wikimedia.org/wiki/File:Commodore_Matrixdrucker_MPS-803.jpg) | RetroK | CC0 |
 | `public/images/vantagens/savings.webp` | [Graphic-1606688 1280](https://commons.wikimedia.org/wiki/File:Graphic-1606688_1280.png) | janjf93 | CC0 |
-| `public/images/vantagens/nature.webp` | [Blue Spruce shoots in cupped hands](https://commons.wikimedia.org/wiki/File:Blue_Spruce_shoots_in_cupped_hands,_Ukraine_(Unsplash).jpg) | Jean Lakosnyk | CC0 |
+| `public/images/vantagens/nature.webp` | [Hematite (GeoDIL number - 1301)](https://commons.wikimedia.org/wiki/File:Hematite_(GeoDIL_number_-_1301).jpg) | Darla Sondrol | CC0 |
 | `public/images/vantagens/repair.webp` | [Sharp Optonica SA-2121H receiver on the bench 03](https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver_on_the_bench_03.jpg) | Retired electrician | CC0 |
-| `public/images/vantagens/donation.webp` | [Donation to a basic school](https://commons.wikimedia.org/wiki/File:Donation_to_a_basic_school.jpg) | Asamoah Daniel Kwame Oware | CC0 |
+| `public/images/vantagens/donation.webp` | [Renewable energy park](https://commons.wikimedia.org/wiki/File:Renewable_energy_park.jpg) | hpgruesen | CC0 |
 
 ## Segurança
 

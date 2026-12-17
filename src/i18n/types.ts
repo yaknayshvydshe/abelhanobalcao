@@ -75,9 +75,8 @@ export type Dict = {
     readonly es: string
   }
   readonly footer: {
-    readonly links: string
     readonly license: string
-    readonly nav: string
+    readonly licenseUpdated: string
     readonly contact: string
     readonly tagline: string
     readonly repo: string

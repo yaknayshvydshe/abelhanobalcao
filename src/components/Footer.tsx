@@ -12,17 +12,8 @@ type FooterProps = {
 
 export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterProps) {
   const copy = t.footer
-  const upcycling = t.site.chat.upcycling
   const email = contactLinks.email.trim()
   const emailHref = email.startsWith('mailto:') ? email : `mailto:${email}`
-  const sectionLinks = [
-    { href: '#pecas', label: upcycling.piecesTitle },
-    { href: '#servico', label: upcycling.serviceTitle },
-    { href: '#conceito', label: upcycling.conceptTitle },
-    { href: '#vantagens', label: upcycling.advantagesTitle },
-    { href: '#perguntas', label: upcycling.faqTitle },
-    { href: '#duvidas', label: upcycling.contactTitle },
-  ]
 
   return (
     <footer className={`footer${chatActive ? ' footer--chat-active' : ''}`}>
@@ -43,17 +34,7 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
           <p className="footer__tagline">{copy.tagline}</p>
         </div>
 
-        <nav className="footer__nav" aria-label={copy.links}>
-          <div className="footer__col">
-            <p className="footer__col-title">{copy.nav}</p>
-            <div className="footer__links">
-              {sectionLinks.map((item) => (
-                <a key={item.href} href={item.href}>
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
+        <nav className="footer__nav" aria-label={copy.contact}>
           <div className="footer__col">
             <p className="footer__col-title">{copy.contact}</p>
             <div className="footer__links">
@@ -71,6 +52,7 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
             <p className="footer__legal">
               <button type="button" className="footer__legal-link" onClick={onOpenLegal}>
                 {copy.license}
+                <span className="footer__legal-updated"> · {copy.licenseUpdated}</span>
               </button>
             </p>
           )}
