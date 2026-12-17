@@ -11,7 +11,6 @@ export const siteEs: SiteCopy = {
       title: 'Notebook, celular, computadora, placa.',
       subtitle:
         'Pieza reutilizada cuando sirve, pieza nueva cuando hace falta. Te paso el presupuesto antes de abrir.',
-      primaryCta: 'Mandame foto de lo que se rompió',
       secondaryCta: 'Ver lo que arreglo ↓',
       support: `${client.address.cityState} · envío por transportadora a todo Brasil · garantía de 30 días por escrito`,
     },
@@ -70,17 +69,16 @@ export const siteEs: SiteCopy = {
           },
         },
         {
-          label: 'Controles remotos',
-          description: 'contacto de membrana, goma, soldadura de botón',
+          label: 'Routers',
+          description: 'antena, fuente, puerto de red, conector de energía y soldadura',
           image: {
-            src: '/images/pecas/remote-control.webp',
-            alt: 'Varios controles remotos de televisión y otros aparatos en fila',
+            src: '/images/pecas/router.webp',
+            alt: 'Router Wi-Fi blanco con dos antenas sobre una mesa de madera',
             width: 720,
             height: 540,
           },
         },
       ],
-      note: '¿No encontraste tu caso? Mandame la foto. Si no se puede, te lo digo.',
     },
     steps: {
       title: 'Cómo funciona',

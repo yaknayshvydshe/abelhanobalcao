@@ -27,13 +27,13 @@ export const client = {
   experience: { pt: '2 anos', es: '2 años' },
   cnpj: '42.942.063/0001-07',
   aboutPhoto: {
-    src: '/images/abel-bancada-placeholder.svg',
+    src: '/images/abel-bancada.webp',
     width: 1200,
     height: 800,
     altPt:
-      'Ilustração neutra de uma bancada de trabalho com ferramentas, sem pessoas (imagem temporária até a foto do Abel)',
+      'Celular aberto com peças separadas sobre uma bancada azul de manutenção, com chaves, pinças e espátula ao lado',
     altEs:
-      'Ilustración neutra de una mesa de trabajo con herramientas, sin personas (imagen temporal hasta la foto de Abel)',
+      'Celular abierto con piezas separadas sobre una bancada azul de mantenimiento, con destornilladores, pinzas y espátula al lado',
   },
 } as const
 
