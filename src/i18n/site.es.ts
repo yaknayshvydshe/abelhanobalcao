@@ -4,7 +4,6 @@ import type { SiteCopy } from './types'
 export const siteEs: SiteCopy = {
   home: {
     header: {
-      whatsappLabel: client.whatsapp.ariaEs,
       logoLabel: 'Inicio',
     },
     hero: {
@@ -171,12 +170,6 @@ export const siteEs: SiteCopy = {
       ],
     },
     about: {
-      title: 'Quién lo hace',
-      paragraphs: [
-        `Abel. Hace ${client.experience.es} que arreglo hardware y firmo cada servicio que sale de acá. El nombre es un juego de palabras, el taller va en serio.`,
-        'Recibo envíos de otros estados por transportadora. El proceso es el mismo, el rastreo es tuyo.',
-        'Si querés hablar conmigo antes de mandar cualquier cosa, el WhatsApp es el mismo del botón.',
-      ],
       image: {
         src: client.aboutPhoto.src,
         alt: client.aboutPhoto.altEs,

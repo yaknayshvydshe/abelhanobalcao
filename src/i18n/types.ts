@@ -30,7 +30,6 @@ export type FaqCopy = {
 
 export type HomeCopy = {
   readonly header: {
-    readonly whatsappLabel: string
     readonly logoLabel: string
   }
   readonly hero: {
@@ -57,8 +56,6 @@ export type HomeCopy = {
     readonly items: readonly FaqCopy[]
   }
   readonly about: {
-    readonly title: string
-    readonly paragraphs: readonly string[]
     readonly image: ImageCopy
   }
   readonly contact: {
@@ -114,7 +111,6 @@ export type Dict = {
   }
   readonly footer: {
     readonly license: string
-    readonly licenseUpdated: string
     readonly contact: string
     readonly tagline: string
   }

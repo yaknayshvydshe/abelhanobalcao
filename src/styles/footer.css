@@ -327,14 +327,9 @@
   margin: 0;
 }
 
-.footer__legal-sep {
-  margin-inline: 0.3em;
-}
-
 .footer__legal-link {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   min-height: 44px;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -416,14 +411,6 @@
   .footer__col + .footer__col {
     padding-top: 1.75rem;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .footer__legal-sep {
-    display: none;
-  }
-
-  .footer__legal-updated {
-    flex-basis: 100%;
   }
 
   .footer .composer {

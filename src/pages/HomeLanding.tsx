@@ -157,18 +157,8 @@ export function HomeLanding() {
         </div>
       </section>
 
-      <section className="home-section" id="quem-faz" aria-labelledby="about-title">
+      <section className="home-section" id="quem-faz">
         <div className="home-wrap about">
-          <div className="about__text">
-            <h2 className="home-section__title" id="about-title" data-reveal="title">
-              {copy.about.title}
-            </h2>
-            {copy.about.paragraphs.map((paragraph, index) => (
-              <p className="about__p" key={paragraph} data-reveal="item" style={revealDelay(index * 80)}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
           <figure className="about__figure" data-reveal="media">
             <img
               className="about__img"

@@ -16,17 +16,17 @@
 
 A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares do Abel, em Cafelândia - PR, com orçamento antes de abrir, garantia de 30 dias por escrito e envio por transportadora para todo o Brasil. O contato principal é por WhatsApp (`https://wa.me/5545998073797`) e e-mail (`abelhashopping@gmail.com`).
 
-- Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, Quem faz (com o cartão Dúvidas) e rodapé.
+- Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, seção final com a foto do card Carcaças e o cartão Dúvidas, e rodapé.
 - Header fixo que se oculta ao rolar para baixo e reaparece ao rolar para cima (sempre visível no topo), com transição por `transform`, retorno ao foco por teclado e respeito a `prefers-reduced-motion`.
 - Hero claro com favo de mel decorativo, título preto de alto contraste e CTA em pílula para os serviços; sem botões dourados no topo.
-- Rodapé com composer do chat, logo e tagline, contato por Instagram (`@abelhanobalcao`) e e-mail, copyright e Termos e licença com última atualização; cartão "Dúvidas?" ao final de Quem faz com links para Instagram e WhatsApp; botão flutuante de WhatsApp no mobile.
+- Rodapé com composer do chat, logo e tagline, contato por Instagram (`@abelhanobalcao`) e e-mail, copyright e botão "Termos e licença"; o contato por WhatsApp fica no cartão "Dúvidas?" (ícones de Instagram e WhatsApp), sem botão flutuante no mobile.
 - Revelação progressiva das seções no scroll (IntersectionObserver + CSS): o conteúdo permanece visível sem JavaScript e com `prefers-reduced-motion`.
 - FAQ em `<details>/<summary>` nativo, funcionando sem JavaScript.
 - Chat por texto e conversa por voz com consentimento; o agente informa WhatsApp e e-mail quando pedem contato.
 - Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini; busca via SearXNG/DuckDuckGo e mapa OpenStreetMap quando aplicável.
 - SEO com HTML pré-renderizado em PT/ES, `LocalBusiness` e `FAQPage` em JSON-LD, sitemap, `llms.txt` e manifest atualizados.
 - Interface responsiva, foco visível e alvos de toque de 48px nos botões principais.
-- A seção "Quem faz" usa uma foto de bancada de manutenção de celular (`public/images/abel-bancada.webp`).
+- A seção final (`#quem-faz`) usa a mesma foto do card Carcaças (`public/images/pecas/casing.webp`) e não exibe mais o bloco de texto de apresentação; o cartão "Dúvidas?" fica logo abaixo.
 
 > [!NOTE]
 > A voz usa Gemini Live. As chaves de Gemini e OpenCode ficam apenas nos secrets do Cloudflare Worker.
@@ -135,7 +135,7 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Commons, do WordPress Photo Directory, do NegativeSpace e do Pexels. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0, CC BY-SA 3.0 ou sob a Licença Pexels, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
+As fotos dos cards de serviços e da seção de dúvidas vêm do Wikimedia Commons, do WordPress Photo Directory, do NegativeSpace e do Pexels. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0, CC BY-SA 3.0 ou sob a Licença Pexels, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
@@ -145,9 +145,8 @@ As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Common
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
 | `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
 | `public/images/pecas/router-starlink.webp` | [Starlink Router](https://commons.wikimedia.org/wiki/File:Starlink_Router.jpg) | Xynorath | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `public/images/abel-bancada.webp` | [Smartphone Repair Tools on a Workbench](https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/) | Fotografia Lui Vlad | [Licença Pexels](https://www.pexels.com/license/) |
 
-As imagens em CC BY-SA 3.0 foram recortadas/redimensionadas e convertidas para WebP (modificação) e seguem sob a mesma licença, com os créditos acima e no modal legal.
+A foto `public/images/pecas/casing.webp` (Carcaças) também é usada na seção de dúvidas. As imagens em CC BY-SA 3.0 foram recortadas/redimensionadas e convertidas para WebP (modificação) e seguem sob a mesma licença, com os créditos acima e no modal legal.
 
 ## Segurança
 
