@@ -16,8 +16,10 @@
 
 A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares do Abel, em Cafelândia - PR, com orçamento antes de abrir, garantia de 30 dias por escrito e envio por transportadora para todo o Brasil. O contato principal é por WhatsApp (`https://wa.me/5545998073797`) e e-mail (`abelhashopping@gmail.com`).
 
-- Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, Quem faz e Contato/rodapé.
-- Botão flutuante de WhatsApp no mobile e link de WhatsApp no rodapé; o header traz só a marca e o seletor de idioma, e o hero tem o link âncora para os serviços.
+- Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, Quem faz (com o cartão Dúvidas) e rodapé.
+- Header fixo que se oculta ao rolar para baixo e reaparece ao rolar para cima (sempre visível no topo), com transição por `transform`, retorno ao foco por teclado e respeito a `prefers-reduced-motion`.
+- Hero claro com favo de mel decorativo, título preto de alto contraste e CTA em pílula para os serviços; sem botões dourados no topo.
+- Rodapé com composer do chat, logo e tagline, contato por Instagram (`@abelhanobalcao`) e e-mail, copyright e Termos e licença com última atualização; cartão "Dúvidas?" ao final de Quem faz com links para Instagram e WhatsApp; botão flutuante de WhatsApp no mobile.
 - Revelação progressiva das seções no scroll (IntersectionObserver + CSS): o conteúdo permanece visível sem JavaScript e com `prefers-reduced-motion`.
 - FAQ em `<details>/<summary>` nativo, funcionando sem JavaScript.
 - Chat por texto e conversa por voz com consentimento; o agente informa WhatsApp e e-mail quando pedem contato.
@@ -133,17 +135,19 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Commons, do WordPress Photo Directory, do Flickr e do Pexels. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0, CC BY-SA ou sob a Licença Pexels, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
+As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Commons, do WordPress Photo Directory, do NegativeSpace e do Pexels. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0, CC BY-SA 3.0 ou sob a Licença Pexels, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
-| `public/images/pecas/notebook.webp` | [MacBook Air](https://commons.wikimedia.org/wiki/File:Macbook_Air.jpeg) | 嘉傑 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `public/images/pecas/notebook-mac.webp` | [B&W MacBook Glowing Apple Logo](https://negativespace.co/black-white-macbook-apple-logo/) | NegativeSpace | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `public/images/pecas/iphone.webp` | [iPhone 17 Pro (2025-12-28)](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg) | Olgierd Rudak | CC0 |
-| `public/images/pecas/desktop.webp` | [My Home Office (2020)](https://www.flickr.com/photos/49243838@N00/49517006647) | Ted Mielczarek | CC0 |
+| `public/images/pecas/desktop-escritorio.webp` | [Contemporary workplace with office supplies and computer](https://www.pexels.com/photo/contemporary-workplace-with-office-supplies-and-computer-6177594/) | Cup of Couple | [Licença Pexels](https://www.pexels.com/license/) |
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
 | `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
-| `public/images/pecas/router.webp` | [Modern WiFi 6 Router on Wooden Desk](https://www.pexels.com/photo/modern-wifi-6-router-on-wooden-desk-32698507/) | Pascal | [Licença Pexels](https://www.pexels.com/license/) |
+| `public/images/pecas/router-starlink.webp` | [Starlink Router](https://commons.wikimedia.org/wiki/File:Starlink_Router.jpg) | Xynorath | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `public/images/abel-bancada.webp` | [Smartphone Repair Tools on a Workbench](https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/) | Fotografia Lui Vlad | [Licença Pexels](https://www.pexels.com/license/) |
+
+As imagens em CC BY-SA 3.0 foram recortadas/redimensionadas e convertidas para WebP (modificação) e seguem sob a mesma licença, com os créditos acima e no modal legal.
 
 ## Segurança
 

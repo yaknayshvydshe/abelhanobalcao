@@ -22,8 +22,8 @@ export const siteEs: SiteCopy = {
           label: 'Notebook',
           description: 'pantalla, teclado, bisagra, conector de carga, batería',
           image: {
-            src: '/images/pecas/notebook.webp',
-            alt: 'MacBook Air dorado abierto sobre una superficie blanca',
+            src: '/images/pecas/notebook-mac.webp',
+            alt: 'Portátil Mac visto desde atrás, con el logo de Apple iluminado',
             width: 720,
             height: 540,
           },
@@ -42,8 +42,8 @@ export const siteEs: SiteCopy = {
           label: 'Computadora',
           description: 'fuente, placa, memoria, limpieza y cambio de pasta térmica',
           image: {
-            src: '/images/pecas/desktop.webp',
-            alt: 'Mesa de oficina con computadora de escritorio, monitores, teclado, mouse y portátil',
+            src: '/images/pecas/desktop-escritorio.webp',
+            alt: 'Mesa sencilla de oficina en casa con computadora, monitor, teclado y mouse',
             width: 720,
             height: 540,
           },
@@ -72,8 +72,8 @@ export const siteEs: SiteCopy = {
           label: 'Routers',
           description: 'antena, fuente, puerto de red, conector de energía y soldadura',
           image: {
-            src: '/images/pecas/router.webp',
-            alt: 'Router Wi-Fi blanco con dos antenas sobre una mesa de madera',
+            src: '/images/pecas/router-starlink.webp',
+            alt: 'Router Starlink blanco sobre una mesa',
             width: 720,
             height: 540,
           },
@@ -184,12 +184,11 @@ export const siteEs: SiteCopy = {
         height: client.aboutPhoto.height,
       },
     },
-    footer: {
-      title: 'Abelha no Balcão — arreglo de hardware y celulares',
-      addressHours: `${client.address.display} · ${client.hours.es}`,
-      whatsappText: client.whatsapp.display,
-      emailText: client.email,
-      cnpj: `CNPJ ${client.cnpj}`,
+    contact: {
+      title: '¿Dudas?',
+      text: 'Hablá con nosotros.',
+      instagramLabel: 'Abrir el Instagram @abelhanobalcao',
+      whatsappLabel: client.whatsapp.ariaEs,
     },
   },
   chat: {

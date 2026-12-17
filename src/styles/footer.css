@@ -287,12 +287,15 @@
 
 .footer__links {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.2rem;
   align-content: start;
 }
 
 .footer__links a {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: rgba(255, 255, 255, 0.82);
   font-size: 0.95rem;
   font-weight: 500;
@@ -324,7 +327,15 @@
   margin: 0;
 }
 
+.footer__legal-sep {
+  margin-inline: 0.3em;
+}
+
 .footer__legal-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
   border: 0;
   border-bottom: 1px solid transparent;
   background: none;
@@ -407,10 +418,12 @@
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .footer__legal-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  .footer__legal-sep {
+    display: none;
+  }
+
+  .footer__legal-updated {
+    flex-basis: 100%;
   }
 
   .footer .composer {

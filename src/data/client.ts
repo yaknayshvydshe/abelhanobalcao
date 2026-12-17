@@ -7,6 +7,10 @@ export const client = {
     ariaPt: 'Falar no WhatsApp',
     ariaEs: 'Hablar por WhatsApp',
   },
+  instagram: {
+    href: 'https://instagram.com/abelhanobalcao',
+    display: '@abelhanobalcao',
+  },
   email: 'abelhashopping@gmail.com',
   address: {
     display: 'Cafelândia - PR, 85415-000',

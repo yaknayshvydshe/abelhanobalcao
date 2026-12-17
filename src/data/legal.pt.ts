@@ -1,10 +1,11 @@
 import { client } from '@/data/client'
+import { legalUpdated } from '@/data/legalDate'
 import { repositoryUrl } from '@/data/repo'
 import type { LegalCopy } from '@/data/legal'
 
 export const legalPt: LegalCopy = {
   title: 'Licença e termos',
-  updated: 'Última atualização: 17 de dezembro de 2026.',
+  updated: `Última atualização: ${legalUpdated.pt}.`,
   intro:
     'O site Abelha no Balcão é operado pela marca Abelha no Balcão. Ao usar o assistente, você concorda com estes Termos de Uso, com a Política de Privacidade e com a Licença MIT abaixo. Se não concordar, não use o serviço.',
   sections: [
@@ -77,9 +78,9 @@ SOFTWARE.`,
   sourceLabel: 'Código-fonte no GitHub',
   imageCreditsTitle: '4. Imagens',
   imageCreditsText:
-    'Os cards de serviços e a seção "Quem faz" usam fotos do Wikimedia Commons, do Flickr, do WordPress Photo Directory e do Pexels, recortadas, redimensionadas e convertidas para WebP. O notebook (MacBook Air, 嘉傑) usa CC BY-SA 4.0; o roteador (Pascal) e a bancada (Fotografia Lui Vlad) usam a Licença Pexels; as demais estão em domínio público ou CC0. Créditos completos no README do projeto.',
+    'Os cards de serviços e a seção "Quem faz" usam fotos do Wikimedia Commons, do WordPress Photo Directory, do NegativeSpace e do Pexels, recortadas, redimensionadas e convertidas para WebP. O roteador Starlink (Xynorath) usa CC BY-SA 3.0; o computador (Cup of Couple) e a bancada (Fotografia Lui Vlad) usam a Licença Pexels; o notebook (NegativeSpace) e as demais imagens estão em domínio público ou CC0. Créditos completos no README do projeto.',
   imageCreditsLinks: [
-    { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    { label: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
     { label: 'Licença Pexels', url: 'https://www.pexels.com/license/' },
     { label: 'Créditos das imagens no GitHub', url: `${repositoryUrl}#imagens` },
   ],
