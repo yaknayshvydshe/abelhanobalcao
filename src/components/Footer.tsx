@@ -1,4 +1,3 @@
-import { WhatsAppIcon } from '@/components/WhatsAppIcon'
 import { client } from '@/data/client'
 import { t } from '@/i18n'
 import '@/styles/footer.css'
@@ -41,26 +40,12 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
           {onOpenLegal && (
             <p className="footer__legal">
               <button type="button" className="footer__legal-link" onClick={onOpenLegal}>
-                {copy.license}{' '}
-                <span className="footer__legal-sep" aria-hidden="true">
-                  ·
-                </span>{' '}
-                <span className="footer__legal-updated">{copy.licenseUpdated}</span>
+                {copy.license}
               </button>
             </p>
           )}
         </div>
       </div>
-
-      <a
-        className={`wa-fab${chatActive ? ' wa-fab--chat' : ''}`}
-        href={client.whatsapp.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t.site.home.header.whatsappLabel}
-      >
-        <WhatsAppIcon size={28} />
-      </a>
     </footer>
   )
 }
