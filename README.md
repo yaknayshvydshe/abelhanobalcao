@@ -133,7 +133,7 @@ public/               # ícones, imagens e SEO
 
 ### Imagens
 
-As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP, com recortes e, em `nature.webp`, composição de duas imagens; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo.
+As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP, com recortes e, em `nature.webp`, composição de duas imagens; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site.
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |

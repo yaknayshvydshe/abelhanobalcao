@@ -94,6 +94,18 @@ export function LegalModal({ open, onClose }: LegalModalProps) {
             </p>
           </section>
 
+          <section className="legalmodal__section">
+            <h3>{copy.imageCreditsTitle}</h3>
+            <p>{copy.imageCreditsText}</p>
+            <p className="legalmodal__license-links">
+              {copy.imageCreditsLinks.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer noopener">
+                  {link.label} ↗
+                </a>
+              ))}
+            </p>
+          </section>
+
           <section className="legalmodal__section legalmodal__contact">
             <h3>{copy.contactTitle}</h3>
             <p>{copy.contactBody}</p>

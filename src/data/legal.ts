@@ -16,6 +16,9 @@ export type LegalCopy = {
   licenseUrlLabel: string
   sourceUrl: string
   sourceLabel: string
+  imageCreditsTitle: string
+  imageCreditsText: string
+  imageCreditsLinks: { label: string; url: string }[]
   contactTitle: string
   contactBody: string
   contactLabel: string
