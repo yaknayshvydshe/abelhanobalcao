@@ -29,7 +29,7 @@ export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterP
             <p className="footer__col-title">{copy.contact}</p>
             <div className="footer__links">
               <a href={client.instagram.href} target="_blank" rel="noopener noreferrer">
-                {client.instagram.display} ↗
+                {client.instagram.display} <span aria-hidden="true">↗</span>
               </a>
               <a href={`mailto:${client.email}`}>{client.email}</a>
             </div>

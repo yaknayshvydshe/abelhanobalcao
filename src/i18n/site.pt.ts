@@ -43,7 +43,7 @@ export const sitePt: SiteCopy = {
           description: 'fonte, placa, memória, limpeza e troca de pasta térmica',
           image: {
             src: '/images/pecas/desktop-escritorio.webp',
-            alt: 'Mesa simples de escritório em casa com computador, monitor, teclado e mouse',
+            alt: 'Mesa simples de escritório em casa com computador, teclado e mouse',
             width: 720,
             height: 540,
           },
