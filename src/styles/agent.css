@@ -653,25 +653,6 @@
   transform: translateY(0);
 }
 
-.upcycling-contact-btn--primary {
-  background: linear-gradient(180deg, #ffe76a 0%, #fedd24 55%, #efb900 100%);
-  color: #171200;
-  box-shadow:
-    0 2px 0 0 rgba(255, 255, 255, 0.55) inset,
-    0 1px 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 0 1px 0 rgba(0, 0, 0, 0.45),
-    0 16px 34px -14px rgba(254, 221, 36, 0.6);
-}
-
-.upcycling-contact-btn--primary:hover {
-  background: linear-gradient(180deg, #fff08d 0%, #ffe13a 55%, #f5c400 100%);
-  box-shadow:
-    0 2px 0 0 rgba(255, 255, 255, 0.62) inset,
-    0 1px 1px 0 rgba(255, 255, 255, 0.55) inset,
-    0 0 1px 0 rgba(0, 0, 0, 0.45),
-    0 20px 40px -14px rgba(254, 221, 36, 0.7);
-}
-
 @media (max-width: 900px) {
   .upcycling-concept,
   .upcycling-contact {

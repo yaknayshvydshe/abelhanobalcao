@@ -249,7 +249,7 @@
 
 .footer__nav {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
 
@@ -270,11 +270,6 @@
   border-top: 0;
   border-right: 0;
   border-bottom: 0;
-}
-
-.footer__col:first-child {
-  padding-left: 0;
-  border-left: 0;
 }
 
 .footer__col:last-child {
@@ -410,6 +405,16 @@
   .footer__col + .footer__col {
     padding-top: 1.75rem;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer__legal-updated {
+    display: none;
+  }
+
+  .footer__legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .footer .composer {

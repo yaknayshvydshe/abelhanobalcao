@@ -84,7 +84,7 @@ export const siteEs: SiteCopy = {
         {
           text: 'Ahorro de recursos naturales, ya que reutilizar componentes reduce la necesidad de materia prima nueva.',
           src: '/images/vantagens/nature.webp',
-          alt: 'Manos en cuenco sosteniendo brotes verdes de abeto',
+          alt: 'Muestra de hematita, mineral de hierro, gris oscura sobre fondo blanco',
           width: 960,
           height: 640,
         },
@@ -98,7 +98,7 @@ export const siteEs: SiteCopy = {
         {
           text: 'Generación de ingresos y oportunidades, con artículos en buen estado donados o vendidos a precio accesible.',
           src: '/images/vantagens/donation.webp',
-          alt: 'Personas sonriendo durante la entrega de una donación a una escuela',
+          alt: 'Paneles solares y turbinas eólicas en un parque de energía renovable',
           width: 960,
           height: 640,
         },
@@ -129,11 +129,6 @@ export const siteEs: SiteCopy = {
           question: '¿Qué pasa con las piezas reutilizadas?',
           answer:
             'Las piezas en buen estado se prueban y se usan en reparaciones y proyectos. Lo que ya no tiene uso se separa para su disposición adecuada.',
-        },
-        {
-          question: '¿Trabajan con robótica y electrónica?',
-          answer:
-            'Sí, como contenido y experimentación, siempre como apoyo a la reparación y el mantenimiento. No es el enfoque principal del servicio.',
         },
       ],
       contactTitle: '¿Dudas?',

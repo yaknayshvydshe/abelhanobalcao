@@ -84,7 +84,7 @@ export const sitePt: SiteCopy = {
         {
           text: 'Economia de recursos naturais, já que reaproveitar componentes reduz a necessidade de matéria-prima nova.',
           src: '/images/vantagens/nature.webp',
-          alt: 'Mãos em concha segurando mudas verdes de abeto',
+          alt: 'Amostra de hematita, minério de ferro, cinza-escura sobre fundo branco',
           width: 960,
           height: 640,
         },
@@ -98,7 +98,7 @@ export const sitePt: SiteCopy = {
         {
           text: 'Geração de renda e oportunidades, com itens em bom estado doados ou vendidos a preço acessível.',
           src: '/images/vantagens/donation.webp',
-          alt: 'Pessoas sorrindo durante a entrega de uma doação a uma escola',
+          alt: 'Painéis solares e turbinas eólicas em um parque de energia renovável',
           width: 960,
           height: 640,
         },
@@ -129,11 +129,6 @@ export const sitePt: SiteCopy = {
           question: 'O que acontece com as peças reaproveitadas?',
           answer:
             'Peças em bom estado são testadas e usadas em reparos e projetos. O que não tem mais uso é separado para descarte adequado.',
-        },
-        {
-          question: 'Vocês trabalham com robótica e eletrônica?',
-          answer:
-            'Sim, como conteúdo e experimentação, sempre como apoio ao conserto e à manutenção. Não é o foco principal do serviço.',
         },
       ],
       contactTitle: 'Dúvidas?',
