@@ -5,7 +5,7 @@
 <h1 align="center">Abelha no Balcão</h1>
 
 <p align="center">
-  Atendimento em PT-BR e ES com texto, voz, busca na web e mapa OpenStreetMap.
+  Conserto de notebook, celular, computador e placa. Atendimento em PT-BR e ES com WhatsApp, texto, voz, busca na web e mapa OpenStreetMap.
   <br />
   <a href="https://www.abelhanobalcao.com.br/pt/">Português</a>
   ·
@@ -14,17 +14,16 @@
 
 ## Sobre
 
-A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares, com foco em reparo e reaproveitamento de peças em bom estado. A compra de equipamentos parados entra como apoio ao serviço.
+A home da Abelha no Balcão apresenta o serviço de conserto e manutenção de hardware e celulares do Abel, em Cafelândia - PR, com orçamento antes de abrir, garantia de 30 dias por escrito e envio por transportadora para todo o Brasil. O contato principal é por WhatsApp (`https://wa.me/5545998073797`) e e-mail (`abelhashopping@gmail.com`).
 
-- Página em PT-BR e ES com seções de peças atendidas, serviço, conceito, vantagens, perguntas frequentes e contato.
-- Chat por texto no desktop e conversa por voz no celular.
-- Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini.
-- Busca na web via SearXNG (instâncias configuráveis) com fallback automático para DuckDuckGo HTML, integrada às respostas de texto e voz.
-- Respostas de busca citam as fontes (título, link e trecho) usando apenas snippets, sem baixar as páginas dos resultados.
-- Preços com o menor valor encontrado no Buscapé.
-- Cidade aproximada do usuário ou da consulta no mapa OpenStreetMap (Leaflet + tiles OSM), com geocoding via Nominatim e fallback Photon.
-- Indicadores “Pesquisando…” e “Localizando…” com efeitos sonoros discretos nas buscas e na abertura/fechamento da voz.
-- Interface responsiva com superfícies de vidro, foco visível e alvos de toque de 44px.
+- Página em PT-BR e ES com as seções Hero, O que conserto e o que reaproveito, Como funciona, Por que consertar, Perguntas diretas, Quem faz e Contato/rodapé.
+- Botão de WhatsApp no header (desktop) e flutuante fixo (mobile), visível durante toda a rolagem; CTA principal no hero.
+- FAQ em `<details>/<summary>` nativo, funcionando sem JavaScript.
+- Chat por texto e conversa por voz com consentimento; o agente informa WhatsApp e e-mail quando pedem contato.
+- Respostas no MiMo V2.6 Flash via OpenCode Go, com fallback para Gemini; busca via SearXNG/DuckDuckGo e mapa OpenStreetMap quando aplicável.
+- SEO com HTML pré-renderizado em PT/ES, `LocalBusiness` e `FAQPage` em JSON-LD, sitemap, `llms.txt` e manifest atualizados.
+- Interface responsiva, foco visível e alvos de toque de 48px nos botões principais.
+- A seção "Quem faz" usa uma ilustração neutra temporária (`public/images/abel-bancada-placeholder.svg`) até o envio da foto real do Abel na bancada.
 
 > [!NOTE]
 > A voz usa Gemini Live. As chaves de Gemini e OpenCode ficam apenas nos secrets do Cloudflare Worker.
@@ -127,13 +126,13 @@ public/               # ícones, imagens e SEO
 ## Licença e conformidade
 
 - O código do site é software livre sob a **MIT License**; o texto completo está em `LICENSE`.
-- Termos de Uso, Privacidade/LGPD e licença ficam no modal **Termos de uso**, no rodapé.
+- Termos de Uso, Privacidade/LGPD, créditos de imagens e licença ficam no modal **Licença e termos**, no rodapé.
 - A voz exige consentimento explícito a cada abertura e informa o processamento pelo Gemini Live.
 - Código-fonte: [github.com/yaknayshvydshe/abelhanobalcao](https://github.com/yaknayshvydshe/abelhanobalcao).
 
 ### Imagens
 
-As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP, com recortes e, em `nature.webp`, composição de duas imagens; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site.
+As fotos dos cards de serviços vêm do Wikimedia Commons, do WordPress Photo Directory e do Flickr. Todas foram redimensionadas e convertidas para WebP; estão em domínio público, CC0 ou CC BY-SA, conforme a tabela abaixo. Os créditos e links das licenças também aparecem no modal "Licença e termos" do site (seção 4. Imagens).
 
 | Arquivo | Obra | Autor | Licença |
 | --- | --- | --- | --- |
@@ -143,12 +142,8 @@ As fotos das seções de peças e vantagens vêm do Wikimedia Commons, do WordPr
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
 | `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
 | `public/images/pecas/remote-control.webp` | [Remote controllers](https://commons.wikimedia.org/wiki/File:Remote_controllers.jpg) | ProjectManhattan | CC0 |
-| `public/images/pecas/sensor.webp` | [GL5528 photoresistors 02](https://commons.wikimedia.org/wiki/File:GL5528_photoresistors_02.jpg) | Retired electrician | CC0 |
-| `public/images/pecas/printer.webp` | [Commodore Matrixdrucker MPS-803](https://commons.wikimedia.org/wiki/File:Commodore_Matrixdrucker_MPS-803.jpg) | RetroK | CC0 |
-| `public/images/vantagens/savings.webp` | [Graphic-1606688 1280](https://commons.wikimedia.org/wiki/File:Graphic-1606688_1280.png) | janjf93 | CC0 |
-| `public/images/vantagens/nature.webp` | [Quartz crystal (11929669495)](https://commons.wikimedia.org/wiki/File:Quartz_crystal_(11929669495).jpg) + [LLDPE](https://commons.wikimedia.org/wiki/File:LLDPE.jpg) | James Petts (CC BY-SA 2.0) + Cjp24 (domínio público) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) (composta) |
-| `public/images/vantagens/repair.webp` | [Sharp Optonica SA-2121H receiver on the bench 03](https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver_on_the_bench_03.jpg) | Retired electrician | CC0 |
-| `public/images/vantagens/donation.webp` | [Renewable energy park](https://commons.wikimedia.org/wiki/File:Renewable_energy_park.jpg) | hpgruesen | CC0 |
+
+`public/images/abel-bancada-placeholder.svg` é uma ilustração neutra própria, temporária até o envio da foto do Abel na bancada.
 
 ## Segurança
 

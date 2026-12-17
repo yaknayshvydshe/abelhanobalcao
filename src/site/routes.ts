@@ -5,14 +5,14 @@ type PageMeta = { title: string; description: string }
 export const pageMeta: { home: Record<Locale, PageMeta> } = {
   home: {
     pt: {
-      title: 'Abelha no Balcão | Conserto de hardware e celulares',
+      title: 'Conserto de notebook, celular e placa — Abelha no Balcão',
       description:
-        'Conserto e manutenção de hardware e celulares: notebooks, iPhones, impressoras antigas e componentes, com reaproveitamento de peças em bom estado.',
+        'Conserto de notebook, celular, computador e placa. Recebo por transportadora para todo o Brasil. Orçamento antes de abrir, garantia de 30 dias.',
     },
     es: {
-      title: 'Abelha no Balcão | Reparación de hardware y celulares',
+      title: 'Arreglo de notebook, celular y placa — Abelha no Balcão',
       description:
-        'Reparación y mantenimiento de hardware y celulares: portátiles, iPhones, impresoras antiguas y componentes, con reutilización de piezas en buen estado.',
+        'Arreglo de notebook, celular, computadora y placa. Recibo por transportadora a todo Brasil. Presupuesto antes de abrir, garantía de 30 días.',
     },
   },
 }

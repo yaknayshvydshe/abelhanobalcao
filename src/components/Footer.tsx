@@ -1,6 +1,5 @@
-import { contactLinks } from '@/data/contact'
-import { profile } from '@/data/profile'
-import { repositoryUrl } from '@/data/repo'
+import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { client } from '@/data/client'
 import { t } from '@/i18n'
 import '@/styles/footer.css'
 
@@ -11,52 +10,47 @@ type FooterProps = {
 }
 
 export function Footer({ onOpenLegal, chatSlotRef, chatActive = false }: FooterProps) {
-  const copy = t.footer
-  const email = contactLinks.email.trim()
-  const emailHref = email.startsWith('mailto:') ? email : `mailto:${email}`
+  const copy = t.site.home.footer
 
   return (
-    <footer className={`footer${chatActive ? ' footer--chat-active' : ''}`}>
-      <div className={`wrap footer__shell${chatActive ? ' footer__shell--chat-active' : ''}`}>
-        <div className="footer__chat" ref={chatSlotRef} />
+    <footer
+      className={`footer site-footer${chatActive ? ' footer--chat-active site-footer--chat-active' : ''}`}
+    >
+      <div className="site-footer__inner">
+        <div
+          className={`site-footer__chat${chatActive ? ' site-footer__chat--active' : ''}`}
+          ref={chatSlotRef}
+        />
 
-        <div className="footer__brand">
-          <a
-            className="footer__bee"
-            href={repositoryUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={copy.repo}
-            title="GitHub"
-          >
-            <img src="/abelha.svg" alt="" width={72} height={67} />
+        <p className="site-footer__title">{copy.title}</p>
+        <p className="site-footer__line">{copy.addressHours}</p>
+        <p className="site-footer__line">
+          <a href={client.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            {copy.whatsappText}
           </a>
-          <p className="footer__tagline">{copy.tagline}</p>
-        </div>
+          <span aria-hidden="true"> · </span>
+          <a href={`mailto:${client.email}`}>{copy.emailText}</a>
+        </p>
+        <p className="site-footer__line">{copy.cnpj}</p>
 
-        <nav className="footer__nav" aria-label={copy.contact}>
-          <div className="footer__col">
-            <p className="footer__col-title">{copy.contact}</p>
-            <div className="footer__links">
-              <a href={profile.instagram} target="_blank" rel="noreferrer noopener">
-                @abelhanobalcao ↗
-              </a>
-              <a href={emailHref}>{email}</a>
-            </div>
-          </div>
-        </nav>
-
-        <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} Abelha no Balcão</span>
-          {onOpenLegal && (
-            <p className="footer__legal">
-              <button type="button" className="footer__legal-link" onClick={onOpenLegal}>
-                {copy.license}
-              </button>
-            </p>
-          )}
-        </div>
+        {onOpenLegal && (
+          <p className="site-footer__legal">
+            <button type="button" className="site-footer__legal-link" onClick={onOpenLegal}>
+              {t.footer.license}
+            </button>
+          </p>
+        )}
       </div>
+
+      <a
+        className={`wa-fab${chatActive ? ' wa-fab--chat' : ''}`}
+        href={client.whatsapp.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.site.home.header.whatsappLabel}
+      >
+        <WhatsAppIcon size={28} />
+      </a>
     </footer>
   )
 }

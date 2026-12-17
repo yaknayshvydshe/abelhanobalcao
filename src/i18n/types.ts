@@ -7,60 +7,101 @@ export type ImageCopy = {
   readonly height: number
 }
 
-export type PieceCopy = ImageCopy & {
+export type ServiceCopy = {
   readonly label: string
+  readonly description: string
+  readonly image: ImageCopy
 }
 
-export type AdvantageCopy = ImageCopy & {
+export type StepCopy = {
+  readonly title: string
   readonly text: string
 }
 
-export type SiteCopy = {
-  readonly chat: {
-    readonly upcycling: {
-      readonly heroTitle: string
-      readonly heroTagline: string
-      readonly heroCta: string
-      readonly piecesTitle: string
-      readonly pieces: readonly PieceCopy[]
-      readonly serviceTitle: string
-      readonly service: string
-      readonly conceptTitle: string
-      readonly concept: string
-      readonly advantagesTitle: string
-      readonly advantages: readonly AdvantageCopy[]
-      readonly faqTitle: string
-      readonly faq: readonly { readonly question: string; readonly answer: string }[]
-      readonly contactTitle: string
-      readonly contactText: string
-      readonly instagramLabel: string
-      readonly emailLabel: string
-    }
-    readonly placeholder: string
-    readonly send: string
-    readonly voice: string
-    readonly voiceTitle: string
-    readonly voiceHint: string
-    readonly voiceConnecting: string
-    readonly voiceListening: string
-    readonly voiceSpeaking: string
-    readonly voiceError: string
-    readonly voiceStop: string
-    readonly voiceTranscript: string
-    readonly you: string
-    readonly chatError: string
-    readonly chatLoading: string
-    readonly searching: string
-    readonly locating: string
-    readonly sources: string
-    readonly openMap: string
-    readonly voiceConsentTitle: string
-    readonly voiceConsentBody: string
-    readonly voiceConsentNote: string
-    readonly voiceConsentLegal: string
-    readonly voiceConsentCancel: string
-    readonly voiceConsentContinue: string
+export type ReasonCopy = {
+  readonly strong: string
+  readonly rest: string
+}
+
+export type FaqCopy = {
+  readonly question: string
+  readonly answer: string
+}
+
+export type HomeCopy = {
+  readonly header: {
+    readonly whatsappLabel: string
+    readonly logoLabel: string
   }
+  readonly hero: {
+    readonly title: string
+    readonly subtitle: string
+    readonly primaryCta: string
+    readonly secondaryCta: string
+    readonly support: string
+  }
+  readonly services: {
+    readonly id: string
+    readonly title: string
+    readonly items: readonly ServiceCopy[]
+    readonly note: string
+  }
+  readonly steps: {
+    readonly title: string
+    readonly items: readonly StepCopy[]
+  }
+  readonly reasons: {
+    readonly title: string
+    readonly items: readonly ReasonCopy[]
+  }
+  readonly faq: {
+    readonly title: string
+    readonly items: readonly FaqCopy[]
+  }
+  readonly about: {
+    readonly title: string
+    readonly paragraphs: readonly string[]
+    readonly image: ImageCopy
+  }
+  readonly footer: {
+    readonly title: string
+    readonly addressHours: string
+    readonly whatsappText: string
+    readonly emailText: string
+    readonly cnpj: string
+  }
+}
+
+export type ChatCopy = {
+  readonly placeholder: string
+  readonly send: string
+  readonly voice: string
+  readonly voiceTitle: string
+  readonly voiceHint: string
+  readonly voiceConnecting: string
+  readonly voiceListening: string
+  readonly voiceSpeaking: string
+  readonly voiceError: string
+  readonly voiceStop: string
+  readonly voiceTranscript: string
+  readonly you: string
+  readonly chatError: string
+  readonly chatLoading: string
+  readonly searching: string
+  readonly locating: string
+  readonly sources: string
+  readonly openMap: string
+  readonly voiceConsentTitle: string
+  readonly voiceConsentBody: string
+  readonly voiceConsentNote: string
+  readonly voiceConsentLegal: string
+  readonly voiceConsentCancel: string
+  readonly voiceConsentContinue: string
+}
+
+export type SiteCopy = {
+  readonly home: HomeCopy
+  readonly chat: ChatCopy
 }
 
 export type Dict = {
@@ -76,9 +117,6 @@ export type Dict = {
   }
   readonly footer: {
     readonly license: string
-    readonly contact: string
-    readonly tagline: string
-    readonly repo: string
   }
   readonly site: SiteCopy
 }

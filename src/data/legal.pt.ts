@@ -1,3 +1,4 @@
+import { client } from '@/data/client'
 import { repositoryUrl } from '@/data/repo'
 import type { LegalCopy } from '@/data/legal'
 
@@ -18,7 +19,7 @@ export const legalPt: LegalCopy = {
         'Não tente burlar medidas de segurança, sobrecarregar a infraestrutura, enviar conteúdo malicioso ou violar direitos de terceiros.',
         'As respostas são geradas por inteligência artificial e podem conter erros, omissões ou informações desatualizadas. A Abelha não garante exatidão, resultado ou disponibilidade contínua.',
         'O site, a marca, o código e os conteúdos próprios pertencem à Abelha no Balcão ou a seus licenciantes. O código do site é disponibilizado sob a licença MIT descrita abaixo.',
-        'O serviço usa Google Gemini Live, Cloudflare, Vercel, SearXNG, DuckDuckGo, Buscapé, OpenStreetMap, Nominatim, Photon e Instagram. O uso desses serviços também está sujeito aos termos e políticas dos respectivos fornecedores.',
+        'O serviço usa Google Gemini Live, Cloudflare, Vercel, SearXNG, DuckDuckGo, Buscapé, OpenStreetMap, Nominatim e Photon. O contato também pode ser feito por WhatsApp e e-mail. O uso desses serviços também está sujeito aos termos e políticas dos respectivos fornecedores.',
         'Podemos alterar, suspender ou descontinuar funcionalidades a qualquer momento. Podemos atualizar estes termos; a versão vigente será publicada nesta página.',
         'Na medida permitida pela lei, a Abelha no Balcão não responde por danos indiretos, lucros cessantes, perda de dados ou decisões tomadas com base nas respostas. Nada aqui exclui direitos do consumidor previstos na legislação aplicável.',
         'Estes termos são regidos pelas leis brasileiras. Eventuais controvérsias serão resolvidas no foro do domicílio do usuário consumidor, quando aplicável.',
@@ -27,14 +28,14 @@ export const legalPt: LegalCopy = {
     {
       title: '2. Privacidade e LGPD',
       paragraphs: [
-        'O controlador dos dados é a marca Abelha no Balcão. O canal para privacidade e direitos LGPD é o Instagram @abelhanobalcao.',
+        `O controlador dos dados é a marca Abelha no Balcão. O canal para privacidade e direitos LGPD é o e-mail ${client.email} ou o WhatsApp ${client.whatsapp.displayNumber}.`,
         'Tratamos apenas os dados necessários para responder às solicitações e manter o serviço seguro. Quando você usa a voz, o áudio do microfone é processado em tempo real pelo Gemini Live (Google) para gerar a resposta. A Abelha não armazena gravações de áudio.',
       ],
       list: [
         'Dados tratados: mensagens de texto e histórico da conversa na sessão; áudio do microfone quando a voz é ativada; transcrições exibidas na sessão; consultas de busca; cidade aproximada obtida pela consulta ou pelo IP quando a busca envolve localização; dados técnicos de segurança e operação, como endereço IP e user agent.',
         'Finalidades: responder perguntas, executar buscas, mostrar a cidade aproximada no mapa, manter a segurança, prevenir abuso e cumprir obrigações legais.',
         'Bases legais: consentimento para áudio; execução da solicitação e legítimo interesse para responder, estimar a cidade aproximada e manter a segurança; cumprimento de obrigação legal quando aplicável.',
-        'Compartilhamento: Google (Gemini Live/Gemini), Cloudflare, Vercel, SearXNG/DuckDuckGo (buscas), OpenStreetMap/Nominatim/Photon (localização aproximada), Buscapé e Instagram. Não vendemos dados pessoais.',
+        'Compartilhamento: Google (Gemini Live/Gemini), Cloudflare, Vercel, SearXNG/DuckDuckGo (buscas), OpenStreetMap/Nominatim/Photon (localização aproximada) e Buscapé. Não vendemos dados pessoais.',
         'Transferência internacional: alguns fornecedores podem processar dados fora do Brasil, com base em seus termos e salvaguardas contratuais.',
         'Retenção: a Abelha não armazena gravações de áudio. Mensagens e transcrições ficam na sessão do navegador e não são gravadas em banco de dados pela Abelha. Logs técnicos podem ser mantidos pelos provedores pelo período necessário à segurança e às obrigações legais.',
         'Direitos do titular: confirmação, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e revogação do consentimento, nos termos da LGPD.',
@@ -76,15 +77,14 @@ SOFTWARE.`,
   sourceLabel: 'Código-fonte no GitHub',
   imageCreditsTitle: '4. Imagens',
   imageCreditsText:
-    'Algumas imagens da home vêm do Wikimedia Commons, do Flickr e do WordPress Photo Directory e foram recortadas, redimensionadas e convertidas para WebP. O notebook (MacBook Air, 嘉傑) usa CC BY-SA 4.0; a imagem de economia de recursos naturais, composta por cristal de quartzo (James Petts) e grânulos de polietileno (Cjp24), usa CC BY-SA 2.0. As demais estão em domínio público ou CC0. Créditos completos no README do projeto.',
+    'As imagens dos cards de serviços vêm do Wikimedia Commons, do Flickr e do WordPress Photo Directory e foram recortadas, redimensionadas e convertidas para WebP. O notebook (MacBook Air, 嘉傑) usa CC BY-SA 4.0; as demais estão em domínio público ou CC0. A imagem atual da seção "Quem faz" é uma ilustração neutra temporária. Créditos completos no README do projeto.',
   imageCreditsLinks: [
     { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    { label: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' },
     { label: 'Créditos das imagens no GitHub', url: `${repositoryUrl}#imagens` },
   ],
   contactTitle: 'Contato',
-  contactBody: 'Para privacidade, direitos LGPD ou dúvidas sobre estes termos:',
-  contactLabel: '@abelhanobalcao no Instagram',
-  contactUrl: 'https://instagram.com/abelhanobalcao',
+  contactBody: `Para privacidade, direitos LGPD ou dúvidas sobre estes termos: ${client.email} ou WhatsApp ${client.whatsapp.displayNumber}.`,
+  contactLabel: 'Falar no WhatsApp',
+  contactUrl: client.whatsapp.href,
   close: 'Fechar',
 }

@@ -9,7 +9,7 @@ const options: readonly { id: Locale; label: string; Flag: () => React.JSX.Eleme
 
 export function LangSwitch() {
   return (
-    <div className="lang" role="group" aria-label="Idioma / Language">
+    <div className="lang" role="group" aria-label="Idioma">
       {options.map((option) => {
         const current = option.id === locale
         return (

@@ -3,6 +3,7 @@ import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { ChatHome } from '@/pages/ChatHome'
 import { t } from '@/i18n'
+import '@/styles/home.css'
 
 const LegalModal = lazy(() =>
   import('@/components/LegalModal').then((module) => ({ default: module.LegalModal })),
@@ -110,6 +111,7 @@ export default function App() {
         chatSlotRef={setComposerSlot}
         chatActive={chatActive}
       />
+
       {legalOpen && (
         <LegalBoundary locale={t.locale} onClose={() => setLegalOpen(false)}>
           <Suspense fallback={null}>
