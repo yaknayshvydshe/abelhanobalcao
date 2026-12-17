@@ -31,9 +31,9 @@ export const client = {
     width: 1200,
     height: 800,
     altPt:
-      'Ilustração neutra com a abelha da marca sobre fundo escuro (imagem temporária até a foto do Abel na bancada)',
+      'Ilustração neutra de uma bancada de trabalho com ferramentas, sem pessoas (imagem temporária até a foto do Abel)',
     altEs:
-      'Ilustración neutra con la abeja de la marca sobre fondo oscuro (imagen temporal hasta la foto de Abel en la mesa de trabajo)',
+      'Ilustración neutra de una mesa de trabajo con herramientas, sin personas (imagen temporal hasta la foto de Abel)',
   },
 } as const
 

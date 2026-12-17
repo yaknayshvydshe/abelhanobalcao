@@ -176,7 +176,7 @@ export const siteEs: SiteCopy = {
       title: 'Quién lo hace',
       paragraphs: [
         `Abel. Hace ${client.experience.es} que arreglo hardware y firmo cada servicio que sale de acá. El nombre es un juego de palabras, el taller va en serio.`,
-        'Recibo de afuera del estado por transportadora. El proceso es el mismo, el rastreo es tuyo.',
+        'Recibo envíos de otros estados por transportadora. El proceso es el mismo, el rastreo es tuyo.',
         'Si querés hablar conmigo antes de mandar cualquier cosa, el WhatsApp es el mismo del botón.',
       ],
       image: {
@@ -195,19 +195,19 @@ export const siteEs: SiteCopy = {
     },
   },
   chat: {
-    placeholder: 'Escribe tu pregunta…',
+    placeholder: 'Escribí tu pregunta…',
     send: 'Enviar',
     voice: 'Hablar',
     voiceTitle: 'Conversación por voz',
-    voiceHint: 'Toca hablar y haz tu pregunta.',
+    voiceHint: 'Tocá hablar y hacé tu pregunta.',
     voiceConnecting: 'Conectando…',
     voiceListening: 'Escuchando…',
     voiceSpeaking: 'Hablando…',
-    voiceError: 'La voz está en activación. Usa el chat de texto.',
+    voiceError: 'La voz está en activación. Usá el chat de texto.',
     voiceStop: 'Terminar',
     voiceTranscript: 'Conversación',
-    you: 'Tú',
-    chatError: 'No pude responder ahora. Intenta de nuevo.',
+    you: 'Vos',
+    chatError: 'No pude responder ahora. Intentá de nuevo.',
     chatLoading: 'Respondiendo…',
     searching: 'Buscando…',
     locating: 'Localizando…',
@@ -217,7 +217,7 @@ export const siteEs: SiteCopy = {
     voiceConsentBody:
       'Estás interactuando con una IA. El audio del micrófono se procesa en tiempo real por Gemini Live (Google) para generar la respuesta. Abelha no almacena grabaciones.',
     voiceConsentNote:
-      'Al continuar, aceptas el procesamiento de audio conforme a la Política de Privacidad y la LGPD. Puedes terminar la voz en cualquier momento.',
+      'Al continuar, aceptás el procesamiento de audio conforme a la Política de Privacidad y la LGPD. Podés terminar la voz en cualquier momento.',
     voiceConsentLegal: 'Leer términos y privacidad',
     voiceConsentCancel: 'Cancelar',
     voiceConsentContinue: 'Continuar',
