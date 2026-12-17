@@ -142,7 +142,7 @@ As fotos dos cards de serviços e da seção "Quem faz" vêm do Wikimedia Common
 | `public/images/pecas/desktop.webp` | [My Home Office (2020)](https://www.flickr.com/photos/49243838@N00/49517006647) | Ted Mielczarek | CC0 |
 | `public/images/pecas/motherboard.webp` | [Apple MacBook 2007 Motherboard](https://commons.wikimedia.org/wiki/File:Apple-MacBook-2007-Motherboard.jpg) | Evan-Amos | Domínio público |
 | `public/images/pecas/casing.webp` | [Part of an iPhone 7 disassembled](https://wordpress.org/photos/photo/83364ddf4c/) | Jamie Blomerus | CC0 |
-| `public/images/pecas/router.webp` | [Modern WiFi 6 Router on Wooden Desk](https://www.pexels.com/photo/modern-wifi-router-on-wooden-desk-32698507/) | Pascal | [Licença Pexels](https://www.pexels.com/license/) |
+| `public/images/pecas/router.webp` | [Modern WiFi 6 Router on Wooden Desk](https://www.pexels.com/photo/modern-wifi-6-router-on-wooden-desk-32698507/) | Pascal | [Licença Pexels](https://www.pexels.com/license/) |
 | `public/images/abel-bancada.webp` | [Smartphone Repair Tools on a Workbench](https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/) | Fotografia Lui Vlad | [Licença Pexels](https://www.pexels.com/license/) |
 
 ## Segurança

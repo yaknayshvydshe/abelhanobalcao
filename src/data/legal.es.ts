@@ -77,7 +77,7 @@ SOFTWARE.`,
   sourceLabel: 'Código fuente en GitHub',
   imageCreditsTitle: '4. Imágenes',
   imageCreditsText:
-    'Los cards de servicios y la sección "Quién lo hace" usan fotos de Wikimedia Commons, Flickr, WordPress Photo Directory y Pexels, recortadas, redimensionadas y convertidas a WebP. El portátil (MacBook Air, 嘉傑) usa CC BY-SA 4.0; el router (Pascal) y la bancada (Fotografía Lui Vlad) usan la Licencia Pexels; las demás están en dominio público o CC0. Créditos completos en el README del proyecto.',
+    'Los cards de servicios y la sección "Quién lo hace" usan fotos de Wikimedia Commons, Flickr, WordPress Photo Directory y Pexels, recortadas, redimensionadas y convertidas a WebP. El portátil (MacBook Air, 嘉傑) usa CC BY-SA 4.0; el router (Pascal) y la mesa de trabajo (Fotografía Lui Vlad) usan la Licencia Pexels; las demás están en dominio público o CC0. Créditos completos en el README del proyecto.',
   imageCreditsLinks: [
     { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     { label: 'Licencia Pexels', url: 'https://www.pexels.com/license/' },

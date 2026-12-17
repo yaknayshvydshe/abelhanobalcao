@@ -31,9 +31,9 @@ export const client = {
     width: 1200,
     height: 800,
     altPt:
-      'Celular aberto com peças separadas sobre uma bancada azul de manutenção, com chaves, pinças e espátula ao lado',
+      'Celular aberto com peças separadas sobre tapete azul de manutenção, com chaves, pinça e espátula ao lado',
     altEs:
-      'Celular abierto con piezas separadas sobre una bancada azul de mantenimiento, con destornilladores, pinzas y espátula al lado',
+      'Celular abierto con piezas separadas sobre una mesa de trabajo con tapete azul, con destornilladores, pinzas y espátula al lado',
   },
 } as const
 
